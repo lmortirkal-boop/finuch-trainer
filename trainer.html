@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ФиУУ: тренажер и экзамен</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23203878'/%3E%3Cpath d='M5 9h14M10 9v10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/theme.css">
+  <style>
+/* Тренажер к КР. Система унаследована со страницы «Финучет: учим и решаем»: navy + лаванда, А/К/О = мята/голубой/розовый.
+   Layout: одна колонка 720px, липкая полоса режимов; карточка — главный объект экрана, кнопки ответа под большим пальцем. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-color:var(--line) var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:var(--accent-2);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:760px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+header.top{padding-block:24px 8px}
+header h1{font-size:clamp(1.5rem,4.5vw,2rem);font-weight:800;letter-spacing:.01em;color:var(--accent)}
+header h1 span{color:var(--accent-2)}
+header p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+header p a{font-weight:600}
+
+nav.modes{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.modes .in{display:flex;flex-wrap:wrap;gap:6px;padding-block:10px;align-items:center}
+.mode{flex:1 1 auto;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 6px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.mode[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.timer{display:none;font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:8px;background:var(--rule-soft);color:var(--rule);white-space:nowrap}
+.timer.on{display:block;flex-basis:100%;text-align:center}
+main{padding-block:16px 96px}
+section.view{display:grid;gap:16px}
+
+/* фильтры */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 12px;font-size:.82rem;font-weight:600;display:inline-flex;gap:6px;align-items:baseline}
+.chip small{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.chip.hit[aria-pressed="false"]{border-color:var(--rule)}
+
+/* прогресс */
+.prog{display:grid;gap:6px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--pos);transition:opacity .2s}
+.counts{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.counts b{color:var(--ink)}
+
+/* карточка */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;display:grid;gap:14px;min-height:260px;align-content:start;min-width:0}
+.card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.78rem;font-weight:700;color:var(--accent-2)}
+.card .meta .hitb{color:var(--rule);background:var(--rule-soft);border-radius:8px;padding:2px 8px;letter-spacing:.03em}
+.card .meta .miss{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+.card .q{font-size:clamp(1.12rem,3.4vw,1.3rem);font-weight:700;line-height:1.35}
+.card .ans{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:10px;min-width:0}
+.card .ans p{margin:0}
+.card .hint{color:var(--muted);font-size:.9rem;margin:0}
+.calc{font-family:var(--f-mono);background:var(--calc);border-radius:10px;padding:10px 14px;overflow-x:auto;white-space:pre-wrap;font-size:.84rem;line-height:1.7;font-variant-numeric:tabular-nums}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 12px;font-weight:700;font-size:1rem;display:grid;gap:2px;justify-items:center}
+.btn small{font-weight:500;font-size:.75rem;color:var(--muted)}
+.btn.show{grid-column:1/-1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.show small{color:inherit;opacity:.8}
+.btn.no{border-color:var(--rule);color:var(--rule)}
+.btn.yes{border-color:var(--pos);color:var(--pos)}
+.btn:active{transform:translateY(1px)}
+.btn.no:hover{background:var(--rule-soft)} .btn.yes:hover{background:var(--pos-soft)}
+.done{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;justify-items:start}
+.done h2{font-size:1.2rem}
+.done p{margin:0;color:var(--muted)}
+.link{background:none;border:0;padding:0;color:var(--accent-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+.steps-s{margin:0;padding-left:20px;display:grid;gap:8px}
+.intro .tbl{margin-top:4px}
+.small{font-size:.84rem;color:var(--muted);margin:0}
+
+/* пробная КР */
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:10px}
+.intro h2{font-size:1.25rem;color:var(--accent)}
+.intro p,.intro ul{margin:0}
+.intro ul{padding-left:20px;display:grid;gap:4px}
+.primary{justify-self:start;border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:12px 20px;font-weight:700}
+.ghost{justify-self:start;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 16px;font-weight:600}
+.part{font-size:.8rem;font-weight:800;color:var(--accent-2);margin:8px 0 0}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:12px;min-width:0}
+.item .head{display:flex;gap:10px;align-items:flex-start}
+.item .head .no{flex:none;margin-top:1px}
+.item .no{font-family:var(--f-mono);font-weight:600;color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:2px 9px;font-size:.8rem}
+.item h3{font-size:1.02rem}
+.item p{margin:0}
+.item .judge{background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.sol{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px;min-width:0}
+.sol h4{margin:0;font-size:.78rem;color:var(--pos)}
+.sol ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.score{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+.score select{font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--paper);color:var(--ink)}
+.total{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.total button{border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:var(--accent-ink);color:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.75rem;color:var(--muted);background:var(--calc)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* формы */
+.fsel{display:flex;gap:6px;flex-wrap:wrap}
+.ftbl{display:grid;gap:4px}
+.frow{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;cursor:default}
+.frow .n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.frow .tx{min-width:0}
+.frow .tx b{display:block;font-size:.95rem}
+.frow .tx small{color:var(--muted);font-size:.8rem;line-height:1.35;display:block}
+.frow.sec{background:var(--accent-soft);border-color:transparent}
+.frow.sec .tx b{color:var(--accent);font-size:.84rem}
+.frow.tot{border-style:dashed}
+.frow.hid .tx{height:18px;border-radius:4px;background:var(--calc)}
+.frow.hid .tx *{visibility:hidden}
+.frow:not(.hid){cursor:pointer}
+.frow.miss{border-color:var(--rule);background:var(--rule-soft)}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.frow.wr{align-items:center;padding:6px 10px}
+.frow.wr input{width:100%;font:inherit;font-size:.95rem;border:1px solid transparent;background:transparent;color:var(--ink);padding:6px 4px;border-radius:6px}
+.frow.wr input:focus{outline:none;border-color:var(--accent-2);background:var(--calc)}
+.frow.wr input::placeholder{color:var(--muted);opacity:.7}
+.frow.good{border-color:var(--pos);background:var(--pos-soft)}
+.frow .fix{display:block;color:var(--rule);font-size:.82rem;padding:2px 4px 2px}
+.frow .fix b{color:var(--ink)}
+.fsum{font-size:.9rem;line-height:1.35}
+.fbar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:4;display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;}
+.fbar .fbtns{flex-wrap:nowrap}
+.fbar .primary{flex:1}
+.fbtns button:disabled{opacity:.5;cursor:default}
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px}
+.quiz .item-q{font-size:1.1rem;font-weight:700;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 6px;font-weight:700;font-size:.86rem;line-height:1.2}
+.opt small{display:block;font-weight:500;font-size:.75rem;color:var(--muted)}
+.opt.ok{border-color:var(--pos);background:var(--pos-soft);color:var(--pos)}
+.opt.bad{border-color:var(--rule);background:var(--rule-soft);color:var(--rule)}
+.fb{border-radius:12px;padding:10px 12px;font-size:.92rem}
+.fb.ok{background:var(--pos-soft)} .fb.bad{background:var(--rule-soft)}
+@media (max-width:420px){.opts{grid-template-columns:repeat(2,1fr)}}
+
+/* занятие с карточками */
+.decks{display:grid;gap:8px}
+.deck{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:100%}
+.deck:hover{border-color:var(--accent-2)}
+.deck .dl{display:grid;gap:3px;min-width:0;flex:1}
+.deck .dl b{font-size:1rem}
+.deck .dl small{color:var(--muted);font-size:.8rem}
+.deck.hit .dl b{color:var(--rule)}
+.dbar{height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px;max-width:280px}
+.dbar i{display:block;height:100%;background:var(--pos)}
+.deck .dr{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.deck .dr em{font-style:normal;color:var(--pos);font-weight:700}
+body.focus header.top, body.focus nav.modes{display:none}
+#session{display:grid;gap:14px;padding-bottom:150px}
+.stop{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.stin{display:flex;gap:12px;align-items:center}
+.sx{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center}
+.sbar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.sbar i{display:block;height:100%;width:0;background:var(--pos);border-radius:8px;transition:opacity .2s}
+.scount{font-family:var(--f-mono);font-size:.86rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.spills{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{border-radius:8px;padding:4px 12px;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.learn{background:var(--rule-soft);color:var(--rule)}
+.pill.know{background:var(--pos-soft);color:var(--pos)}
+.sname{font-size:.8rem;color:var(--muted);text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfoot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-block:12px max(12px,env(safe-area-inset-bottom,0px))}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sf .fq{grid-column:1/-1;margin:0;font-weight:700;font-size:.92rem;text-align:center}
+.sf .wide{grid-column:1/-1}
+.sf .btn{display:flex;gap:8px;align-items:center;justify-content:center;padding:15px 12px;font-size:1.02rem}
+.btn.no{background:var(--rule-soft)} .btn.yes{background:var(--pos-soft)}
+.btn.ghostb{border-color:var(--line)}
+/* тест куда статья */
+.qtop{display:flex;gap:12px;align-items:center}
+.qscore{margin:0;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.qlabel{margin:0;font-size:.78rem;font-weight:700;color:var(--accent-2)}
+.olist{display:grid;gap:8px}
+.oopt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 14px;font-weight:600;font-size:.95rem}
+.oopt:hover:not(:disabled){border-color:var(--accent-2)}
+.oopt .mk{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.oopt .ot{display:grid;gap:4px}
+.oopt .ot small{font-weight:500;font-size:.84rem;color:var(--ink)}
+.oopt.ok{border-color:var(--pos);background:var(--pos-soft)} .oopt.ok .mk{background:var(--pos);border-color:var(--pos);color:var(--accent-ink)}
+.oopt.bad{border-color:var(--rule);background:var(--rule-soft)} .oopt.bad .mk{background:var(--rule);border-color:var(--rule);color:var(--accent-ink)}
+.oopt.dim{opacity:.5}
+.oopt:disabled{cursor:default}
+#qfb{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:3}
+.qbar{display:grid;gap:10px;border-radius:14px;padding:12px;margin-top:4px;}
+.qbar.ok{background:var(--pos-soft);color:var(--pos)} .qbar.bad{background:var(--rule-soft);color:var(--rule)}
+.qbar .btn{width:100%}
+
+/* карта */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.blk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.blk h3{font-size:.8rem;color:var(--accent)}
+.blk ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.86rem;line-height:1.45}
+.blk .calc{font-size:.78rem;padding:8px 10px;line-height:1.6}
+.blk.warn{background:var(--rule-soft);border-color:transparent}
+.blk.warn h3{color:var(--rule)}
+.blk.wide{grid-column:1/-1}
+@media (max-width:520px){.card{padding:18px 16px 16px}.item{padding:16px}
+ nav.modes .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .mode{padding:8px 2px;font-size:.75rem;border-radius:10px}
+ .timer.on{grid-column:1/-1;padding:4px 10px;font-size:.86rem}
+ #filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+ #filters::-webkit-scrollbar{display:none}
+ #filters .chip{flex:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div id="finuch-shell"></div>
+<header class="top gutter"><div class="col">
+  <h1>Тренажер и <span>экзамен</span></h1>
+  <p>Карточки по Темам 1–7, тренажер форм ФСБУ 4/2023 (Баланс, ОФР, ОДДС, ОИК), пробная КР1 и полный экзамен на 80 баллов. Конспект — на странице <a href="index.html">«Курс 1–7»</a>.</p>
+</div></header>
+
+<nav class="modes gutter" aria-label="Режимы"><div class="in col" role="tablist">
+  <button class="mode" role="tab" id="tab-scope" data-view="scope" aria-selected="true">Что учить</button>
+  <button class="mode" role="tab" id="tab-cards" data-view="cards" aria-selected="false">Карточки</button>
+  <button class="mode" role="tab" id="tab-forms" data-view="forms" aria-selected="false">Формы</button>
+  <button class="mode" role="tab" id="tab-mock" data-view="mock" aria-selected="false">Пробная</button>
+  <button class="mode" role="tab" id="tab-map" data-view="map" aria-selected="false">Карта</button>
+  <span class="timer" id="timer" aria-live="off">80:00</span>
+</div></nav>
+
+<main class="gutter"><div class="col">
+
+
+<!-- ЧТО УЧИТЬ -->
+<section class="view" id="scope" role="tabpanel" aria-labelledby="tab-scope">
+  <div class="intro">
+    <h2>Полная программа курса ФиУУ (Темы 1–7 + Экзамен)</h2>
+    <p>Тренажер охватывает весь курс: <b>Часть 1. Финансовый учет</b> (Темы 1–4, План счетов № 94н, анализ БФО и кейс «Академия Керамики») и <b>Часть 2. Управленческий учет</b> (Темы 5–7: затраты, себестоимость, CVP/ТБУ, Директ/Абсорпшен/ABC и бюджетирование).</p>
+    <div class="tbl"><table>
+      <tr><th>Часть 1 · Финучет (50 б. на экзамене)</th><th>Часть 2 · Упручет (30 б. на экзамене)</th></tr>
+      <tr><td>Баланс, ОФР, ОДДС, ОИК (ФСБУ 4/2023), принципы</td><td>Классификация затрат, распределение ОПР, переделы</td></tr>
+      <tr><td>ОС, амортизация и пересмотр СПИ, НМА, запасы, ДЗ</td><td>CVP (точка безубыточности, запас прочности), Директ vs Абсорпшен</td></tr>
+      <tr><td>Кредиты и проценты, зарплата, резервы, НДС (22% / 20%)</td><td>ABC-костинг, таргет-костинг, кайдзен-костинг</td></tr>
+      <tr><td>План счетов № 94н, проводки, матрица ошибок П/С/Н, анализ</td><td>Мастер-бюджет, гибкий бюджет, цепные подстановки отклонений</td></tr>
+    </table></div>
+  </div>
+
+  <p class="part">Из чего КР и что под это учить</p>
+  <div class="item"><div class="head"><span class="no">30</span><h3>Теория: 6 вопросов из 174</h3></div>
+    <p>Вопросы берут из списков контрольных вопросов. Все 174 с ответами лежат в «Карточках». Учить по порядку важности:</p>
+    <ol class="steps-s">
+      <li><b>9 вопросов «было на КР»</b> — уже попадались другим группам. Набор «Было на КР». Вопросы «идентичны» контрольным вопросам в Smart LMS.</li>
+      <li><b>Тема 1 — 36 вопросов.</b> Определение учета, принципы, баланс, ОФР. Первый вопрос КР обычно отсюда.</li>
+      <li><b>2.3 — 46 вопросов.</b> Зарплата, выручка, капитал, НП. Из этой темы и вопросы, и задачи.</li>
+      <li><b>2.2 — 14 вопросов.</b> ФИФО, себестоимость запасов, дебиторка.</li>
+      <li><b>2.1 — 78 вопросов.</b> Самый большой раздел. Обязательно: ПС, амортизация, способы, обесценение. Детали НМА, НИОКР и финвложений — если останется время.</li>
+    </ol>
+  </div>
+  <div class="item"><div class="head"><span class="no">60</span><h3>Задачи: что было на КР 20 октября</h3></div>
+    <p>Со слов тех, кто писал. Задачи «как семинарские, с другими цифрами», все семинарские решены на <a href="index.html">странице подготовки</a>.</p>
+    <div class="tbl"><table>
+      <tr><th>Задача</th><th>Что уметь</th><th>Тренировка</th></tr>
+      <tr><td>Баланс + ОФР</td><td>Обе формы целиком; НП на конец = НП на начало + ЧП − дивиденды</td><td>«Формы», задачи 1.3, 1.6, 1.7</td></tr>
+      <tr><td>Амортизация</td><td>Первоначальная стоимость (без курсов для работников, проценты — только для долгостроя), способы, продажа</td><td>2.1.1, 2.1.3, правила</td></tr>
+      <tr><td>Запасы</td><td>ФИФО или средняя — смотря какой вариант</td><td>2.2 · 1.1–1.5</td></tr>
+      <tr><td>ОФР</td><td>Отдельная задача: собрать ОФР по строкам</td><td>«Формы», 1.3</td></tr>
+      <tr><td>Зарплата</td><td>НДФЛ, взносы, обязательства на дату</td><td>Пробная КР, задача 5; 2.3 · 4</td></tr>
+      <tr><td>Не было</td><td>ОДДС, кредиты, проводки</td><td>Учить в последнюю очередь</td></tr>
+    </table></div>
+    <p>К каждой задаче — суждение. Примеры с КР: «руководитель предлагает ЛИФО», «брать деньги из кассы на премии и не отражать». Ответ — 5 шагов из «Карты», 3–5 предложений.</p>
+  </div>
+  <div class="item"><div class="head"><span class="no">!</span><h3>Правила оформления — за них снимают баллы</h3></div>
+    <ol class="steps-s">
+      <li>Баланс и ОФР — <b>всеми строками формы</b>, пустые — прочерк. Тренировка — вкладка «Формы».</li>
+      <li>Расходы, убытки, вычитаемое — <b>в скобках</b>: (37). Без скобок Дурасова считает ошибкой.</li>
+      <li>Амортизация — <b>со следующего месяца</b> после ввода, всегда. «Ускоренный» = уменьшаемый остаток, k = 2. «Первый год» — год использования.</li>
+      <li>Промежуточные расчеты <b>не округлять</b>.</li>
+      <li>Начисленные проценты по кредиту — <b>заемные средства</b>, не кредиторка.</li>
+    </ol>
+    <p class="small">Все правила — набор «Правила КР» в «Карточках».</p>
+</div>
+
+  <p class="part">Порядок на оставшиеся дни</p>
+  <div class="item">
+    <ol class="steps-s">
+      <li><b>Среда, вечер.</b> «Формы»: баланс и ОФР по памяти, пока не будет без ошибок. Карточки «Правила КР» и «Было на КР».</li>
+      <li><b>Четверг, день.</b> Задачи 1.3, 2.1.1, 2.2 · 1.1 и задание 1 варианта 1 — решить самому, потом сверить. Карточки «Формулы», тема 1.</li>
+      <li><b>Четверг, вечер.</b> Пробная КР на 80 минут, потом разбор. Ошибки — набор «Мои ошибки».</li>
+      <li><b>Пятница, утро.</b> «Карта», 15 минут. Еще раз по памяти баланс и ОФР всеми строками.</li>
+    </ol>
+  </div>
+  <button class="primary" type="button" data-go="cards">Начать карточки «Было на КР»</button>
+</section>
+
+<!-- КАРТОЧКИ -->
+<section class="view" id="cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+  <div id="deckPick">
+    <div class="decks" id="decks"></div>
+    <p class="small">В занятии: вспомни ответ, открой, отметь «Знаю» или «Еще учу». «Еще учу» вернется через три карточки. На компьютере: пробел — открыть, → — знаю, ← — еще учу, Esc — выйти. Прогресс хранится в этом браузере.</p>
+  </div>
+  <div id="session" hidden>
+    <div class="stop gutter"><div class="col stin"><button class="sx" type="button" id="sClose" aria-label="Закончить занятие"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sbar"><i id="sProg"></i></div><span class="scount" id="sCount">0 / 0</span></div></div>
+    <div class="spills"><span class="pill learn">Еще учу <b id="sLearn">0</b></span><span class="sname" id="sName"></span><span class="pill know">Знаю <b id="sKnow">0</b></span></div>
+    <div id="stage"></div>
+    <div class="sfoot gutter" id="sfoot"></div>
+  </div>
+</section>
+
+
+<!-- ФОРМЫ -->
+<section class="view" id="forms" role="tabpanel" aria-labelledby="tab-forms" hidden>
+  <div class="intro">
+    <h2>Формы с нуля</h2>
+    <p>На КР таблицу не дадут. Баланс и ОФР пишутся всеми строками формы, пустые — с прочерком: «это плюсик, что вы это знаете и выписываете». Дурасова: «важно, чтобы эти таблицы были правильно расписаны». Расходы и вычитаемое — в скобках.</p>
+    <p class="small">Режим «Пишу сам»: впиши строки формы по порядку, вместе с названиями разделов и итогами, и нажми «Проверить». Опечатки и сокращения (НМА, ОС, ДЗ, КЗ, НП) засчитываются. Режим «Открываю»: пишешь на бумаге и открываешь строки по одной. Форма баланса — по ФСБУ 4/2023, как на консультации 17.10. Старые названия строк из шпаргалки Паньковой тоже засчитываются.</p>
+  </div>
+  <div class="chips" id="fmode" role="group" aria-label="Режим"><button class="chip" type="button" data-m="write">Пишу сам</button><button class="chip" type="button" data-m="open">Открываю по строке</button></div>
+  <div class="fsel" id="fsel"></div>
+  <div class="ftbl" id="ftbl"></div>
+  <div class="fbtns" id="fbOpen"><button class="primary" type="button" id="fNext">Открыть следующую</button><button class="ghost" type="button" id="fAll">Открыть все</button><button class="ghost" type="button" id="fHide">Скрыть заново</button></div>
+  <div class="fbar" id="fbWrite"><div class="fsum" id="fsum" hidden></div><div class="fbtns"><button class="primary" type="button" id="fCheck">Проверить</button><button class="ghost" type="button" id="fClear">Очистить</button></div></div>
+  <p class="part">Куда идет статья</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ПРОБНАЯ КР -->
+<section class="view" id="mock" role="tabpanel" aria-labelledby="tab-mock" hidden>
+  <div class="intro" id="mockIntro">
+    <h2>Пробная КР, вариант А</h2>
+    <p>Формат как на КР 19–20 октября: 6 вопросов по теории и 6 задач по темам, к каждой — управленческое суждение. 80 минут, решай на бумаге.</p>
+    <ul>
+      <li>Задачи составлены по типам из задачников к темам 1–2.3, цифры новые.</li>
+      <li>Промежуточные расчеты не округляй, только ответ.</li>
+      <li>После «Сдать» откроются решения. Поставь себе баллы — внизу будет сумма из 90.</li>
+    </ul>
+    <p class="small">Разбалловка как на фото варианта 1: блок 15 баллов, считаем вопрос 5, задача 5, суждение 5. Писавшие 20.10 говорят, что суждения весят почти половину баллов за задачи: не пропускай их.</p>
+    <button class="primary" id="mockStart">Начать, 80:00</button>
+  </div>
+  <div id="mockBody" hidden></div>
+  <div class="total" id="mockTotal" hidden><span>Твой результат: <span id="mockSum">0</span> из 90</span><button id="mockReset">Сбросить</button></div>
+</section>
+
+<!-- КАРТА -->
+<section class="view" id="map" role="tabpanel" aria-labelledby="tab-map" hidden>
+  <div class="map">
+    <div class="blk"><h3>Баланс</h3>
+      <ul><li><b>I.</b> НМА, ОС, инвестиционная недвижимость, финвложения, ОНА, прочие</li><li><b>II.</b> Запасы, активы к продаже, НДС по ценностям, дебиторка, финвложения, деньги, прочие</li><li><b>III.</b> УК, (собственные акции), переоценка, добавочный, резервный, НП</li><li><b>IV.</b> Заемные, ОНО, оценочные, прочие</li><li><b>V.</b> Заемные (и проценты), кредиторка, ДБП, оценочные, прочие</li><li>Пустые строки — прочерк</li></ul>
+      <div class="calc">А = К + О    К = А − О</div></div>
+    <div class="blk"><h3>ОФР</h3>
+      <div class="calc">Выручка − Себестоимость = Валовая
+− Коммерческие − Управленческие = От продаж
++ % к получ. − % к уплате
++ Прочие дох. − Прочие расх. = До налога
+− Налог на прибыль = Чистая</div>
+      <ul><li>Расходы пишем в скобках: (58)</li><li>Дивиденды в ОФР не идут</li></ul></div>
+    <div class="blk"><h3>Нераспределенная прибыль</h3>
+      <div class="calc">НПк = НПн + ЧП − Дивиденды − в резервный
+Кн = Кк − ЧП + Дивиденды</div>
+      <ul><li>НП на начало берем из таблицы — иначе баланс не сойдется</li><li>НП — источник средств, а не деньги</li></ul></div>
+    <div class="blk"><h3>ОДДС</h3>
+      <ul><li><b>Текущая:</b> покупатели, поставщики, зарплата, налоги, проценты уплаченные</li><li><b>Инвестиционная:</b> ОС, НМА, акции, займы выданные, полученные дивиденды и проценты</li><li><b>Финансовая:</b> кредиты (тело), эмиссия, выплаченные дивиденды</li><li>Касса ↔ счет — не поток</li></ul></div>
+    <div class="blk"><h3>Амортизация</h3>
+      <div class="calc">Линейный: (ПС − ЛС) / СПИ
+Уменьш. остаток: БСнач × k/СПИ, k = 2
+Сумма чисел: (ПС − ЛС) × ост.лет / Σлет
+По объему: (ПС − ЛС) / ресурс × выпуск
+Неполный год: × мес / 12
+Продажа: цена − БС</div>
+      <ul><li>Старт — с 1-го числа месяца после ввода</li></ul></div>
+    <div class="blk"><h3>Первоначальная стоимость</h3>
+      <ul><li><b>Да:</b> цена без НДС, доставка, монтаж, пошлины, посредник, страховка груза</li><li><b>Нет:</b> обучение персонала, хранение, реклама, управленческие, НДС к вычету</li><li>Проценты по кредиту — только если объект долго строят (инвестиционный актив)</li></ul></div>
+    <div class="blk"><h3>Запасы</h3>
+      <ul><li><b>ФИФО:</b> списываем старые партии, остаток по новым ценам</li><li><b>Средняя:</b> вся стоимость / все количество</li><li><b>Обесценение:</b> в баланс — меньшая из себестоимости и чистой цены продажи, по каждому виду</li><li>При росте цен ФИФО: себестоимость ↓, прибыль ↑</li></ul></div>
+    <div class="blk"><h3>Покупатели и поставщики</h3>
+      <div class="calc">ДЗк = ДЗн + продажи в долг − оплаты
+КЗк = КЗн + закупки − платежи
+Поступления = Выручка − ΔДЗ + ΔАвансов
+НДС из суммы = сумма × 22/122</div>
+      <ul><li>Аванс полученный — кредиторка, не выручка</li></ul></div>
+    <div class="blk"><h3>Зарплата</h3>
+      <div class="calc">НДФЛ 13% — удерживаем из зарплаты
+Взносы 30% + 0,2% — сверху, расход компании
+Затраты = ФОТ + взносы</div>
+      <ul><li>Расход — при начислении, не при выплате</li><li>Производственные — в себестоимость, админ. — управленческие</li></ul></div>
+    <div class="blk"><h3>Кредит</h3>
+      <div class="calc">% в месяц = Сумма × ставка / 12
+Долг на дату = тело + неоплаченные %</div>
+      <ul><li>Получение — не доход, возврат тела — не расход</li><li>До погашения меньше года — переносим в краткосрочные</li></ul></div>
+    <div class="blk"><h3>Капитал</h3>
+      <ul><li>Регистрация: УК ↑ и долг участников ↑</li><li>Оплата: деньги/имущество ↑, долг ↓, капитал не меняется</li><li>Эмиссия дороже номинала: разница — добавочный</li><li>Отчисление в резервный — внутри капитала</li></ul></div>
+    <div class="blk"><h3>Выручка</h3>
+      <ul><li>5 условий: право по договору, сумма известна, выгода вероятна, собственность перешла, расходы известны</li><li>Услуга на период — признаем по частям</li><li>Расходы — в периоде своих доходов (соответствие)</li></ul></div>
+    <div class="blk warn wide"><h3>Оформление</h3><ul><li>Обе формы — всеми строками, пустые — прочерк</li><li>Расходы и вычитаемое — в скобках, иначе ошибка</li><li>Амортизация — со следующего месяца, всегда; ускоренный = уменьшаемый остаток, k = 2</li><li>Промежуточные расчеты не округлять</li><li>Проводок нет</li></ul></div>
+    <div class="blk warn wide"><h3>Суждение: 5 шагов</h3>
+      <ul><li>Прибыль, активы, обязательства, капитал, деньги — знак и сумма у каждой</li><li>Реальный эффект или перенос во времени?</li><li>Какое правило нарушено: стандарт, принцип</li><li>Последствия: налог, банк, инвесторы, следующий период</li><li>Вывод: принять или отклонить и что предложить</li></ul></div>
+  </div>
+</section>
+
+</div></main>
+<script id="data" type="application/json">[{"t": "t1", "q": "Какие основные характеристики содержатся в определении финансового (бухгалтерского) учета?", "a": "<p class=\"a\">Финансовый учет — процесс <b>сплошного, непрерывного и документального<\/b> сбора, измерения, регистрации и обобщения финансовой информации о хозяйствующем субъекте для обоснования суждений и принятия решений. Признаки: сплошной (все операции), непрерывный (без перерывов), документальный (каждая запись — на основании первичного документа), в денежном измерении. Результат учета — финансовая (бухгалтерская) отчетность.<\/p>", "h": true}, {"t": "t1", "q": "Какие задачи стоят перед финансовым учетом?", "a": "<p class=\"a\">1) Сформировать полную и достоверную информацию о деятельности организации и ее имущественном положении для внутренних и внешних пользователей. 2) Контролировать соблюдение законодательства при хозяйственных операциях. 3) Предотвращать отрицательные результаты, выявлять внутрихозяйственные резервы, обеспечивать финансовую устойчивость.<\/p>", "h": false}, {"t": "t1", "q": "Каким образом можно классифицировать пользователей финансовой отчетности?", "a": "<p class=\"a\"><b>Внешние:<\/b> инвесторы, банки, поставщики, покупатели, государственные органы, общественность. <b>Внутренние:<\/b> менеджмент, работники. Цель у всех одна — поддержка экономических решений: оценить текущее финансовое состояние, его динамику, факторы изменений, сделать прогноз.<\/p>", "h": false}, {"t": "t1", "q": "Дайте общую характеристику видов учета. Каково назначение каждого?", "a": "<p class=\"a\"><b>Финансовый (бухгалтерский)<\/b> — отчетность для внешних и внутренних пользователей, строго регулируется законом и стандартами, обязателен для всех, объект — организация целиком, отчетность годовая и промежуточная. <b>Налоговый<\/b> — расчет налоговой базы по Налоговому кодексу. <b>Управленческий<\/b> — информация для руководства, необязателен, регулируется внутренними методиками, объект — подразделения, периодичность — по потребности. <b>Статистический<\/b> — отчетность для Росстата.<\/p>", "h": false}, {"t": "t1", "q": "В чем заключается назначение Совета по международным стандартам финансовой отчетности?", "a": "<p class=\"a\">Совет по МСФО (IASB) — независимый орган, который разрабатывает и утверждает международные стандарты финансовой отчетности. Цель — единые правила, чтобы отчетность компаний разных стран была понятна и сопоставима для инвесторов. МСФО ориентированы на акционеров и инвесторов. Российские стандарты (РСБУ) исторически ориентированы на государство и налоги, сейчас ФСБУ сближают с МСФО.<\/p>", "h": false}, {"t": "t1", "q": "Дайте характеристику каждого из уровней нормативного регулирования бухгалтерского учета в РФ.", "a": "<p class=\"a\"><b>1 уровень — законодательные акты:<\/b> Федеральный закон № 402-ФЗ «О бухгалтерском учете», Гражданский и Налоговый кодексы. <b>2 уровень — стандарты:<\/b> ФСБУ и ПБУ, их принимает Минфин: ПБУ 1/2008 «Учетная политика», ФСБУ 5/2019 «Запасы», ФСБУ 6/2020 «Основные средства». <b>3 уровень — инструкции, разъяснения, рекомендации:<\/b> план счетов, письма Минфина. <b>4 уровень — учетная политика организации:<\/b> внутренние документы.<\/p>", "h": false}, {"t": "t1", "q": "Что такое учетная политика организации и из каких основных элементов она состоит?", "a": "<p class=\"a\">Совокупность способов ведения бухгалтерского учета, принятая организацией: принципы, основы, условия, правила и практические подходы для подготовки отчетности. Элементы: рабочий план счетов, способы оценки активов (ФИФО или средняя для запасов), способы амортизации и лимит стоимости ОС, формы первичных документов, порядок инвентаризации, документооборот. Отдельно составляется для финансового и для налогового учета. Разрабатывает главный бухгалтер, утверждает руководитель.<\/p>", "h": false}, {"t": "t1", "q": "В каких случаях может осуществляться изменение учетной политики организации?", "a": "<p class=\"a\">Три случая: 1) изменились требования законодательства или стандартов; 2) организация разработала или выбрала новый способ учета, который дает более достоверную информацию; 3) существенно изменились условия хозяйствования (реорганизация, смена вида деятельности). Изменение обычно вводится с начала года и раскрывается в отчетности.<\/p>", "h": false}, {"t": "t1", "q": "Кто несет ответственность за организацию бухгалтерского учета в организации?", "a": "<p class=\"a\">Руководитель организации. Главный бухгалтер подчиняется руководителю и отвечает за формирование учетной политики, ведение учета и своевременное представление полной и достоверной отчетности.<\/p>", "h": false}, {"t": "t1", "q": "Кто может вести учет в организации?", "a": "<p class=\"a\">В зависимости от объема работы руководитель может: 1) создать бухгалтерскую службу во главе с главным бухгалтером; 2) ввести в штат должность бухгалтера; 3) передать учет по договору сторонней организации или централизованной бухгалтерии; 4) вести учет лично. Последнее разрешено не всем организациям, в основном малому бизнесу.<\/p>", "h": false}, {"t": "t1", "q": "Что показывает бухгалтерский баланс?", "a": "<p class=\"a\">Финансовое положение организации на отчетную дату. Актив — какие у нее ресурсы. Пассив — за счет каких источников они сформированы: собственный капитал и обязательства. Баланс — «снимок» на дату, в отличие от ОФР и ОДДС, которые показывают поток за период.<\/p>", "h": false}, {"t": "t1", "q": "По какому принципу и как сгруппированы ресурсы организации в активе баланса?", "a": "<p class=\"a\">По сроку использования, то есть по ликвидности. Раздел I «Внеоборотные активы» — используются больше 12 месяцев: ОС, НМА, долгосрочные финансовые вложения. Раздел II «Оборотные активы» — до 12 месяцев: запасы, дебиторская задолженность, краткосрочные финансовые вложения, денежные средства. В российском балансе статьи идут от менее ликвидных к более ликвидным.<\/p>", "h": false}, {"t": "t1", "q": "По какому принципу и как сгруппированы источники образования ресурсов в пассиве баланса?", "a": "<p class=\"a\">По принадлежности и срочности. Раздел III «Капитал и резервы» — собственные источники. Раздел IV «Долгосрочные обязательства» — со сроком погашения больше 12 месяцев. Раздел V «Краткосрочные обязательства» — до 12 месяцев: кредиторская задолженность, краткосрочные кредиты.<\/p>", "h": false}, {"t": "t1", "q": "Чем внеоборотные активы отличаются от оборотных?", "a": "<p class=\"a\"><b>Срок:<\/b> внеоборотные используются больше 12 месяцев, оборотные — до 12 месяцев или в течение одного операционного цикла. <b>Перенос стоимости:<\/b> внеоборотные переносят стоимость на расходы частями, через амортизацию, и сохраняют форму. Оборотные потребляются целиком за один цикл и меняют форму: деньги → материалы → продукция → дебиторка → деньги. <b>Примеры внеоборотных:<\/b> здание, станок, патент, акции другой компании, купленные на годы. <b>Примеры оборотных:<\/b> сырье, товары, дебиторская задолженность покупателей, деньги на счете.<\/p>", "h": true}, {"t": "t1", "q": "Что называется статьей баланса? Приведите примеры.", "a": "<p class=\"a\">Строка баланса, которая показывает в деньгах однородную группу активов или источников. Примеры: «Основные средства», «Запасы», «Денежные средства», «Уставный капитал», «Нераспределенная прибыль», «Кредиторская задолженность».<\/p>", "h": false}, {"t": "t1", "q": "Чем объясняется равенство итогов актива и пассива баланса?", "a": "<p class=\"a\">Актив и пассив показывают одни и те же ресурсы с двух сторон: что у организации есть и откуда оно взялось. Каждый ресурс имеет источник, поэтому суммы равны: Активы = Капитал + Обязательства. Каждая операция записывается двойной записью: меняет обе стороны на одну сумму или перераспределяет внутри одной стороны, так что равенство не нарушается.<\/p>", "h": false}, {"t": "t1", "q": "Как называется общий итог баланса?", "a": "<p class=\"a\">Валюта баланса.<\/p>", "h": false}, {"t": "t1", "q": "Как определяется финансовый результат?", "a": "<p class=\"a\">Доходы за период минус расходы за период. Положительный результат — прибыль, отрицательный — убыток. Доходы и расходы признаются методом начисления: в периоде, когда произошли, а не когда пришли или ушли деньги. Показывается в ОФР.<\/p>", "h": false}, {"t": "t1", "q": "Какие виды прибыли раскрываются в отчете о финансовых результатах?", "a": "<p class=\"a\">Валовая прибыль → прибыль от продаж → прибыль до налогообложения → чистая прибыль. Дополнительно — совокупный финансовый результат: чистая прибыль плюс прочий совокупный доход.<\/p>\n<div class=\"calc\">Валовая = Выручка − Себестоимость продаж\nОт продаж = Валовая − Коммерческие − Управленческие\nДо налогообложения = От продаж + Прочие доходы (вкл. проценты к получению) − Прочие расходы (вкл. проценты к уплате)\nЧистая = До налогообложения − Налог на прибыль<\/div>", "h": false}, {"t": "t1", "q": "Как называются доходы и расходы по обычным видам деятельности?", "a": "<p class=\"a\">Доходы — выручка. Расходы — расходы по обычным видам деятельности: себестоимость продаж, коммерческие и управленческие расходы.<\/p>", "h": false}, {"t": "t1", "q": "Как рассчитывается показатель валовой прибыли?", "a": "<p class=\"a\">Выручка минус себестоимость продаж. Пример: выручка 1 000, себестоимость проданных товаров 650 — валовая прибыль 350.<\/p>", "h": false}, {"t": "t1", "q": "Каково предназначение отчета об изменениях капитала?", "a": "<p class=\"a\">Показать, как за период менялся каждый элемент собственного капитала: уставный, добавочный, резервный капитал, нераспределенная прибыль. Логика: остаток на начало + увеличения (чистая прибыль, эмиссия, дооценка) − уменьшения (дивиденды, убыток, выкуп акций) = остаток на конец. Нужен, чтобы оценить вклад собственного капитала в формирование активов и способность организации его наращивать.<\/p>", "h": false}, {"t": "t1", "q": "Чем нераспределенная прибыль отличается от чистой прибыли?", "a": "<p class=\"a\">Чистая прибыль — результат <b>одного периода<\/b>, это поток из ОФР. Нераспределенная прибыль — прибыль, <b>накопленная за все время<\/b> и не выплаченная собственникам, это остаток в разделе III баланса. Связь: НП на конец = НП на начало + чистая прибыль − дивиденды − отчисления в резервный капитал. НП — источник средств, а не деньги: она уже вложена в активы.<\/p>", "h": false}, {"t": "t1", "q": "Как представлена информация в отчете о движении денежных средств?", "a": "<p class=\"a\">Поступления и платежи за период разбиты на три вида деятельности: текущую, инвестиционную, финансовую. По каждому виду — сальдо (поступления минус платежи). Остаток на начало + сальдо трех видов = остаток на конец. Это сходится с деньгами в балансе.<\/p>", "h": false}, {"t": "t1", "q": "Какие виды поступлений и выбытий денежных средств относятся к текущей деятельности?", "a": "<p class=\"a\">Поступления от покупателей, в том числе авансы. Платежи поставщикам за сырье, товары, услуги. Оплата труда. Налоги, в том числе налог на прибыль. Проценты по кредитам и займам.<\/p>", "h": false}, {"t": "t1", "q": "Какие виды поступлений и выбытий денежных средств относятся к инвестиционной деятельности?", "a": "<p class=\"a\">Покупка и продажа внеоборотных активов: ОС, НМА. Покупка и продажа акций и долей других организаций. Выдача займов и их возврат. Полученные дивиденды и проценты по финансовым вложениям.<\/p>", "h": false}, {"t": "t1", "q": "Какие виды поступлений и выбытий денежных средств относятся к финансовой деятельности?", "a": "<p class=\"a\">Взносы собственников и эмиссия акций. Получение и погашение кредитов и займов. Выпуск и погашение облигаций. Выкуп собственных акций. Выплата дивидендов.<\/p>", "h": false}, {"t": "t1", "q": "Какие принципы и допущения финансового учета можно выделить?", "a": "<p class=\"a\"><b>Допущения учетной политики:<\/b> имущественная обособленность, непрерывность деятельности, временная определенность фактов хозяйственной жизни, последовательность применения учетной политики. <b>Требования к учетной политике:<\/b> полнота, осмотрительность, приоритет содержания перед формой, нейтральность, существенность, своевременность, рациональность. <b>Требования к финансовой отчетности:<\/b> полнота раскрытия, достоверность, нейтральность, существенность, последовательность, сопоставимость (данные минимум за два года).<\/p>", "h": true}, {"t": "t1", "q": "Каковы роль и назначение допущения имущественной обособленности?", "a": "<p class=\"a\">Активы и обязательства организации существуют отдельно от активов и обязательств ее собственников и других юрлиц. Поэтому в отчетности — только имущество организации. Пример: личная машина директора не попадает в баланс, а вклад собственника в уставный капитал становится имуществом организации.<\/p>", "h": false}, {"t": "t1", "q": "Каковы основные условия признания отдельных элементов?", "a": "<p class=\"a\">Объект признается в отчетности, если: 1) соответствует определению элемента — актива, обязательства, дохода или расхода; 2) вероятно, что организация получит или потеряет экономические выгоды; 3) его стоимость можно надежно измерить. Пример: репутацию, созданную своими силами, нельзя надежно оценить — она не признается активом.<\/p>", "h": false}, {"t": "t1", "q": "Какова роль и назначение допущения непрерывности деятельности? Почему оценка по исторической стоимости — основная база оценки?", "a": "<p class=\"a\">Предполагается, что организация продолжит работать в обозримом будущем и не собирается ликвидироваться. Раз активы не будут распродаваться, их цена продажи сейчас не важна: они оцениваются по фактическим затратам на приобретение (историческая стоимость), а стоимость ОС распределяется через амортизацию на срок использования. Историческая стоимость объективна: подтверждена документами и проверяема. Если непрерывность под угрозой, нужна оценка по цене возможной продажи.<\/p>", "h": false}, {"t": "t1", "q": "Какие альтернативные оценки используются? В каких случаях они достовернее исторической стоимости?", "a": "<p class=\"a\">Текущая (восстановительная) стоимость, справедливая (рыночная) стоимость, чистая стоимость продажи (цена продажи минус затраты на продажу), дисконтированная (приведенная) стоимость. Они достовернее, когда цены сильно меняются (инфляция), когда у актива есть активный рынок (акции на бирже), когда актив обесценился (запасы, которые можно продать только ниже себестоимости), когда деятельность может прекратиться.<\/p>", "h": false}, {"t": "t1", "q": "В чем отличие понятий «текущая стоимость» и «рыночная стоимость»?", "a": "<p class=\"a\">Текущая (восстановительная) стоимость — сколько пришлось бы заплатить сейчас, чтобы купить такой же актив. Это цена входа. Рыночная стоимость — сколько можно получить, продав актив на рынке сейчас. Это цена выхода. Для одного объекта они отличаются: разница — наценка продавца и затраты на сделку.<\/p>", "h": false}, {"t": "t1", "q": "Каковы роль и назначение допущения последовательности применения учетной политики?", "a": "<p class=\"a\">Принятые способы учета применяются одинаково из года в год. Это делает отчетность разных периодов сопоставимой: рост прибыли можно объяснить делом, а не сменой метода амортизации. Менять политику можно только по трем основаниям и с раскрытием влияния.<\/p>", "h": false}, {"t": "t1", "q": "Каковы роль и назначение допущения временной определенности фактов хозяйственной деятельности?", "a": "<p class=\"a\">Факты относятся к тому периоду, в котором произошли, независимо от того, когда пришли или ушли деньги. Это основа метода начисления. Пример: 25 августа заплатили аренду за сентябрь 30 тыс. руб. Расход — сентября, а в августе это аванс выданный (актив).<\/p>", "h": false}, {"t": "t1", "q": "Раскройте смысл критериев признания доходов. В чем смысл принципа соотнесения затрат и доходов?", "a": "<p class=\"a\">Выручка признается при пяти условиях (ПБУ 9/99): 1) у организации есть право на выручку по договору; 2) сумму можно определить; 3) есть уверенность, что экономические выгоды увеличатся (покупатель заплатит); 4) право собственности или риски перешли к покупателю, работа принята; 5) расходы по операции можно определить. Принцип соотнесения (соответствия): расходы признаются в том же периоде, что и доходы, ради которых понесены. Себестоимость проданного товара — расход периода продажи, а не периода покупки.<\/p>", "h": true}, {"t": "t21", "q": "Что такое основные средства? В каком разделе баланса они представлены?", "a": "<p class=\"a\">Активы с материально-вещественной формой, которые используются в производстве, для управленческих нужд или сдаются в аренду больше 12 месяцев и не предназначены для продажи (ФСБУ 6/2020). Раздел I «Внеоборотные активы», по балансовой (остаточной) стоимости.<\/p>", "h": false}, {"t": "t21", "q": "Каким критериям должны соответствовать активы, чтобы их признали основными средствами?", "a": "<p class=\"a\">1) Есть материально-вещественная форма. 2) Предназначен для производства и продажи продукции, работ, услуг, для управленческих нужд, охраны окружающей среды или для сдачи в аренду. 3) Будет использоваться больше 12 месяцев или больше операционного цикла. 4) Способен приносить экономические выгоды. Организация может установить лимит стоимости: дешевые предметы списываются в расходы сразу.<\/p>", "h": false}, {"t": "t21", "q": "Дайте характеристику состава основных средств. Какие группы можно выделить?", "a": "<p class=\"a\">Здания (цеха, офисы, склады). Сооружения (мосты, дороги, скважины). Машины и оборудование (станки, компьютеры). Транспортные средства. Производственный и хозяйственный инвентарь. Рабочий и продуктивный скот. Многолетние насаждения. Земельные участки и объекты природопользования — их не амортизируют. Отдельная группа — инвестиционная недвижимость: ее сдают в аренду или держат ради роста цены.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под инвентарным объектом? Примеры комплекса конструктивно сочлененных предметов.", "a": "<p class=\"a\">Единица учета ОС: объект со всеми приспособлениями, обособленный предмет или комплекс предметов, которые выполняют функцию только вместе. Примеры комплекса: компьютер (системный блок, монитор, клавиатура), производственная линия, станок с пультом управления. Если части комплекса существенны по стоимости и служат разные сроки, их учитывают как отдельные объекты: двигатель самолета отдельно от корпуса.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под группой основных средств?", "a": "<p class=\"a\">Совокупность объектов, однородных по характеру и способу использования: здания, машины, транспорт. Для всей группы применяются единые способы последующей оценки и амортизации.<\/p>", "h": false}, {"t": "t21", "q": "Что такое срок полезного использования ОС? Как он определяется?", "a": "<p class=\"a\">Период, в течение которого объект будет приносить экономические выгоды. Может измеряться в годах или в объеме продукции. Определяет организация при признании, исходя из ожидаемого срока использования, физического износа, морального устаревания и правовых ограничений (срок аренды). Срок проверяют в конце каждого года.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под балансовой стоимостью объекта ОС?", "a": "<p class=\"a\">Первоначальная (или переоцененная) стоимость минус накопленная амортизация и обесценение. Именно она стоит в балансе.<\/p>", "h": false}, {"t": "t21", "q": "Что такое первоначальная стоимость ОС? Какие затраты в нее включаются?", "a": "<p class=\"a\">Все фактические затраты на приобретение или создание объекта и доведение его до пригодного к использованию состояния. <b>Включаются:<\/b> цена поставщику без НДС к вычету, доставка, монтаж и наладка, пошлины, услуги посредников, проценты по кредиту, если объект — инвестиционный актив, будущие затраты на демонтаж (оценочное обязательство). <b>Не включаются:<\/b> обучение персонала, общехозяйственные расходы, проценты по кредиту на готовый объект, затраты после ввода в эксплуатацию, потери от простоя.<\/p>", "h": true}, {"t": "t21", "q": "Какие способы применяются для последующей оценки ОС?", "a": "<p class=\"a\">1) По первоначальной стоимости: ПС − накопленная амортизация − обесценение. 2) По переоцененной стоимости: объекты регулярно переоценивают до справедливой стоимости. Дооценка идет в добавочный капитал, уценка — в расходы, если раньше не было дооценки. Способ выбирается для группы целиком.<\/p>", "h": false}, {"t": "t21", "q": "Что такое амортизация? С какого момента она начинается, когда приостанавливается и прекращается?", "a": "<p class=\"a\">Постепенное распределение амортизируемой стоимости объекта на расходы в течение срока полезного использования. Начинается с 1-го числа месяца, следующего за вводом в эксплуатацию, — всегда, даже если объект ввели 1-го числа (правило ассистента Паньковой для КР). По ФСБУ 6/2020 при простое не приостанавливается. Прекращается при выбытии объекта и тогда, когда ликвидационная стоимость стала больше или равна балансовой. Земля и объекты, свойства которых не меняются, не амортизируются.<\/p>", "h": false}, {"t": "t21", "q": "Как амортизация влияет на статьи бухгалтерского баланса?", "a": "<p class=\"a\">Актив: основные средства ↓ на сумму амортизации. Пассив: амортизация — расход, она уменьшает прибыль, поэтому нераспределенная прибыль ↓. Если объект производственный, амортизация сначала входит в себестоимость продукции (запасы ↑), а в расход попадает при продаже. Деньги не меняются: амортизация — неденежный расход.<\/p>", "h": false}, {"t": "t21", "q": "Что такое накопленная амортизация?", "a": "<p class=\"a\">Сумма всей амортизации, начисленной по объекту с начала использования до отчетной даты.<\/p>", "h": false}, {"t": "t21", "q": "Как связаны балансовая стоимость ОС и накопленная амортизация?", "a": "<p class=\"a\">Балансовая стоимость = первоначальная стоимость − накопленная амортизация (− обесценение). Чем больше накопленная амортизация, тем ниже балансовая стоимость.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под ликвидационной стоимостью ОС?", "a": "<p class=\"a\">Сумма, которую организация получила бы при выбытии объекта, например продав его на лом, за вычетом затрат на выбытие, — если бы объект уже был в состоянии, ожидаемом в конце срока. Равна нулю, если поступлений не ожидается или они несущественны.<\/p>", "h": false}, {"t": "t21", "q": "Что такое амортизируемая величина объекта ОС?", "a": "<p class=\"a\">Первоначальная (переоцененная) стоимость минус ликвидационная стоимость. Именно ее распределяют через амортизацию.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под списанием ОС? В каких случаях и как оно осуществляется?", "a": "<p class=\"a\">Прекращение признания объекта: продажа, ликвидация из-за износа, авария, недостача, безвозмездная передача, вклад в уставный капитал другой организации, а также ситуация, когда объект больше не принесет выгод. Списывается балансовая стоимость. Разница между поступлениями от выбытия и балансовой стоимостью с затратами на выбытие — прочий доход или прочий расход.<\/p>", "h": false}, {"t": "t21", "q": "Что такое способ амортизации? Основные способы. Можно ли применять разные способы одновременно?", "a": "<p class=\"a\">Правило, по которому амортизируемая величина распределяется по периодам. Способы: линейный, уменьшаемого остатка, пропорционально объему продукции. В курсе также — способ суммы чисел лет. Разные способы для разных групп ОС применять можно. Для объектов одной группы способ должен быть единым.<\/p>", "h": false}, {"t": "t21", "q": "Каковы особенности линейной амортизации? Что такое норма амортизации и как она применяется?", "a": "<p class=\"a\">Амортизация начисляется равными суммами каждый год. Норма = 1 / СПИ (при СПИ 5 лет — 20% в год). Она применяется к амортизируемой величине.<\/p>\n<div class=\"calc\">Годовая амортизация = (ПС − ЛС) / СПИ = (ПС − ЛС) × Норма\nЗа неполный год — годовая / 12 × число месяцев<\/div>", "h": false}, {"t": "t21", "q": "Что представляет собой способ уменьшаемого остатка? Что такое норма и как она применяется?", "a": "<p class=\"a\">Ускоренный способ: каждый год норма применяется к балансовой стоимости на начало года. Остаток уменьшается, поэтому амортизация с каждым годом снижается. Норма = коэффициент ускорения × (1 / СПИ). Балансовая стоимость не опускается ниже ликвидационной.<\/p>\n<div class=\"calc\">Амортизация года = БС на начало года × Норма\nПример: ПС 1 000, СПИ 5 лет, k = 2 → норма 40%: 400; 240; 144…<\/div>", "h": false}, {"t": "t21", "q": "Как определить балансовую стоимость объекта (способ уменьшаемого остатка) на конец года t, зная ПС и норму?", "a": "<div class=\"calc\">БС на конец года t = ПС × (1 − Норма)<sup>t<\/sup>\nПример: 1 000 × (1 − 0,4)² = 360 на конец второго года<\/div>", "h": false}, {"t": "t21", "q": "Что такое коэффициент ускорения? Как он связан с нормой амортизации?", "a": "<p class=\"a\">Множитель к линейной норме, который ускоряет списание в первые годы. Норма уменьшаемого остатка = k × (1 / СПИ). Если в задаче коэффициент не указан, берут k = 2 («двойной уменьшаемый остаток»).<\/p>", "h": false}, {"t": "t21", "q": "Как определить норму амортизации для уменьшаемого остатка, если известны ПС, ЛС и СПИ?", "a": "<p class=\"a\">Норму подбирают так, чтобы к концу срока балансовая стоимость стала равна ликвидационной.<\/p>\n<div class=\"calc\">Норма = 1 − (ЛС / ПС)^(1/n)\nПример: ПС 1 000, ЛС 100, n = 3 → 1 − 0,1^(1/3) = 1 − 0,464 = 53,6%<\/div>", "h": false}, {"t": "t21", "q": "Каковы особенности уменьшаемого остатка, если ликвидационная стоимость равна нулю?", "a": "<p class=\"a\">Формула нормы через ЛС не работает: корень из нуля дает норму 100%. Норму берут через коэффициент ускорения. Остаток при этом никогда не доходит до нуля сам, поэтому в последний год списывают всю оставшуюся стоимость или в конце срока переходят на линейный способ.<\/p>", "h": false}, {"t": "t21", "q": "Что представляет собой способ суммы чисел лет? Применим ли он при нулевой ЛС?", "a": "<p class=\"a\">Годовая амортизация = амортизируемая величина × (число лет до конца срока) / (сумма чисел лет). Сумма чисел лет = n(n+1)/2. При n = 5: сумма 15, доли 5/15, 4/15, 3/15, 2/15, 1/15. Применим и при нулевой ЛС: способ работает с амортизируемой величиной, к концу срока она списывается точно.<\/p>", "h": false}, {"t": "t21", "q": "Что такое способ пропорционально объему производства? Когда применяется? Учитывается ли СПИ?", "a": "<p class=\"a\">Амортизация зависит от фактического выпуска. Применяется, когда износ зависит от интенсивности работы: станки, транспорт (по пробегу), добыча. Срок в годах не учитывается: «срок» задан общим ожидаемым объемом продукции.<\/p>\n<div class=\"calc\">Ставка на единицу = (ПС − ЛС) / общий ожидаемый объем\nАмортизация года = фактический выпуск × ставка<\/div>", "h": false}, {"t": "t21", "q": "Что такое изменение оценочных значений? Какие элементы амортизации к ним относятся? Причины.", "a": "<p class=\"a\">Корректировка оценки из-за новой информации. Это не ошибка. Оценочные значения амортизации: срок полезного использования, ликвидационная стоимость, способ амортизации. Причины: модернизация продлила срок, интенсивная эксплуатация его сократила, изменились цены на лом, изменился характер получения выгод от объекта.<\/p>", "h": false}, {"t": "t21", "q": "С какого момента применяются измененные оценочные значения?", "a": "<p class=\"a\">Перспективно: с периода, в котором их изменили, и дальше. Прошлую амортизацию не пересчитывают.<\/p>", "h": false}, {"t": "t21", "q": "Каковы особенности разных способов при изменении оценочных значений?", "a": "<p class=\"a\">Во всех способах база — текущая балансовая стоимость на дату изменения. <b>Линейный:<\/b> (БС − новая ЛС) / оставшийся срок. <b>Уменьшаемый остаток:<\/b> новая норма на оставшийся срок применяется к текущей БС. <b>По объему:<\/b> (БС − ЛС) / оставшийся ожидаемый объем.<\/p>", "h": false}, {"t": "t21", "q": "В каких случаях меняется первоначальная стоимость ОС? Как это влияет на амортизацию?", "a": "<p class=\"a\">Достройка, дооборудование, реконструкция, модернизация увеличивают ПС. Частичная ликвидация уменьшает. Меняется также при переоценке и при пересмотре оценочного обязательства. Новая балансовая стоимость распределяется на оставшийся срок, который может стать дольше: амортизацию пересчитывают перспективно.<\/p>", "h": false}, {"t": "t21", "q": "Что такое оценочные обязательства? Когда они включаются в первоначальную стоимость ОС?", "a": "<p class=\"a\">Обязательства с неопределенной суммой или сроком. В ПС включают обязательство по будущему демонтажу объекта, его утилизации и восстановлению окружающей среды, если обязанность возникает при приобретении или установке. Пример: нефтяная вышка, которую по лицензии нужно демонтировать. Сумму дисконтируют на дату признания.<\/p>", "h": false}, {"t": "t21", "q": "Что такое капитализация процентов? Когда проценты включаются в первоначальную стоимость ОС?", "a": "<p class=\"a\">Включение процентов по кредиту в стоимость актива вместо расходов (ПБУ 15/2008). Это возможно только для <b>инвестиционного актива<\/b> — объекта, который долго и дорого создается: строительство здания, монтаж сложной линии. Проценты, начисленные до ввода объекта в эксплуатацию, входят в ПС. После ввода — прочие расходы. Проценты по кредиту на покупку готового оборудования — сразу прочие расходы.<\/p>", "h": true}, {"t": "t21", "q": "Когда ликвидационная стоимость может оказаться больше балансовой? Как это влияет на амортизацию?", "a": "<p class=\"a\">Когда выросли цены на лом и металл или когда объект почти самортизирован. Тогда амортизация не начисляется, пока ЛС снова не станет меньше БС.<\/p>", "h": false}, {"t": "t21", "q": "Как начисляется амортизация при неполных первом и последнем годах?", "a": "<p class=\"a\"><b>Линейный:<\/b> годовая / 12 × число месяцев использования в году. <b>Уменьшаемый остаток:<\/b> за первый неполный год — годовая сумма по норме × месяцы / 12, дальше норма применяется к остатку, а последний год — тоже по месяцам. <b>Сумма чисел лет:<\/b> считают по годам использования (не календарным) и раскладывают по календарным годам пропорционально месяцам. <b>По объему:<\/b> неполнота года не важна, берется фактический выпуск.<\/p>", "h": false}, {"t": "t21", "q": "Что такое обесценение активов, возмещаемая сумма, справедливая стоимость, ценность использования? Причины. Как отражается?", "a": "<p class=\"a\">Обесценение — балансовая стоимость больше возмещаемой суммы. <b>Возмещаемая сумма<\/b> — большая из двух величин: справедливой стоимости за вычетом затрат на выбытие и ценности использования. <b>Справедливая стоимость<\/b> — цена продажи актива между участниками рынка на дату. <b>Ценность использования<\/b> — приведенная стоимость будущих денежных потоков от использования. Причины: моральный износ, повреждение, падение рыночных цен, простой, рост процентных ставок. Отражение: убыток от обесценения — прочий расход, БС ↓ до возмещаемой суммы. Дальше амортизация считается от новой БС.<\/p>", "h": false}, {"t": "t21", "q": "Особенности ценности использования при группировке ОС в единицы, генерирующие денежные средства.", "a": "<p class=\"a\">Если отдельный объект сам по себе потоков не дает (станок внутри линии), ценность использования считают для наименьшей группы активов с независимыми денежными потоками: цеха, магазина. Убыток от обесценения распределяется на активы этой группы пропорционально их балансовой стоимости.<\/p>", "h": false}, {"t": "t21", "q": "Что такое нематериальные активы? Условия признания. Примеры.", "a": "<p class=\"a\">Активы без материально-вещественной формы (ФСБУ 14/2022). Условия: будут приносить выгоды; используются больше 12 месяцев; организация их контролирует — есть исключительное право, патент, договор; их можно выделить от других активов; не предназначены для продажи. Примеры: программы и базы данных, изобретения, товарные знаки, промышленные образцы, ноу-хау, купленная деловая репутация.<\/p>", "h": false}, {"t": "t21", "q": "Охарактеризуйте классификационные группы НМА. Какие неосязаемые активы не могут быть НМА?", "a": "<p class=\"a\">Группы: произведения науки, литературы, искусства; программы для ЭВМ и базы данных; изобретения, полезные модели, промышленные образцы; товарные знаки; секреты производства (ноу-хау); селекционные достижения; деловая репутация. <b>Не НМА:<\/b> знания, квалификация и деловые качества работников — они неотделимы от людей. Также внутренне созданная репутация, расходы на рекламу и обучение, затраты на стадии исследований.<\/p>", "h": false}, {"t": "t21", "q": "Что такое гудвилл? Как он отражается в отчетности?", "a": "<p class=\"a\">Деловая репутация: превышение цены покупки бизнеса над справедливой стоимостью его идентифицируемых чистых активов. Возникает только при покупке. Положительный гудвилл в РФ — в составе НМА, амортизируется линейно 20 лет. По МСФО не амортизируется, а ежегодно проверяется на обесценение. Отрицательный — сразу прочий доход.<\/p>", "h": false}, {"t": "t21", "q": "Что является единицей учета НМА? Что такое инвентарный объект НМА?", "a": "<p class=\"a\">Инвентарный объект — совокупность прав из одного патента, свидетельства или договора, которая самостоятельно выполняет функцию: одна программа, один товарный знак.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под группой НМА?", "a": "<p class=\"a\">Однородные по назначению и способу использования объекты: программы, товарные знаки, патенты. Для группы — единые способы оценки и амортизации.<\/p>", "h": false}, {"t": "t21", "q": "Что такое срок полезного использования НМА? Как определяется? Примеры неопределенного срока.", "a": "<p class=\"a\">Период, в течение которого НМА приносит выгоды. Определяется по сроку действия прав (патент на изобретение — 20 лет) и по ожидаемому сроку использования. Неопределенный срок: товарный знак, регистрацию которого можно бесконечно продлевать; фирменное наименование; бессрочная лицензия.<\/p>", "h": false}, {"t": "t21", "q": "Что такое балансовая стоимость НМА?", "a": "<p class=\"a\">Первоначальная (переоцененная) стоимость минус накопленная амортизация и обесценение.<\/p>", "h": false}, {"t": "t21", "q": "Что такое первоначальная стоимость НМА? Какие затраты в нее включаются?", "a": "<p class=\"a\">Фактические затраты на приобретение или создание и доведение до использования: цена без НДС к вычету, патентные и регистрационные пошлины, услуги посредников, зарплата разработчиков и материалы на стадии разработки, проценты по инвестиционному активу. Не включаются: исследования, обучение, реклама, общехозяйственные расходы.<\/p>", "h": false}, {"t": "t21", "q": "Как может осуществляться последующая оценка НМА?", "a": "<p class=\"a\">По первоначальной стоимости за вычетом амортизации и обесценения или по переоцененной стоимости. Переоценка допустима только для НМА, у которых есть активный рынок.<\/p>", "h": false}, {"t": "t21", "q": "Что такое амортизация НМА? Когда приостанавливается? Особенности при неопределенном сроке.", "a": "<p class=\"a\">Распределение амортизируемой величины в течение срока. Не приостанавливается, кроме случая, когда ЛС ≥ БС. НМА с неопределенным сроком не амортизируют: ежегодно проверяют, не стал ли срок определенным, и тестируют на обесценение.<\/p>", "h": false}, {"t": "t21", "q": "Что такое накопленная амортизация НМА?", "a": "<p class=\"a\">Сумма амортизации, начисленной по объекту с начала использования до отчетной даты.<\/p>", "h": false}, {"t": "t21", "q": "Что такое ликвидационная стоимость НМА? Когда она ненулевая?", "a": "<p class=\"a\">Сумма, которую можно получить при выбытии НМА в конце срока. Обычно равна нулю. Ненулевая, если третье лицо обязалось купить НМА в конце срока или есть активный рынок, на котором его можно будет продать.<\/p>", "h": false}, {"t": "t21", "q": "Как определяется амортизируемая величина НМА?", "a": "<p class=\"a\">Первоначальная (переоцененная) стоимость минус ликвидационная стоимость.<\/p>", "h": false}, {"t": "t21", "q": "Какие способы амортизации применяются для НМА?", "a": "<p class=\"a\">Линейный, уменьшаемого остатка, пропорционально количеству продукции — как и для ОС.<\/p>", "h": false}, {"t": "t21", "q": "Можно ли применять разные способы амортизации для разных НМА?", "a": "<p class=\"a\">Да, для разных групп — разные. Внутри одной группы — единый способ.<\/p>", "h": false}, {"t": "t21", "q": "Как оцениваются НМА по переоцененной стоимости? Для каких применимо? Что такое активный рынок и справедливая стоимость?", "a": "<p class=\"a\">НМА регулярно переоценивают до справедливой стоимости, чтобы БС существенно от нее не отличалась. Применимо только при активном рынке: объекты однородны, продавцы и покупатели есть всегда, цены общедоступны. Пример — квоты, лицензии на такси. Справедливая стоимость — цена продажи актива при обычной сделке между участниками рынка на дату оценки.<\/p>", "h": false}, {"t": "t21", "q": "Как осуществляется учет переоценки НМА?", "a": "<p class=\"a\">Дооценка → добавочный капитал (переоценка). Если раньше была уценка через расходы, дооценку в ее пределах признают прочим доходом. Уценка сначала уменьшает прошлую дооценку в добавочном капитале, остаток — прочий расход. Накопленную амортизацию пересчитывают пропорционально.<\/p>", "h": false}, {"t": "t21", "q": "Что такое обесценение НМА? Как оно учитывается?", "a": "<p class=\"a\">Балансовая стоимость больше возмещаемой суммы — по тем же правилам, что для ОС. Убыток — прочий расход, БС ↓. НМА с неопределенным сроком и незавершенные вложения проверяют ежегодно.<\/p>", "h": false}, {"t": "t21", "q": "Что понимается под списанием НМА? Как оно отражается?", "a": "<p class=\"a\">Выбытие: продажа, передача, окончание срока действия прав, отказ от использования, утрата способности приносить выгоды. Списывается балансовая стоимость. Разница с поступлениями — прочий доход или расход.<\/p>", "h": false}, {"t": "t21", "q": "Что такое капитальные вложения в НМА? Критерии признания.", "a": "<p class=\"a\">Затраты на приобретение или создание НМА, которые еще не готовы к использованию (ФСБУ 26/2020). Признаются, если затраты обеспечат создание или приобретение НМА и их сумму можно определить.<\/p>", "h": false}, {"t": "t21", "q": "Какие затраты относятся к капвложениям в НМА, а какие нет?", "a": "<p class=\"a\"><b>Относятся:<\/b> оплата прав, затраты на разработку, пошлины, услуги посредников. <b>Не относятся:<\/b> исследования, обучение, реклама, общехозяйственные расходы, возмещаемые налоги, потери от простоя.<\/p>", "h": false}, {"t": "t21", "q": "Что такое обесценение капвложений в НМА? Как отражается?", "a": "<p class=\"a\">Накопленные затраты больше возмещаемой суммы будущего НМА: проект теряет перспективу. Убыток — прочий расход.<\/p>", "h": false}, {"t": "t21", "q": "Какие капвложения в НМА считаются завершенными?", "a": "<p class=\"a\">Те, по которым объект готов к использованию так, как задумано: права зарегистрированы, программа введена в эксплуатацию. Их переводят в НМА.<\/p>", "h": false}, {"t": "t21", "q": "В каких случаях списываются капвложения в НМА? Как отражается?", "a": "<p class=\"a\">Проект прекращен, получен отрицательный результат, вложения больше не принесут выгод. Сумма — прочий расход.<\/p>", "h": false}, {"t": "t21", "q": "Особенности признания НИОКР в качестве капвложений в НМА.", "a": "<p class=\"a\">Затраты на стадии исследований — расходы периода. Затраты на стадии разработки капитализируются, если доказано: проект технически осуществим, есть намерение и возможность использовать или продать результат, будут выгоды, хватит ресурсов, затраты можно надежно оценить.<\/p>", "h": false}, {"t": "t21", "q": "Что такое затраты на НИОКР? Стадии исследований и разработок. Примеры.", "a": "<p class=\"a\">Затраты на получение новых знаний и их применение для создания продукции и технологий. <b>Исследования<\/b> — поиск новых знаний без конкретного продукта: лабораторные эксперименты, поиск альтернативных материалов. <b>Разработка<\/b> — применение знаний к конкретному продукту: проектирование и испытание прототипа, опытная установка, тестирование новой модели.<\/p>", "h": false}, {"t": "t21", "q": "Что такое финансовые вложения? В каком разделе баланса они отражаются?", "a": "<p class=\"a\">Активы, которые приносят доход в виде процентов, дивидендов или роста стоимости (ПБУ 19/02). Долгосрочные (больше 12 месяцев) — раздел I, краткосрочные — раздел II.<\/p>", "h": false}, {"t": "t21", "q": "Назовите основные виды финансовых вложений.", "a": "<p class=\"a\">Акции и доли других организаций, облигации и векселя других организаций, вклады в уставные капиталы, выданные займы, депозиты (кроме до востребования), дебиторская задолженность, купленная по договору уступки права требования. Не финвложения: собственные выкупленные акции, недвижимость для аренды.<\/p>", "h": false}, {"t": "t21", "q": "Как определяется первоначальная стоимость финансовых вложений?", "a": "<p class=\"a\">Фактические затраты на приобретение без НДС: цена продавцу, услуги посредников и консультантов, прочие прямые затраты. Несущественные дополнительные затраты можно сразу отнести в прочие расходы.<\/p>", "h": false}, {"t": "t21", "q": "На какие группы делятся финвложения для последующей оценки?", "a": "<p class=\"a\">1) Те, по которым можно определить текущую рыночную стоимость: обращаются на организованном рынке. 2) Те, по которым ее определить нельзя.<\/p>", "h": false}, {"t": "t21", "q": "Как оцениваются финвложения с рыночной стоимостью?", "a": "<p class=\"a\">Переоцениваются до рыночной стоимости на отчетную дату (ежемесячно или ежеквартально). Разница — прочий доход или прочий расход.<\/p>", "h": false}, {"t": "t21", "q": "Как оцениваются финвложения без рыночной стоимости?", "a": "<p class=\"a\">По первоначальной стоимости. По долговым бумагам разницу между ценой покупки и номиналом можно равномерно относить на финрезультат за срок обращения. Если произошло устойчивое снижение стоимости, создают резерв под обесценение.<\/p>", "h": false}, {"t": "t21", "q": "Как определяется стоимость финвложений при выбытии?", "a": "<p class=\"a\">Рыночные — по последней оценке. Нерыночные — одним из способов: по стоимости каждой единицы, по ФИФО или по средней первоначальной стоимости.<\/p>", "h": false}, {"t": "t21", "q": "Учет выбытия по первоначальной стоимости каждой единицы.", "a": "<p class=\"a\">Списывается фактическая стоимость именно той бумаги или вклада, которые выбыли. Подходит для уникальных вложений: вклад в уставный капитал, конкретный заем.<\/p>", "h": false}, {"t": "t21", "q": "Особенности выбытия по стоимости первых по времени поступления единиц (ФИФО).", "a": "<p class=\"a\">Первыми списываются бумаги, купленные раньше всех. Остаток оценивается по ценам последних покупок.<\/p>", "h": false}, {"t": "t21", "q": "Учет выбытия по средней первоначальной стоимости.", "a": "<p class=\"a\">Средняя стоимость = общая стоимость бумаг вида / их количество. Выбывшие списываются по ней.<\/p>", "h": false}, {"t": "t21", "q": "Какие доходы и расходы возникают при поступлении, владении и выбытии финвложений?", "a": "<p class=\"a\"><b>Поступление:<\/b> несущественные затраты на покупку — прочие расходы. <b>Владение:<\/b> проценты и дивиденды — прочие доходы, переоценка рыночных — прочие доходы или расходы, резерв под обесценение — прочий расход. <b>Выбытие:<\/b> поступления от продажи — прочий доход, списанная стоимость — прочий расход, разница — прибыль или убыток от продажи.<\/p>", "h": false}, {"t": "t21", "q": "Что такое обесценение финвложений? Условия. Примеры.", "a": "<p class=\"a\">Устойчивое существенное снижение стоимости нерыночного вложения ниже ожидаемых выгод. Условия: на отчетную и предыдущую даты учетная стоимость существенно выше расчетной; за год расчетная стоимость существенно снизилась; нет оснований ждать восстановления. Примеры: эмитент или заемщик банкротится, компания долго работает в убыток, долг не возвращают. Отражение: резерв под обесценение, прочий расход.<\/p>", "h": false}, {"t": "t21", "q": "Что представляют собой финансовые обязательства? В каком разделе баланса?", "a": "<p class=\"a\">Обязанность по договору передать деньги или другой финансовый актив: кредиты, займы, выпущенные облигации, векселя, кредиторская задолженность. Больше 12 месяцев — раздел IV, до 12 месяцев — раздел V.<\/p>", "h": false}, {"t": "t21", "q": "Назовите основные виды финансовых обязательств.", "a": "<p class=\"a\">Банковские кредиты, займы, выпущенные облигации и векселя, кредиторская задолженность поставщикам, товарный и коммерческий кредит, обязательства по аренде.<\/p>", "h": false}, {"t": "t21", "q": "Что такое долговые ценные бумаги? Виды. Особенности учета.", "a": "<p class=\"a\">Бумаги, по которым эмитент обязан вернуть номинал и обычно заплатить проценты: облигации, векселя. Выпуск: деньги ↑, обязательство ↑ по номиналу. Дисконт или премия при размещении распределяются на срок обращения. Проценты (купон) — прочие расходы того периода, к которому относятся.<\/p>", "h": false}, {"t": "t21", "q": "Что такое кредитный договор? Особенности товарного и коммерческого кредита.", "a": "<p class=\"a\">Кредитный договор: банк предоставляет деньги, заемщик возвращает их с процентами. <b>Товарный кредит<\/b> — передаются вещи с родовыми признаками (сырье, зерно), возвращаются такие же вещи. <b>Коммерческий кредит<\/b> — отсрочка или рассрочка оплаты, аванс по договору поставки, возможно с процентами.<\/p>", "h": false}, {"t": "t21", "q": "Какие расходы возникают при привлечении займов и кредитов? Как они отражаются?", "a": "<p class=\"a\">Проценты и дополнительные расходы: комиссии, консультации, экспертиза (ПБУ 15/2008). Отражаются прочими расходами того периода, к которому относятся. Исключение — проценты, которые включаются в стоимость инвестиционного актива. Сам полученный кредит — не доход, а его возврат — не расход.<\/p>", "h": false}, {"t": "t22", "q": "Какие затраты включаются и не включаются в фактическую себестоимость запасов?", "a": "<p class=\"a\"><b>Включаются<\/b> (ФСБУ 5/2019): цена поставщику без НДС к вычету, доставка, страхование груза, таможенные пошлины, сертификация, услуги посредников, затраты на доведение до пригодного состояния. <b>Не включаются:<\/b> хранение на своем складе, реклама и маркетинг, общехозяйственные расходы, сверхнормативные потери, НДС к вычету. Авансы и оплаты поставщику — это расчеты, а не затраты: их тоже не складывают.<\/p>", "h": false}, {"t": "t22", "q": "Чем отличается метод средней себестоимости от метода ФИФО?", "a": "<p class=\"a\"><b>ФИФО:<\/b> запасы списываются в порядке поступления, первыми — самые ранние партии, остаток — по ценам последних партий. <b>Средняя:<\/b> все единицы оцениваются по средней цене = общая стоимость / общее количество. При росте цен ФИФО дает меньшую себестоимость продаж, большую прибыль и больший остаток запасов, а средняя сглаживает колебания. Общая сумма «списано + остаток» в обоих методах одна и та же.<\/p>", "h": true}, {"t": "t22", "q": "Что такое тест на обесценение запасов и когда он проводится?", "a": "<p class=\"a\">Сравнение фактической себестоимости запасов с чистой стоимостью продажи: ожидаемая цена продажи минус затраты на доработку и продажу. Если чистая стоимость продажи ниже, создается резерв под обесценение (расход), и запасы показываются по меньшей из двух оценок. Проводится на каждую отчетную дату (ФСБУ 5/2019). Причины: моральное устаревание, порча, падение цен.<\/p>", "h": false}, {"t": "t22", "q": "Почему важно правильно классифицировать затраты при определении себестоимости запасов?", "a": "<p class=\"a\">Если включить расход периода в запасы, например рекламу, активы и прибыль текущего периода завышены, а в периоде продажи прибыль занижена. Если не включить нужное, например доставку, — наоборот. Ошибка искажает баланс, ОФР, налоги, а также решения о цене и рентабельности.<\/p>", "h": false}, {"t": "t22", "q": "На какие три категории классифицируются денежные потоки в ОДДС?", "a": "<p class=\"a\">Текущие, инвестиционные, финансовые. Состав каждой — в вопросах темы 1 выше.<\/p>", "h": false}, {"t": "t22", "q": "Какие операции с денежными средствами являются денежными потоками, а какие нет?", "a": "<p class=\"a\"><b>Потоки<\/b> — платежи и поступления с внешними контрагентами: покупателями, поставщиками, банками, бюджетом, работниками. <b>Не потоки<\/b> — перемещения внутри организации: снятие наличных со счета в кассу, перевод между своими счетами, покупка эквивалентов (депозит до 3 месяцев). А также неденежные операции: амортизация, бартер, взаимозачет.<\/p>", "h": false}, {"t": "t22", "q": "Как рассчитывается остаток денежных средств на конец периода?", "a": "<div class=\"calc\">Остаток на конец = Остаток на начало + Поступления − Платежи\n= Остаток на начало + Сальдо текущей + Сальдо инвестиционной + Сальдо финансовой<\/div>", "h": false}, {"t": "t22", "q": "Какова роль денежных потоков в анализе финансового состояния?", "a": "<p class=\"a\">Показывают ликвидность и платежеспособность: может ли компания платить по долгам. Показывают, зарабатывает ли основная деятельность деньги, на что идут инвестиции, откуда берется финансирование. Сравнение с чистой прибылью показывает «качество прибыли»: подкреплена ли она деньгами.<\/p>", "h": false}, {"t": "t22", "q": "Почему компания может быть прибыльной, но испытывать дефицит денег?", "a": "<p class=\"a\">Прибыль считается методом начисления, а деньги — по факту. Причины разрыва: выручка признана, но покупатели не заплатили (дебиторка ↑); деньги ушли в запасы и оборудование — это активы, а не расходы; погашение тела кредита и выплата дивидендов — не расходы, но деньги уходят; выданы авансы поставщикам; погашена кредиторка.<\/p>", "h": false}, {"t": "t22", "q": "Что такое дебиторская задолженность? Ее виды.", "a": "<p class=\"a\">Суммы, которые должны организации. Виды: покупатели за отгруженное; авансы, выданные поставщикам; подотчетные лица; бюджет (переплата, НДС к возмещению); участники по вкладам в уставный капитал; заемщики. По сроку — краткосрочная и долгосрочная. По качеству — нормальная, просроченная, сомнительная, безнадежная.<\/p>", "h": false}, {"t": "t22", "q": "Как отражаются в учете продажи с отсрочкой платежа?", "a": "<div class=\"calc\">Отгрузка:  Дт Расчеты с покупателями   Кт Выручка\n           Дт Себестоимость продаж     Кт Товары\nОплата:    Дт Денежные средства        Кт Расчеты с покупателями<\/div>", "h": false}, {"t": "t22", "q": "Как отражаются в учете авансы от покупателей?", "a": "<div class=\"calc\">Аванс:     Дт Денежные средства        Кт Авансы полученные (кредиторка, не выручка)\nОтгрузка:  Дт Расчеты с покупателями   Кт Выручка\nЗачет:     Дт Авансы полученные        Кт Расчеты с покупателями<\/div>", "h": false}, {"t": "t22", "q": "Что такое анализ дебиторской задолженности по срокам и зачем его проводить?", "a": "<p class=\"a\">Дебиторку группируют по срокам возникновения или просрочки: до 30 дней, 30–60, 60–90, больше 90. Чем старше долг, тем ниже вероятность оплаты. Анализ нужен, чтобы рассчитать резерв по сомнительным долгам, выявить ненадежных покупателей и скорректировать условия отсрочки.<\/p>", "h": false}, {"t": "t22", "q": "Как рассчитать конечный остаток дебиторской задолженности?", "a": "<div class=\"calc\">ДЗ на конец = ДЗ на начало + Продажи с отсрочкой − Поступления от покупателей − Списанные безнадежные долги<\/div>", "h": false}, {"t": "t23", "q": "Что такое кредиторская задолженность? Раздел баланса. Примеры операций.", "a": "<p class=\"a\">Долги организации перед другими: поставщиками, персоналом, бюджетом, Социальным фондом, покупателями по полученным авансам, участниками по дивидендам. Раздел V «Краткосрочные обязательства». Возникает: купили товар с отсрочкой, начислили зарплату или налог, получили аванс. Погашается: оплатили, выплатили, отгрузили в счет аванса.<\/p>", "h": false}, {"t": "t23", "q": "Как денежные потоки влияют на дебиторскую и кредиторскую задолженность?", "a": "<p class=\"a\">Поступление от покупателя уменьшает его дебиторку, а если товара еще не было — увеличивает кредиторку по авансам полученным. Платеж поставщику уменьшает кредиторку, а если товар еще не получен — увеличивает дебиторку по авансам выданным.<\/p>", "h": false}, {"t": "t23", "q": "Расчеты с покупателями: отсрочка, немедленная оплата, аванс. Связь выручки, денег и задолженности.", "a": "<p class=\"a\">Отсрочка: выручка → дебиторка → деньги. Немедленная оплата: выручка = деньги. Аванс: деньги → кредиторка по авансам → отгрузка → выручка и зачет аванса.<\/p>\n<div class=\"calc\">Поступления от покупателей = Выручка − ΔДЗ покупателей + ΔКЗ по авансам полученным<\/div>", "h": false}, {"t": "t23", "q": "Расчеты с поставщиками: отсрочка, немедленная оплата, аванс. Связь закупок, денег и задолженности.", "a": "<div class=\"calc\">Платежи поставщикам = Закупки − ΔКЗ поставщикам + ΔДЗ по авансам выданным<\/div>", "h": false}, {"t": "t23", "q": "Что такое НДС? Как рассчитывается? Как отражается в договорах?", "a": "<p class=\"a\">Косвенный налог на добавленную стоимость: каждый продавец начисляет его с продаж и принимает к вычету налог, уплаченный поставщикам. Платит фактически конечный покупатель. НДС = база × ставка. С 2026 года основная ставка — 22% (так и в задачах курса), до этого была 20%. Бери ставку из условия. В договоре цена указывается «в том числе НДС» (НДС = цена × 22/122) или «плюс НДС».<\/p>", "h": false}, {"t": "t23", "q": "Что такое НДС с реализации (исходящий) и НДС с закупок (входящий)?", "a": "<p class=\"a\">Исходящий — начислен с выручки, организация должна его бюджету. Входящий — уплачен поставщикам в цене закупок, принимается к вычету. НДС к уплате = исходящий − входящий.<\/p>", "h": false}, {"t": "t23", "q": "Как определяется НДС с полученных авансов? НДС к уплате при авансах.", "a": "<p class=\"a\">При получении аванса продавец сразу начисляет НДС: аванс × 22/122. При отгрузке в счет аванса этот НДС принимается к вычету, чтобы не платить дважды.<\/p>\n<div class=\"calc\">НДС к уплате = НДС с реализации + НДС с полученных авансов − НДС с авансов, зачтенных при отгрузке − Входящий НДС<\/div>", "h": false}, {"t": "t23", "q": "Соотношение выручки, НДС с реализации, поступлений, ДЗ покупателей и КЗ по авансам.", "a": "<div class=\"calc\">Поступления от покупателей = Выручка без НДС + НДС с реализации − ΔДЗ покупателей + ΔКЗ по авансам полученным<\/div>", "h": false}, {"t": "t23", "q": "Как определяется НДС с выданных авансов? НДС к уплате при полученных и выданных авансах.", "a": "<p class=\"a\">Покупатель, заплатив аванс, может принять к вычету НДС, входящий в аванс. При получении товара этот НДС восстанавливается: вычет переходит на НДС с поступивших товаров.<\/p>\n<div class=\"calc\">НДС к уплате = (НДС с реализации + НДС с полученных авансов) − (входящий НДС + НДС с выданных авансов) − НДС с зачтенных полученных авансов + восстановленный НДС с зачтенных выданных авансов<\/div>", "h": false}, {"t": "t23", "q": "Соотношение закупок без НДС, НДС с закупок, платежей, КЗ поставщикам и ДЗ по авансам выданным.", "a": "<div class=\"calc\">Платежи поставщикам = Закупки без НДС + НДС с закупок − ΔКЗ поставщикам + ΔДЗ по авансам выданным<\/div>", "h": false}, {"t": "t23", "q": "Как ведутся расчеты с персоналом по оплате труда? Как начисляются НДФЛ, страховые взносы и взносы НСиПЗ?", "a": "<p class=\"a\">1) Начисление зарплаты: затраты (производство, управленческие, коммерческие) ↑, кредиторка перед персоналом ↑. 2) НДФЛ удерживается из зарплаты работника, обычно 13%: долг перед работником ↓, долг перед бюджетом ↑. При выплате налог перечисляют в бюджет. 3) Страховые взносы 30% и взносы от несчастных случаев 0,2–8,5% начисляет работодатель <b>сверх<\/b> зарплаты: затраты ↑, долг перед Социальным фондом ↑. 4) Выплата: долг перед персоналом ↓, деньги ↓. Зарплату платят дважды в месяц: аванс и окончательный расчет.<\/p>\n<div class=\"calc\">Начислено 100 → НДФЛ 13 → на руки 87; взносы 30 + 0,2 сверху\nЗатраты компании = 100 + 30,2 = 130,2 (НДФЛ не расход компании)<\/div>", "h": true}, {"t": "t23", "q": "Как расчеты с персоналом, бюджетом и Социальным фондом влияют на баланс, ОФР и ОДДС?", "a": "<p class=\"a\"><b>Баланс:<\/b> до выплаты — кредиторка перед персоналом, по НДФЛ, по взносам (раздел V). Зарплата производственных рабочих сидит в себестоимости запасов, пока продукция не продана. Остальное уменьшает прибыль → НП. <b>ОФР:<\/b> зарплата + взносы — в себестоимости продаж, управленческих или коммерческих расходах. <b>ОДДС:<\/b> выплата зарплаты, перечисление НДФЛ и взносов — текущая деятельность.<\/p>", "h": false}, {"t": "t23", "q": "Что представляют собой доходы и расходы? Какие поступления и выплаты ими не являются?", "a": "<p class=\"a\">Доходы — увеличение экономических выгод, которое увеличивает капитал (кроме вкладов собственников). Расходы — уменьшение выгод, которое уменьшает капитал (кроме выплат собственникам). <b>Не доходы:<\/b> полученный кредит, аванс от покупателя, вклад в уставный капитал, НДС в выручке, залог. <b>Не расходы:<\/b> покупка ОС и запасов (это активы), аванс поставщику, погашение кредита, дивиденды, вклад в капитал другой компании.<\/p>", "h": false}, {"t": "t23", "q": "В чем отличие доходов и расходов от обычной деятельности от прочих?", "a": "<p class=\"a\">Обычные — от основной деятельности: выручка, себестоимость, коммерческие и управленческие расходы. Прочие — все остальное: проценты, продажа ОС, курсовые разницы, штрафы, дивиденды полученные, списание долгов, обесценение. В ОФР прочие идут после прибыли от продаж.<\/p>", "h": false}, {"t": "t23", "q": "Всегда ли затраты являются расходами? Что значит «расходы — это истекшие затраты»?", "a": "<p class=\"a\">Нет. Затраты — потребленные или вложенные ресурсы. Они становятся расходом, когда их польза «истекла» в отчетном периоде. Купили станок — затрата, но актив. Его амортизация за год — расход. Материалы в непроданной продукции — затраты в запасах. При продаже они становятся расходом (себестоимостью).<\/p>", "h": false}, {"t": "t23", "q": "Что представляет собой выручка? Формы выручки.", "a": "<p class=\"a\">Доход от обычной деятельности: продажа продукции, товаров, работ, услуг. Формы: деньги, дебиторская задолженность, неденежная форма (бартер). Для банка выручка — проценты, для арендодателя — арендная плата.<\/p>", "h": false}, {"t": "t23", "q": "Каковы условия признания выручки?", "a": "<p class=\"a\">Пять условий одновременно (ПБУ 9/99): 1) право на выручку по договору; 2) сумму можно определить; 3) есть уверенность в получении выгод; 4) право собственности перешло к покупателю, работа принята; 5) расходы по операции можно определить. Если хоть одно не выполнено, полученные деньги — кредиторка, а не выручка. С 2027 года вводится ФСБУ 9/2025 «Доходы».<\/p>", "h": true}, {"t": "t23", "q": "Как определяется сумма выручки в зависимости от формы получения?", "a": "<p class=\"a\">Денежная — сумма поступления или дебиторки по договору, без НДС. Неденежная (бартер) — стоимость полученных ценностей по цене, по которой организация обычно приобретает такие же. С учетом всех скидок.<\/p>", "h": false}, {"t": "t23", "q": "Какие дополнительные элементы могут включаться в сумму выручки?", "a": "<p class=\"a\">Скидки и наценки по договору, проценты за отсрочку оплаты (коммерческий кредит), суммовые разницы.<\/p>", "h": false}, {"t": "t23", "q": "В каких случаях признанную выручку можно скорректировать?", "a": "<p class=\"a\">Покупатель вернул товар; дана скидка или бонус после продажи; цена изменена по соглашению сторон; исправляется ошибка.<\/p>", "h": false}, {"t": "t23", "q": "Особенность признания выручки по степени готовности. Когда применяется?", "a": "<p class=\"a\">Выручка признается постепенно, по мере выполнения работы, а не одной суммой в конце. Применяется к длительным работам и услугам, которые переходят через отчетные периоды: строительство, НИОКР, консалтинговые проекты. Условие — можно надежно определить степень готовности, выручку и расходы.<\/p>", "h": false}, {"t": "t23", "q": "Какие показатели используются для оценки степени готовности? Методы результатов и ресурсов.", "a": "<p class=\"a\"><b>Методы результатов<\/b> — доля выполненного объема: этапы, построенные метры, оценка эксперта. Прямо измеряют результат, но субъективны. <b>Методы ресурсов<\/b> — доля понесенных затрат в общей смете или доля трудозатрат. Проще посчитать, но искажают картину, если ресурсы закуплены впрок.<\/p>\n<div class=\"calc\">Степень готовности = Затраты на дату / Все сметные затраты\nВыручка периода = Цена договора × Степень готовности − Выручка, признанная раньше<\/div>", "h": false}, {"t": "t23", "q": "Каковы условия признания расходов по обычным видам деятельности?", "a": "<p class=\"a\">Три условия (ПБУ 10/99): 1) расход произведен по договору, закону или обычаю делового оборота; 2) сумму можно определить; 3) есть уверенность, что операция уменьшит экономические выгоды. Если не выполнено — это дебиторка (например, аванс), а не расход.<\/p>", "h": false}, {"t": "t23", "q": "Что означает принцип соответствия доходов и расходов?", "a": "<p class=\"a\">Расходы признаются в том периоде, в котором признаны доходы, ради которых они понесены. Если прямой связи нет, расход распределяется по периодам (амортизация) или признается сразу (реклама).<\/p>", "h": false}, {"t": "t23", "q": "Как определяется сумма расходов в зависимости от формы?", "a": "<p class=\"a\">Денежная — сумма оплаты или кредиторки, без НДС к вычету. Неденежная — стоимость переданных ценностей, по цене, по которой организация обычно продает такие же.<\/p>", "h": false}, {"t": "t23", "q": "Какие дополнительные элементы могут включаться в сумму расходов?", "a": "<p class=\"a\">Скидки и наценки, проценты за отсрочку оплаты поставщику (коммерческий кредит), суммовые разницы.<\/p>", "h": false}, {"t": "t23", "q": "В каких случаях признанные расходы можно скорректировать?", "a": "<p class=\"a\">Поставщик дал скидку после покупки, товар возвращен поставщику, цена пересмотрена, исправляется ошибка.<\/p>", "h": false}, {"t": "t23", "q": "Что представляют собой прочие доходы и расходы?", "a": "<p class=\"a\">Доходы и расходы не от основной деятельности: проценты к получению и уплате, дивиденды полученные, продажа ОС и НМА, курсовые разницы, штрафы и пени, списание долгов, переоценка и обесценение активов, оценочные резервы.<\/p>", "h": false}, {"t": "t23", "q": "Каковы особенности признания прочих доходов и расходов?", "a": "<p class=\"a\">Признаются по мере возникновения: штрафы — когда должник их признал или вынесено решение суда; проценты — за каждый период по договору; продажа ОС — когда перешло право собственности. В ОФР показываются развернуто. Свернуто допускается, если доход и расход возникли из одного факта: продажа и списание стоимости ОС.<\/p>", "h": false}, {"t": "t23", "q": "Что представляет собой капитал организации? Раздел баланса.", "a": "<p class=\"a\">Собственные источники финансирования: то, что останется собственникам после погашения всех долгов. Капитал = Активы − Обязательства. Раздел III «Капитал и резервы».<\/p>", "h": false}, {"t": "t23", "q": "Какие элементы входят в состав капитала?", "a": "<p class=\"a\">Уставный капитал, собственные выкупленные акции (со знаком минус), переоценка внеоборотных активов, добавочный капитал, резервный капитал, нераспределенная прибыль (непокрытый убыток).<\/p>", "h": false}, {"t": "t23", "q": "Как операции влияют на величину капитала? Примеры увеличения, уменьшения и отсутствия влияния.", "a": "<p class=\"a\"><b>Увеличивают:<\/b> взнос собственника в уставный капитал, доходы и прибыль, дооценка ОС. <b>Уменьшают:<\/b> расходы и убыток, начисление дивидендов, выкуп собственных акций, уценка. <b>Не влияют:<\/b> покупка ОС за деньги, получение кредита, оплата поставщику, получение долга от покупателя, отчисление в резервный капитал из НП — это перенос внутри капитала.<\/p>", "h": false}, {"t": "t23", "q": "Что такое уставный капитал? Особенности формирования в акционерных обществах.", "a": "<p class=\"a\">Сумма вкладов учредителей, закрепленная в уставе. Это минимальное имущество, которое гарантирует интересы кредиторов. В АО — номинальная стоимость размещенных акций: обыкновенных и привилегированных, а привилегированных — не больше 25% УК. Минимум: ПАО — 100 тыс. руб., непубличное АО — 10 тыс. руб. При регистрации: УК ↑ и задолженность участников по вкладам ↑. При оплате: деньги или имущество ↑, задолженность ↓.<\/p>", "h": false}, {"t": "t23", "q": "Что такое собственные акции? Как они отражаются в балансе?", "a": "<p class=\"a\">Акции, которые АО выкупило у своих акционеров. Это не актив: компания не может владеть сама собой. В разделе III показываются отдельной строкой со знаком минус (в скобках) по затратам на выкуп. Их нужно продать в течение года или погасить, уменьшив УК.<\/p>", "h": false}, {"t": "t23", "q": "Как задолженность акционеров по оплате акций отражается в балансе?", "a": "<p class=\"a\">Уставный капитал показывается в полной сумме по уставу. По новой форме баланса (ФСБУ 4/2023) неоплаченная часть вычитается в разделе III: строка «Собственные акции, принадлежащие обществу; задолженность акционеров по оплате акций», в скобках. По старой форме ее показывали дебиторской задолженностью в активе. В учете на счетах это дебиторка (счет 75).<\/p>", "h": false}, {"t": "t23", "q": "Что такое добавочный капитал? Какие операции на него влияют?", "a": "<p class=\"a\">Капитал сверх уставного, не из прибыли. Источники: эмиссионный доход (акции проданы дороже номинала), дооценка ВНА (отдельная строка «Переоценка внеоборотных активов»), вклады в имущество. Уменьшается при уценке ранее дооцененных объектов, при увеличении УК за счет добавочного капитала, при покрытии убытка.<\/p>", "h": false}, {"t": "t23", "q": "Что представляет собой резервный капитал? Как он формируется?", "a": "<p class=\"a\">Страховой запас капитала из чистой прибыли. В АО обязателен: не меньше 5% УК, пополняется ежегодно минимум на 5% чистой прибыли, пока не достигнет нормы. Используется на покрытие убытков, погашение облигаций, выкуп собственных акций.<\/p>", "h": false}, {"t": "t23", "q": "Что представляет собой нераспределенная прибыль?", "a": "<p class=\"a\">Прибыль, накопленная за все время работы и не распределенная: не выплачена дивидендами и не направлена в резервный капитал. Это источник финансирования активов, а не деньги в кассе.<\/p>", "h": false}, {"t": "t23", "q": "Как НП связана с чистой прибылью, резервным капиталом и дивидендами?", "a": "<div class=\"calc\">НП на конец = НП на начало + Чистая прибыль − Дивиденды начисленные − Отчисления в резервный капитал<\/div>\n<p class=\"a\">На КР 19–20 октября у половины не сошелся баланс именно из-за этой формулы: забывали НП на начало.<\/p>", "h": false}, {"t": "t23", "q": "Когда возникает непокрытый убыток? Его динамика.", "a": "<p class=\"a\">Когда накопленные убытки больше накопленной прибыли и НП становится отрицательной (в балансе — в скобках). Убыточный год увеличивает его, прибыльный — уменьшает. Покрывается резервным капиталом, добавочным капиталом, уменьшением УК.<\/p>", "h": false}, {"t": "t23", "q": "Из чего складывается финансовый результат? Что такое прочий совокупный доход и совокупный финансовый результат? Влияние на капитал.", "a": "<p class=\"a\">Прибыль от продаж ± прочие доходы и расходы − налог на прибыль = чистая прибыль. Прочий совокупный доход — изменения капитала, которые не входят в чистую прибыль: дооценка ВНА, курсовые разницы. Совокупный финансовый результат = чистая прибыль + прочий совокупный доход. Чистая прибыль увеличивает НП, переоценка — добавочный капитал.<\/p>", "h": false}, {"t": "t23", "q": "Как рассчитывается изменение отложенных налоговых обязательств?", "a": "<p class=\"a\">ОНО — налог на прибыль, который придется заплатить в будущем, потому что налоговая база сейчас меньше бухгалтерской прибыли из-за временных разниц. Пример: в налоговом учете ускоренная амортизация (ПБУ 18/02). Ставка налога на прибыль с 2025 года — 25%.<\/p>\n<div class=\"calc\">ОНО = Налогооблагаемые временные разницы × Ставка\nИзменение ОНО = ОНО на конец − ОНО на начало<\/div>", "h": false}, {"t": "t23", "q": "Что такое условный расход по налогу на прибыль? Как определить его величину?", "a": "<div class=\"calc\">Условный расход = Бухгалтерская прибыль до налогообложения × Ставка (25%)<\/div>\n<p class=\"a\">Налог, который был бы, если бы налоговая база совпадала с бухгалтерской прибылью.<\/p>", "h": false}, {"t": "t23", "q": "Что такое текущий налог на прибыль? Прямой и косвенный способы.", "a": "<p class=\"a\">Налог к уплате по декларации за период.<\/p>\n<div class=\"calc\">Прямой: Налоговая база × Ставка\nКосвенный: Условный расход + Постоянный налоговый расход − Постоянный налоговый доход + ΔОНА − ΔОНО<\/div>", "h": false}, {"t": "t23", "q": "Что такое суммарный расход по налогу на прибыль? Как рассчитывается?", "a": "<div class=\"calc\">Суммарный расход = Текущий налог + Отложенный налог (ΔОНО − ΔОНА)\n= Условный расход + ПНР − ПНД<\/div>\n<p class=\"a\">Именно он стоит в ОФР строкой «Налог на прибыль».<\/p>", "h": false}, {"t": "t23", "q": "На какие элементы баланса влияет учет налога на прибыль?", "a": "<p class=\"a\">Отложенные налоговые активы — раздел I. Отложенные налоговые обязательства — раздел IV. Задолженность по текущему налогу — кредиторка в разделе V, переплата — дебиторка. И через чистую прибыль — нераспределенная прибыль в разделе III.<\/p>", "h": false}]</script>
+<script src="assets/course_m2.js"></script>
+<script src="assets/shell.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('finuch:progress'));}catch(e){}}
+
+/* ---------- данные ---------- */
+var CARDS=JSON.parse($('data').textContent);
+var F=[
+['Балансовое уравнение. Как найти капитал?','<div class="calc">Активы = Капитал + Обязательства\nКапитал = Активы − Обязательства</div>'],
+['Нераспределенная прибыль на конец года — формула','<div class="calc">НПк = НПн + Чистая прибыль − Дивиденды − Отчисления в резервный капитал</div><p>НП на начало берут из условия. На КР 19–20.10 у половины не сошелся баланс именно здесь.</p>'],
+['Капитал на начало года, если известен капитал на конец, доходы, расходы и дивиденды','<div class="calc">Кк = Кн + ЧП − Див\nКн = Кк − (Доходы − Расходы) + Див</div>'],
+['Лестница ОФР: от выручки до чистой прибыли','<div class="calc">Выручка − Себестоимость = Валовая\nВаловая − Коммерческие − Управленческие = От продаж\nОт продаж + % к получению − % к уплате + Прочие доходы − Прочие расходы = До налога\nДо налога − Налог на прибыль = Чистая прибыль</div>'],
+['Линейная амортизация: годовая и месячная','<div class="calc">Год = (ПС − ЛС) / СПИ\nМесяц = Год / 12</div><p>Начисление — с 1-го числа месяца после ввода в эксплуатацию.</p>'],
+['Способ уменьшаемого остатка: как считать амортизацию года','<div class="calc">Амортизация = БС на начало года × k / СПИ   (k = 2, если не дан)\nПервый неполный год: × месяцы / 12</div><p>В последний год списывают весь остаток до ЛС.</p>'],
+['Способ суммы чисел лет','<div class="calc">Год = (ПС − ЛС) × Оставшиеся годы / (n(n+1)/2)\nn = 5 → доли 5/15, 4/15, 3/15, 2/15, 1/15</div>'],
+['Амортизация пропорционально объему продукции','<div class="calc">Ставка = (ПС − ЛС) / Весь ресурс\nАмортизация = Выпуск за период × Ставка</div>'],
+['Норма уменьшаемого остатка, если известны ПС, ЛС и n','<div class="calc">Норма = 1 − (ЛС / ПС)^(1/n)</div>'],
+['Финансовый результат от продажи основного средства','<div class="calc">Результат = Цена продажи − Балансовая стоимость</div><p>Плюс — прочий доход, минус — прочий расход. Амортизацию досчитай по месяц продажи.</p>'],
+['Дебиторка покупателей на конец периода','<div class="calc">ДЗк = ДЗн + Продажи в долг − Оплаты покупателей − Списанные долги</div>'],
+['Кредиторка поставщикам на конец периода','<div class="calc">КЗк = КЗн + Закупки − Платежи поставщикам</div><p>Продажи сюда не берем — это дебиторка.</p>'],
+['Поступления от покупателей через выручку и изменение задолженности','<div class="calc">Поступления = Выручка − ΔДЗ покупателей + ΔКЗ по авансам полученным</div>'],
+['Как выделить НДС из суммы «в том числе НДС»','<div class="calc">НДС = Сумма × 22 / 122\nБез НДС = Сумма / 1,22</div><p>Ставка 22% с 2026 года. В старых задачах бывает 20% (20/120) и 18% (18/118).</p>'],
+['Зарплата: НДФЛ, взносы, затраты компании','<div class="calc">НДФЛ = Начислено × 13% (удерживается при выплате)\nК выплате = Начислено − НДФЛ − другие удержания\nВзносы = Начислено × (30% + 0,2%) — сверху\nЗатраты компании = Начислено + Взносы</div>'],
+['Проценты по кредиту и долг перед банком на дату','<div class="calc">% в месяц = Сумма × Годовая ставка / 12\nДолг = Тело + Начисленные, но не уплаченные %</div>'],
+['Резерв (оценочное обязательство) при нескольких исходах','<div class="calc">Резерв = Σ (Сумма исхода × Вероятность)\nИнтервал без вероятностей = (мин + макс) / 2</div>'],
+['Тест на обесценение запасов','<div class="calc">В баланс = min(Себестоимость; Чистая цена продажи)\nРезерв = Себестоимость − В баланс</div><p>По каждому виду отдельно, рост цен не учитываем.</p>'],
+['Остаток денег на конец периода через ОДДС','<div class="calc">Деньги к = Деньги н + Сальдо текущей + Сальдо инвестиционной + Сальдо финансовой</div>'],
+['Условный расход по налогу на прибыль','<div class="calc">Условный расход = Прибыль до налогообложения × 25%</div>']
+];
+F.forEach(function(f){CARDS.push({t:'f',q:f[0],a:f[1],h:false});});
+var R=[
+['Как писать баланс и ОФР на КР?','<p>Всеми строками формы, по порядку. Если по строке нет данных — прочерк. «Это плюсик, что вы это знаете и выписываете». Таблицу на КР не дадут. Форма — во вкладке «Формы».</p>'],
+['Как писать расходы и вычитаемые суммы в таблице?','<p>В скобках: (37), а не −37. Дурасова: без скобок считается ошибкой.</p>'],
+['С какого дня начисляется амортизация?','<p>С 1-го числа следующего месяца после ввода. Всегда, даже если ввели 1-го числа (Панькова).</p>'],
+['Что значит «ускоренный способ» в задаче?','<p>Уменьшаемый остаток с коэффициентом 2. Коэффициент не подбирать (АА через Панькову, 21.10).</p>'],
+['«Посчитайте амортизацию за первый год» — какой это год?','<p>Год использования, а не календарный: например, с мая по май (АА, 21.10).</p>'],
+['Пересмотрели срок: общий СПИ теперь 5 лет, год уже прошел. Сколько осталось?','<p>4 года: общий срок минус прошедшее (Панькова, 19.10).</p>'],
+['Начисленные, но не уплаченные проценты по кредиту — какая строка баланса?','<p>Заемные средства (краткосрочные), а не кредиторская задолженность — по шпаргалке Паньковой.</p>'],
+['Просят изменение денег по видам деятельности. Нужна таблица ОДДС?','<p>Нет: можно по пунктам — «1) текущая +500…». Таблица нужна, если просят построить ОДДС (Панькова). На КР1 (Часть 1) ОДДС не было.</p>'],
+['Будут ли на КР проводки?','<p>Нет. «Проводок в КР не будет!!» — Панькова, 16.10.</p>'],
+['Округлять промежуточные расчеты?','<p>Нет, только ответ (совет Дурасовой).</p>'],
+['Регистрация общества с уставным капиталом — как меняется баланс?','<p>По новой форме баланса (ФСБУ 4/2023) неоплаченные вклады показываются в разделе III в скобках, строкой «Собственные акции, принадлежащие обществу; задолженность акционеров по оплате акций». Тогда при регистрации капитал и валюта баланса не меняются, а растут при оплате. По старой форме и на счетах учета — дебиторская задолженность (75): при регистрации УК ↑ и дебиторка ↑. На КР напиши, по какой форме считаешь.</p>'],
+['Начислена и выплачена зарплата производственным рабочим. Что с балансом?','<p>Начисление: кредиторка ↑, нераспределенная прибыль ↓. Выплата: кредиторка ↓, деньги ↓. Итог: активы ↓, капитал ↓ (Панькова, 20.10). Строго: пока продукция не продана, затраты сидят в запасах.</p>'],
+['Директор предлагает списывать запасы методом ЛИФО. Что ответить?','<p>ЛИФО в России запрещен (ФСБУ 5/2019 разрешает только ФИФО, среднюю и по каждой единице). При росте цен ЛИФО завышает себестоимость и занижает прибыль и запасы. Отклонить, оставить ФИФО или среднюю.</p>'],
+['Директор предлагает брать деньги из кассы на премии и не отражать в учете. Что ответить?','<p>Нарушена полнота учета и имущественная обособленность: деньги ушли, а в учете их нет. Касса в учете не совпадет с фактической, расходы на оплату труда и НДФЛ со взносами занижены. Это искажение отчетности и уклонение от налогов. Отклонить: премию начислить, удержать НДФЛ, начислить взносы.</p>']
+];
+R.forEach(function(r){CARDS.push({t:'r',q:r[0],a:r[1],h:false});});
+
+CARDS.forEach(function(c,i){c.id=(c.t==='f'?'f':c.t==='r'?'r':'q')+i;});
+
+/* ---------- режимы ---------- */
+var VIEWS=['scope','cards','forms','mock','map'];
+function show(v){
+  if(VIEWS.indexOf(v)<0)v='scope';
+  if(v!=='cards'&&typeof endSession==='function')endSession();
+  VIEWS.forEach(function(x){$(x).hidden=(x!==v);$('tab-'+x).setAttribute('aria-selected',x===v?'true':'false');});
+  save('ft-view',v);
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show('cards');startSession('hit');});});
+document.querySelectorAll('.mode').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);window.scrollTo(0,0);});});
+
+/* ---------- карточки ---------- */
+var st=load('ft-cards',{});           // id -> {k:1|0, m:промахи}
+var SETS=[
+ {k:'hit',  n:'Было на КР',   f:function(c){return c.h;}, cls:'hit'},
+ {k:'r',    n:'Правила КР',   f:function(c){return c.t==='r';}, cls:'hit'},
+ {k:'f',    n:'Формулы',      f:function(c){return c.t==='f';}},
+ {k:'t1',   n:'Тема 1',       f:function(c){return c.t==='t1';}},
+ {k:'t21',  n:'2.1 ВНА',      f:function(c){return c.t==='t21';}},
+ {k:'t22',  n:'2.2 Оборотные',f:function(c){return c.t==='t22';}},
+ {k:'t23',  n:'2.3 Обязат. и капитал',f:function(c){return c.t==='t23';}},
+ {k:'all',  n:'Все вопросы',  f:function(c){return c.t!=='f'&&c.t!=='r';}},
+ {k:'miss', n:'Мои ошибки',   f:function(c){return (st[c.id]||{}).m>0;}}
+];
+var TOPIC={r:'Правило КР',t1:'Тема 1',t21:'2.1 Внеоборотные активы',t22:'2.2 Оборотные активы',t23:'2.3 Обязательства и капитал',f:'Формула'};
+var cur=load('ft-set','hit'); if(!SETS.some(function(s){return s.k===cur;}))cur='hit';
+var queue=[], revealed=false, sess=null;
+function setCards(){return CARDS.filter(SETS.filter(function(s){return s.k===cur;})[0].f);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function buildQueue(){
+  var list=setCards().filter(function(c){return !(st[c.id]&&st[c.id].k);});
+  queue=shuffle(list.slice()); revealed=false;
+}
+var ARROW='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+var DECKNOTE={hit:'попадались на КР1 (Часть 1)',r:'оформление и что снижает балл',f:'короткие расчетные формулы',all:'все контрольные вопросы',t1:'определение учета, принципы, отчеты',t21:'ОС, амортизация, НМА, финвложения',t22:'запасы, деньги, дебиторка',t23:'зарплата, выручка, капитал, налог',miss:'карточки, где ты ошибался'};
+function renderDecks(){
+  var box=$('decks'); box.textContent='';
+  SETS.forEach(function(s){
+    var all=CARDS.filter(s.f), n=all.length; if(s.k==='miss'&&!n)return;
+    var k=all.filter(function(c){return st[c.id]&&st[c.id].k;}).length, pc=n?Math.round(k/n*100):0;
+    var b=document.createElement('button'); b.type='button'; b.className='deck'+(s.cls?' '+s.cls:'');
+    b.innerHTML='<span class="dl"><b>'+s.n+'</b><small>'+(DECKNOTE[s.k]||'')+'</small><span class="dbar"><i style="width:'+pc+'%"></i></span></span><span class="dr">'+k+' / '+n+(k===n?' <em>готово</em>':'')+ARROW+'</span>';
+    b.addEventListener('click',function(){startSession(s.k);});
+    box.appendChild(b);
+  });
+}
+function startSession(k){
+  cur=k; save('ft-set',cur); buildQueue();
+  sess={total:queue.length,know:0,learn:{}};
+  $('deckPick').hidden=true; $('session').hidden=false; document.body.classList.add('focus');
+  $('sName').textContent=SETS.filter(function(s){return s.k===cur;})[0].n;
+  window.scrollTo(0,0); render();
+}
+function endSession(){
+  if(!sess)return; sess=null;
+  $('session').hidden=true; $('deckPick').hidden=false; document.body.classList.remove('focus');
+  renderDecks(); window.scrollTo(0,0);
+}
+function counts(){
+  if(!sess)return;
+  var done=sess.know, tot=sess.total;
+  $('sCount').textContent=done+' / '+tot;
+  $('sProg').style.width=(tot?Math.round(done/tot*100):100)+'%';
+  $('sKnow').textContent=sess.know; $('sLearn').textContent=Object.keys(sess.learn).length;
+}
+function foot(html){var f=$('sfoot'); f.innerHTML='<div class="col sf">'+html+'</div>';}
+function render(){
+  if(!sess)return; counts();
+  var stage=$('stage'); stage.textContent='';
+  if(!queue.length){
+    var all=setCards();
+    var d=document.createElement('div'); d.className='done';
+    d.innerHTML='<h2>'+(sess.total?'Набор пройден':'Здесь все выучено')+'</h2><p>'+(sess.total?'Знаю '+sess.know+' из '+sess.total+'. Ошибок в этом занятии: '+Object.keys(sess.learn).length+'.':'Все '+all.length+' карточек этого набора отмечены как выученные.')+'</p>';
+    stage.appendChild(d);
+    foot('<button class="btn ghostb" type="button" id="bAgain">Пройти заново</button><button class="btn show" type="button" id="bBack">К наборам</button>');
+    $('bBack').addEventListener('click',endSession);
+    $('bAgain').addEventListener('click',function(){all.forEach(function(c){if(st[c.id])st[c.id].k=0;});save('ft-cards',st);startSession(cur);});
+    return;
+  }
+  var c=queue[0], s=st[c.id]||{};
+  var card=document.createElement('article'); card.className='card'+(revealed?' open':''); card.setAttribute('aria-live','polite');
+  var meta='<div class="meta"><span>'+TOPIC[c.t]+'</span>'+(c.h?'<span class="hitb">было на КР</span>':'')+(s.m?'<span class="miss">ошибок: '+s.m+'</span>':'')+'</div>';
+  card.innerHTML=meta+'<div class="q">'+c.q+'</div>'+(revealed?'<div class="ans">'+c.a+'</div>':'<p class="hint">Ответь вслух или на бумаге: определение, признаки, пример, влияние на отчетность. Потом открой ответ.</p>');
+  stage.appendChild(card);
+  if(!revealed){
+    foot('<button class="btn show wide" type="button" id="bShow">Показать ответ</button>');
+    $('bShow').addEventListener('click',reveal);
+  }else{
+    foot('<p class="fq">Вспомнил правильно?</p><button class="btn no" type="button" id="bNo">'+IXX+' Еще учу</button><button class="btn yes" type="button" id="bYes">'+ICHK+' Знаю</button>');
+    $('bNo').addEventListener('click',function(){grade(false);});$('bYes').addEventListener('click',function(){grade(true);});
+  }
+}
+function reveal(){revealed=true;render();}
+function grade(ok){
+  var c=queue.shift(), s=st[c.id]||{k:0,m:0};
+  if(ok){s.k=1;sess.know++;}else{s.m=(s.m||0)+1;s.k=0;sess.learn[c.id]=1;queue.splice(Math.min(3,queue.length),0,c);}
+  st[c.id]=s; save('ft-cards',st); revealed=false; render(); window.scrollTo(0,0);
+}
+$('sClose').addEventListener('click',endSession);
+document.addEventListener('keydown',function(e){
+  if(!sess||e.target.matches('input,select,textarea'))return;
+  if(e.key==='Escape'){endSession();return;}
+  if(!queue.length)return;
+  if(!revealed&&(e.key===' '||e.key==='Enter')){e.preventDefault();reveal();}
+  else if(revealed&&(e.key==='ArrowRight'||e.key==='2')){e.preventDefault();grade(true);}
+  else if(revealed&&(e.key==='ArrowLeft'||e.key==='1')){e.preventDefault();grade(false);}
+});
+
+/* ---------- формы ---------- */
+var FORMS={
+ a:{n:'Баланс: актив',rows:[
+  ['s','I. Внеоборотные активы'],['r','Нематериальные активы','логотип, фирменный дизайн, исключительное право на программу'],['r','Основные средства','экскаватор, цех в собственности, кофемашина'],['r','Инвестиционная недвижимость','офис, купленный для сдачи в аренду'],['r','Финансовые вложения','акции других компаний, облигации, займы больше 12 мес.'],['r','Отложенные налоговые активы',''],['r','Прочие внеоборотные активы',''],['t','Итого по разделу I',''],
+  ['s','II. Оборотные активы'],['r','Запасы','материалы, товары, готовая продукция, незавершенное производство'],['r','Долгосрочные активы к продаже','станок или здание, которые решили продать'],['r','НДС по приобретенным ценностям','входящий НДС, еще не принятый к вычету'],['r','Дебиторская задолженность','покупатель не заплатил, аванс поставщику, подотчет'],['r','Финансовые вложения (за исключением денежных эквивалентов)','займы и депозиты до 12 мес.'],['r','Денежные средства и денежные эквиваленты','касса, расчетный счет, депозит до востребования'],['r','Прочие оборотные активы',''],['t','Итого по разделу II',''],['t','БАЛАНС','I + II']]},
+ p:{n:'Баланс: пассив',rows:[
+  ['s','III. Капитал'],['r','Уставный капитал','вклады учредителей по уставу'],['r','Собственные акции, принадлежащие обществу; задолженность акционеров по оплате акций','в скобках; в старой форме — «Собственные акции, выкупленные у акционеров»',['собст','акции']],['r','Накопленная дооценка внеоборотных активов','дооценка ОС; в старой форме — «Переоценка внеоборотных активов»',['дооце|переоц','внеоб']],['r','Добавочный капитал (без накопленной дооценки)','эмиссионный доход, вклад в имущество'],['r','Резервный капитал','часть прибыли на черный день'],['r','Нераспределенная прибыль (непокрытый убыток)','НП на начало + ЧП − дивиденды'],['t','Итого по разделу III',''],
+  ['s','IV. Долгосрочные обязательства'],['r','Заемные средства','кредит банка на 5 лет'],['r','Отложенные налоговые обязательства',''],['r','Оценочные обязательства','резервы со сроком более 12 месяцев'],['r','Прочие долгосрочные обязательства','обязательства > 12 мес.',['прочи','долго','обяза']],['t','Итого по разделу IV',''],
+  ['s','V. Краткосрочные обязательства'],['r','Заемные средства','кредит на 6 мес., начисленные проценты по кредиту'],['r','Кредиторская задолженность','поставщики, зарплата, налоги и взносы, авансы покупателей, дивиденды к выплате'],['r','Оценочные обязательства','резерв отпусков и гарантий до 12 мес.'],['r','Прочие краткосрочные обязательства','обязательства до 12 мес.',['прочи','кратк','обяза']],['t','Итого по разделу V',''],['t','БАЛАНС','III + IV + V = актив']]},
+ o:{n:'ОФР',rows:[
+  ['r','Выручка','без НДС'],['r','Себестоимость продаж','в скобках: материалы, зарплата рабочих, амортизация цеха'],['t','Валовая прибыль (убыток)','выручка − себестоимость'],['r','Коммерческие расходы','в скобках: реклама, доставка покупателям'],['r','Управленческие расходы','в скобках: зарплата директора и бухгалтера, аренда офиса'],['t','Прибыль (убыток) от продаж','валовая − коммерческие − управленческие'],['r','Доходы от участия в других организациях','дивиденды от акций другой компании'],['r','Проценты к получению','по депозиту, по выданному займу'],['r','Проценты к уплате','в скобках: по кредиту'],['r','Прочие доходы','продали кофемашину, аренда не основным бизнесом'],['r','Прочие расходы','в скобках: штраф, убыток от продажи ОС'],['t','Прибыль (убыток) до налогообложения',''],['r','Налог на прибыль','в скобках; в т. ч. текущий и отложенный'],['r','Прочее',''],['t','Чистая прибыль (убыток)','до налогообложения − налог']]},
+ odds:{n:'ОДДС',rows:[
+  ['s','Денежные потоки от текущих операций'],
+  ['r','Поступления от покупателей','оплата товаров и услуг, авансы полученные'],
+  ['r','Платежи поставщикам','за сырье, товары, работы, услуги'],
+  ['r','Платежи по оплате труда','выплата зарплаты работникам'],
+  ['r','Проценты по долговым обязательствам','уплаченные проценты по кредитам и займам'],
+  ['r','Налог на прибыль','и прочие налоги, уплаченные в бюджет'],
+  ['t','Сальдо денежных потоков от текущих операций','поступления − платежи'],
+  ['s','Денежные потоки от инвестиционных операций'],
+  ['r','Поступления от продажи внеоборотных активов','продажа ОС, НМА, возврат выданных займов'],
+  ['r','Полученные дивиденды и проценты','доходы от финансовых вложений и депозитов'],
+  ['r','Платежи на приобретение внеоборотных активов','покупка ОС, НМА, акций, выдача займов'],
+  ['t','Сальдо денежных потоков от инвестиционных операций','поступления − платежи'],
+  ['s','Денежные потоки от финансовых операций'],
+  ['r','Получение кредитов и займов','а также выпуск акций и облигаций'],
+  ['r','Погашение кредитов и займов','возврат тела долга'],
+  ['r','Выплата дивидендов собственникам','и выкуп собственных акций'],
+  ['t','Сальдо денежных потоков от финансовых операций','поступления − платежи'],
+  ['t','Сальдо денежных потоков за период','текущая + инвестиционная + финансовая'],
+  ['r','Остаток денежных средств на начало периода',''],
+  ['t','Остаток денежных средств на конец периода','сходится со строкой баланса']]},
+ oik:{n:'ОИК (Капитал)',rows:[
+  ['s','Величина капитала на начало периода'],
+  ['r','Уставный капитал','вклады учредителей по уставу'],
+  ['r','Собственные акции; задолженность акционеров','в скобках (вычитаемое)'],
+  ['r','Накопленная дооценка внеоборотных активов','переоценка ОС и НМА'],
+  ['r','Добавочный капитал','эмиссионный доход, вклады в имущество'],
+  ['r','Резервный капитал','отчисления на покрытие убытков'],
+  ['r','Нераспределенная прибыль (непокрытый убыток)','накопленная прибыль прошлых лет'],
+  ['s','Изменения капитала за период'],
+  ['r','Чистая прибыль (убыток)','из ОФР, увеличивает (уменьшает) НП'],
+  ['r','Переоценка внеоборотных активов','прочий совокупный доход'],
+  ['r','Дополнительный выпуск акций','увеличение УК и добавочного капитала'],
+  ['r','Дивиденды','в скобках — уменьшают НП и общий капитал'],
+  ['r','Отчисления в резервный капитал','перенос внутри капитала (итог не меняет)'],
+  ['t','Величина капитала на конец периода','капитал на начало + ЧП ± прочее − дивиденды']]} 
+};
+var fcur=load('ft-form','a'), fopen=0, fmiss=load('ft-fmiss',{});
+if(!FORMS[fcur])fcur='a';
+function fRender(){
+  var sel=$('fsel'); sel.textContent='';
+  Object.keys(FORMS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',k===fcur?'true':'false');b.innerHTML=FORMS[k].n+' <small>'+FORMS[k].rows.length+' строк</small>';b.addEventListener('click',function(){if(typeof resetClearArm==='function')resetClearArm();fcur=k;fopen=0;fres=null;save('ft-form',k);fRender();});sel.appendChild(b);});
+  [].forEach.call($('fmode').children,function(b){b.setAttribute('aria-pressed',b.dataset.m===fmode?'true':'false');});
+  $('fbOpen').hidden=fmode!=='open'; $('fbWrite').hidden=fmode!=='write';
+  if(fmode==='write'){fWrite();return;}
+  $('fsum').hidden=true;
+  var box=$('ftbl'); box.textContent='';
+  FORMS[fcur].rows.forEach(function(r,i){
+    var d=document.createElement('div'); var key=fcur+i;
+    d.className='frow'+(r[0]==='s'?' sec':'')+(r[0]==='t'?' tot':'')+(i>=fopen?' hid':'')+(fmiss[key]&&i<fopen?' miss':'');
+    d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tx"><b>'+r[1]+'</b>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div>';
+    if(i<fopen){d.title='Отметить строку, где ошибся';d.addEventListener('click',function(){fmiss[key]=!fmiss[key];save('ft-fmiss',fmiss);fRender();});}
+    box.appendChild(d);
+  });
+  $('fNext').disabled=fopen>=FORMS[fcur].rows.length;
+}
+$('fNext').addEventListener('click',function(){fopen=Math.min(fopen+1,FORMS[fcur].rows.length);fRender();});
+$('fAll').addEventListener('click',function(){fopen=FORMS[fcur].rows.length;fRender();});
+$('fHide').addEventListener('click',function(){fopen=0;fRender();});
+[].forEach.call(document.querySelectorAll('#fmode .chip'),function(b){b.addEventListener('click',function(){if(typeof resetClearArm==='function')resetClearArm();fmode=b.dataset.m;save('ft-fmode',fmode);fres=null;fRender();});});
+var SEC={I:['I','Внеоборотные'],II:['II','Оборотные'],III:['III','Капитал'],IV:['IV','Долгосрочные'],V:['V','Краткосрочные'],O:['ОФР','Доход, расход']};
+var QZ=[
+ ['Экскаватор в собственности','I','Основные средства'],['Офис, купленный, чтобы сдавать в аренду','I','Инвестиционная недвижимость'],['Акции другой компании, купленные на 3 года','I','Финансовые вложения'],['Исключительное право на программу','I','Нематериальные активы'],['Заем, выданный партнеру на 2 года','I','Финансовые вложения'],
+ ['Станок, который компания решила продать','II','Долгосрочные активы к продаже'],['Мука и стаканчики на складе','II','Запасы'],['Незавершенное производство','II','Запасы'],['Товары для перепродажи','II','Запасы'],['Входящий НДС, еще не принятый к вычету','II','НДС по приобретенным ценностям'],['Аванс, выданный поставщику','II','Дебиторская задолженность'],['Покупатель еще не заплатил за отгруженное','II','Дебиторская задолженность'],['Деньги, выданные сотруднику под отчет','II','Дебиторская задолженность'],['Заем, выданный другой компании на 4 месяца','II','Финансовые вложения (за исключением денежных эквивалентов)'],['Депозит до востребования','II','Денежные средства и денежные эквиваленты'],
+ ['Вклады учредителей по уставу','III','Уставный капитал'],['Выкупленные у акционеров собственные акции','III','Собственные акции — в скобках'],['Дооценка здания','III','Переоценка внеоборотных активов'],['Акции проданы дороже номинала: разница','III','Добавочный капитал'],['Отчисление 5% прибыли в резерв','III','Резервный капитал'],['Прибыль прошлых лет, не выплаченная дивидендами','III','Нераспределенная прибыль'],['Выплаченные дивиденды','III','уменьшают нераспределенную прибыль, в ОФР не идут'],
+ ['Кредит банка на 5 лет','IV','Заемные средства'],
+ ['Кредит на 6 месяцев','V','Заемные средства'],['Начисленные, но не уплаченные проценты по кредиту','V','Заемные средства — по шпаргалке Паньковой, не кредиторка'],['Долг поставщику','V','Кредиторская задолженность'],['Начисленная, но не выплаченная зарплата','V','Кредиторская задолженность'],['НДФЛ удержан, еще не перечислен','V','Кредиторская задолженность'],['Начисленные страховые взносы','V','Кредиторская задолженность'],['Аванс, полученный от покупателя','V','Кредиторская задолженность — это еще не выручка'],['Объявленные, но не выплаченные дивиденды','V','Кредиторская задолженность'],['Резерв на оплату отпусков','V','Оценочные обязательства'],
+ ['Реклама','O','Коммерческие расходы'],['Зарплата директора','O','Управленческие расходы'],['Аренда офиса (не цеха)','O','Управленческие расходы'],['Амортизация оборудования цеха','O','Себестоимость продаж (через проданную продукцию)'],['Дивиденды, полученные от акций другой компании','O','Доходы от участия в других организациях'],['Проценты по депозиту','O','Проценты к получению'],['Проценты по кредиту за год','O','Проценты к уплате — в скобках'],['Деньги от продажи старой кофемашины','O','Прочие доходы, а ее остаточная стоимость — прочие расходы'],['Уплаченный штраф','O','Прочие расходы'],['Продажа товаров покупателям','O','Выручка — без НДС']
+];
+var qOrder=shuffle(QZ.map(function(_,i){return i;})), qi=0, qScore={ok:0,all:0};
+var ICHK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', IXX='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var SECN={I:'I. Внеоборотные активы',II:'II. Оборотные активы',III:'III. Капитал',IV:'IV. Долгосрочные обязательства',V:'V. Краткосрочные обязательства',O:'ОФР — отчет о финансовых результатах'};
+function qRender(){
+  var box=$('quiz'); var n=QZ.length, pos=qi%n, it=QZ[qOrder[pos]];
+  box.innerHTML='<div class="qtop"><div class="sbar"><i style="width:'+Math.round(pos/n*100)+'%"></i></div><span class="scount">'+(pos+1)+' / '+n+'</span></div>'+
+    '<p class="qscore">Верно '+qScore.ok+' из '+qScore.all+'</p><p class="qlabel">Куда пойдет в отчетности?</p><div class="item-q">'+it[0]+'</div><div class="olist" id="opts"></div><div id="qfb"></div>';
+  var opts=$('opts');
+  Object.keys(SECN).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='oopt';b.dataset.k=k;b.innerHTML='<span class="mk" aria-hidden="true"></span><span class="ot">'+SECN[k]+'</span>';b.addEventListener('click',function(){qAnswer(k,b);});opts.appendChild(b);});
+}
+function qAnswer(k,btn){
+  var it=QZ[qOrder[qi%QZ.length]]; if($('qfb').textContent)return;
+  var ok=k===it[1]; qScore.all++; if(ok)qScore.ok++;
+  [].forEach.call($('opts').children,function(b){
+    b.disabled=true;
+    if(b.dataset.k===it[1]){b.classList.add('ok');b.querySelector('.mk').innerHTML=ICHK;b.querySelector('.ot').insertAdjacentHTML('beforeend','<small>'+it[2]+'</small>');}
+    else if(b===btn){b.classList.add('bad');b.querySelector('.mk').innerHTML=IXX;}
+    else b.classList.add('dim');
+  });
+  $('qfb').innerHTML='<div class="qbar '+(ok?'ok':'bad')+'"><b>'+(ok?'Верно':'Не совсем — правильный ответ отмечен')+'</b><button class="btn show wide" type="button" id="qNext">Дальше</button></div>';
+  $('qNext').addEventListener('click',function(){qi++;qRender();var q=$('quiz');if(q.getBoundingClientRect().top<0)q.scrollIntoView({block:'start'});});
+  $('qNext').focus({preventScroll:true});
+}
+
+
+/* ---------- формы: пишу сам ---------- */
+var fmode=load('ft-fmode','write'), fdraft=load('ft-fdraft',{}), fres=null;
+var ABBR={'нма':'нематериальные активы','ос':'основные средства','ндс':'налог на добавленную стоимость','дз':'дебиторская задолженность','кз':'кредиторская задолженность','нп':'нераспределенная прибыль','ук':'уставный капитал','дс':'денежные средства','она':'отложенные налоговые активы','оно':'отложенные налоговые обязательства','фв':'финансовые вложения','дбп':'доходы будущих периодов','офр':'отчет','проц':'проценты'};
+var STOP={'итого':1,'по':1,'разделу':1,'раздел':1,'и':1,'в':1,'с':1,'за':1,'от':1,'на':1,'к':1,'у':1,'т':1,'ч':1,'др':1,'исключением':0};
+var ROMAN={'i':1,'ii':2,'iii':3,'iv':4,'v':5,'1':1,'2':2,'3':3,'4':4,'5':5};
+function norm(x){return (x||'').toLowerCase().replace(/ё/g,'е').replace(/<[^>]+>/g,' ').replace(/[^a-zа-я0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function expand(x){return norm(x).split(' ').map(function(w){return ABBR[w]||w;}).join(' ');}
+function stems(x){return expand(x).split(' ').filter(function(w){return w.length>=3&&!STOP[w]&&!ROMAN[w];}).map(function(w){return w.slice(0,5);});}
+function numeral(x){var m=norm(x).split(' ').filter(function(w){return ROMAN[w];});return m.length?ROMAN[m[0]]:0;}
+function lev(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];}for(j=0;j<=b.length;j++)d[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+function stemHit(s,list){return s.split('|').some(function(a){return list.some(function(w){return w===a||(a.length>=4&&w.length>=4&&lev(a,w)<=1);});});}
+function rowMatch(input,row){
+  var exp=row[1], inN=norm(input), expN=norm(exp), inS=stems(input), exS=row[3]||stems(exp.replace(/\(.*?\)/g,'')), en=numeral(exp), inn=numeral(input);
+  if(!inN)return 0;
+  if(en&&en!==inn)return 0;
+  if(/долгосроч/.test(expN)&&/краткоср/.test(inN))return 0;
+  if(/краткосроч/.test(expN)&&/долгоср/.test(inN))return 0;
+  if(!exS.length)return 1;
+  var hit=exS.filter(function(s){return stemHit(s,inS);}).length;
+  var sc=hit/exS.length;
+  if(/итого/.test(norm(exp))&&!/итог/.test(norm(input)))sc=0;
+  return sc;
+}
+function fCheck(){
+  var rows=FORMS[fcur].rows, d=fdraft[fcur]||[], res=[];
+  rows.forEach(function(r,i){
+    var v=d[i]||''; var sc=rowMatch(v,r);
+    if(sc>=0.6){res.push({ok:1});return;}
+    var other=-1; if(norm(v))rows.forEach(function(r2,j){if(other<0&&j!==i&&rowMatch(v,r2)>=0.6)other=j;});
+    res.push({ok:0,empty:!norm(v),other:other});
+  });
+  fres=res; fWrite();
+}
+function fWrite(){
+  var rows=FORMS[fcur].rows, d=fdraft[fcur]||(fdraft[fcur]=[]), box=$('ftbl'); box.textContent='';
+  var okN=0;
+  rows.forEach(function(r,i){
+    var w=document.createElement('div'); var st=fres?fres[i]:null; if(st&&st.ok)okN++;
+    w.className='frow wr'+(st?(st.ok?' good':' miss'):'');
+    var hint='';
+    if(st&&!st.ok){hint='<small class="fix">'+(st.empty?'Пусто — допиши':(st.other>=0?'Такая строка есть, но это строка '+(st.other+1)+'. Здесь: ':'Нет. Здесь: ')+'<b>'+r[1]+'</b>')+'</small>';}
+    w.innerHTML='<label class="n" for="fi'+i+'">'+(i+1)+'</label><div class="tx"><input id="fi'+i+'" type="text" autocomplete="off" spellcheck="false" placeholder="строка '+(i+1)+'" value="'+(d[i]||'').replace(/"/g,'&quot;')+'">'+hint+'</div>';
+    box.appendChild(w);
+    var inp=w.querySelector('input');
+    inp.addEventListener('input',function(){
+      d[i]=inp.value;save('ft-fdraft',fdraft);
+      w.classList.remove('good','miss');
+      var fx=w.querySelector('.fix');if(fx)fx.remove();
+      if(fres)fres[i]=null;
+    });
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var nx=$('fi'+(i+1));if(nx)nx.focus();else fCheck();}});
+  });
+  var sum=$('fsum'); sum.hidden=!fres;
+  var emN=fres?fres.filter(function(x){return x.empty;}).length:0;
+  if(fres)sum.innerHTML='<b>Верно '+okN+' из '+rows.length+'.</b> '+(okN===rows.length?'Форма написана правильно.':(emN?'Пусто: '+emN+'. ':'')+'Исправь подсвеченные строки и проверь еще раз.');
+}
+
+/* ---------- пробная КР ---------- */
+function q(sub){for(var i=0;i<CARDS.length;i++){if(CARDS[i].q.indexOf(sub)>=0)return CARDS[i];}return {q:sub,a:''};}
+var THEORY=[
+ q('основные характеристики содержатся в определении'),
+ q('Что такое первоначальная стоимость ОС'),
+ q('Чем отличается метод средней себестоимости от метода ФИФО'),
+ q('Чем нераспределенная прибыль отличается от чистой'),
+ q('Как ведутся расчеты с персоналом'),
+ q('Каковы условия признания выручки')
+];
+var TASKS=[
+{t:'Методологические основы. ОФР и баланс',
+ c:'<p>Данные на 31.12.20х5, тыс. руб. Нераспределенная прибыль на 01.01.20х5 — 70. За год объявлены и выплачены дивиденды 15. Составьте ОФР и баланс.</p><div class="tbl"><table><tr><th>Статья</th><th class="n">Сумма</th><th>Статья</th><th class="n">Сумма</th></tr><tr><td>Денежные средства</td><td class="n">24</td><td>Выручка</td><td class="n">260</td></tr><tr><td>Товары</td><td class="n">46</td><td>Себестоимость продаж</td><td class="n">150</td></tr><tr><td>Оборудование</td><td class="n">113</td><td>Коммерческие расходы</td><td class="n">22</td></tr><tr><td>Здание</td><td class="n">110</td><td>Управленческие расходы</td><td class="n">30</td></tr><tr><td>Дебиторская задолженность</td><td class="n">38</td><td>Проценты к уплате</td><td class="n">9</td></tr><tr><td>Программа (исключительное право)</td><td class="n">12</td><td>Доход от сдачи помещения в аренду</td><td class="n">7</td></tr><tr><td>Долг поставщикам</td><td class="n">41</td><td>Штраф уплаченный</td><td class="n">4</td></tr><tr><td>Долг по зарплате</td><td class="n">18</td><td>Налог на прибыль</td><td class="n">13</td></tr><tr><td>Долгосрочный кредит</td><td class="n">90</td><td>Уставный капитал</td><td class="n">100</td></tr></table></div>',
+ j:'Директор предлагает не начислять декабрьскую зарплату 18, а показать ее расходом января, когда ее выплатят. Как это повлияет на отчетность?',
+ s:'<ol><li>ОФР: валовая 260 − 150 = 110; от продаж 110 − 22 − 30 = 58; до налога 58 − 9 + 7 − 4 = 52; чистая прибыль 52 − 13 = 39.</li><li>НП на конец = 70 + 39 − 15 = 94. Это главная ловушка: без НП на начало баланс не сойдется.</li><li>Актив: НМА 12; ОС 113 + 110 = 223; запасы 46; дебиторка 38; деньги 24. Итого 343.</li><li>Пассив: УК 100; НП 94; долгосрочный кредит 90 (раздел IV); кредиторка 41 + 18 = 59 (раздел V). Итого 343. Сошлось.</li></ol>',
+ js:'Прибыль до налога +18, кредиторка −18, НП +18; активы и деньги без изменений. Это нарушение допущения временной определенности: работники отработали декабрь, расход декабря. Обязательства занижены, прибыль завышена, в январе — обратный эффект. Отклонить.'},
+{t:'Внеоборотные активы. Станок',
+ c:'<p>1 апреля 20х4 куплен станок за 600 тыс. руб. (без НДС). Доставка — 30, монтаж — 20, обучение операторов — 15, проценты по кредиту, взятому на покупку, — 12. Введен в эксплуатацию 20 апреля 20х4. СПИ 5 лет, ЛС — 0. Способ уменьшаемого остатка, коэффициент 2.</p><p>1) Первоначальная стоимость. 2) Амортизация за 20х4 и 20х5, БС на 31.12.20х5. 3) 30.06.20х6 станок продан за 300 — финансовый результат.</p>',
+ j:'Директор хочет с 20х5 перейти на линейный способ, чтобы прибыль 20х5 выросла. Как изменятся прибыль и баланс 20х5? Можно ли так делать?',
+ s:'<ol><li>ПС = 600 + 30 + 20 = 650. Обучение — расход периода. Проценты — прочий расход: станок готовый, это не инвестиционный актив.</li><li>Норма 2 / 5 = 40%. Начало — 1 мая 20х4, в 20х4 году 8 месяцев.</li><li>20х4: 650 × 40% × 8/12 = 173,33; БС = 476,67.</li><li>20х5: 476,67 × 40% = 190,67; БС на 31.12.20х5 = 286,00.</li><li>20х6, январь–июнь: 286 × 40% × 6/12 = 57,20; БС = 228,80. Результат: 300 − 228,80 = 71,20 — прочий доход.</li></ol>',
+ js:'Линейно: 650 / 5 = 130 в год против 190,67. Прибыль 20х5 +60,67, БС станка +60,67, НП +60,67, деньги без изменений. Смена способа — это смена учетной политики или оценочного значения. Нужно основание: изменился характер использования станка. «Хотим прибыль» — не основание, это нарушение последовательности. Экономика не меняется, расход переносится на следующие годы.'},
+{t:'Оборотные активы. Товары',
+ c:'<p>Март: остаток 01.03 — 40 шт. по 500 руб.; 05.03 поступило 60 шт. по 520; 12.03 отпущено 70 шт.; 20.03 поступило 50 шт. по 540; 28.03 отпущено 60 шт.</p><p>1) Себестоимость отпущенного и остаток по ФИФО. 2) То же по средней за месяц. 3) Чистая цена продажи остатка — 510 руб./шт. Тест на обесценение.</p>',
+ j:'Цены растут. Компания учитывает по средней, директор хочет перейти на ФИФО и не делать тест на обесценение. Как это повлияет на прибыль, налог и деньги?',
+ s:'<ol><li>ФИФО, 12.03: 40 × 500 + 30 × 520 = 35 600; осталось 30 × 520.</li><li>ФИФО, 28.03: 30 × 520 + 30 × 540 = 31 800. Отпущено всего 67 400. Остаток 20 × 540 = 10 800.</li><li>Средняя: (20 000 + 31 200 + 27 000) / 150 = 78 200 / 150 = 521,33. Отпущено 130 × 521,33 = 67 773,33. Остаток 20 × 521,33 = 10 426,67.</li><li>Тест: 510 меньше себестоимости в обоих методах. ФИФО: резерв 20 × 30 = 600, в балансе 10 200. Средняя: резерв 10 426,67 − 10 200 = 226,67, в балансе 10 200.</li></ol>',
+ js:'ФИФО: себестоимость меньше на 373,33, прибыль до налога +373,33, налог +93,33 (25%), денег станет меньше на налог. Без теста запасы завышены на 600 и нарушена осмотрительность. Переход возможен с начала года, с обоснованием, но прибыль от него «бумажная». Тест обязателен на каждую отчетную дату.'},
+{t:'Капитал. Акционерное общество',
+ c:'<p>10.01 зарегистрировано АО: уставный капитал 500 тыс. руб. (5 000 акций номиналом 100 руб.). 20.01 акционеры внесли деньгами 300 и оборудованием 150. 01.11 внесен остаток деньгами. 15.06 доп. эмиссия: 1 000 акций номиналом 100 руб. проданы по 130 руб. Чистая прибыль за год — 80. 31.12: 5% чистой прибыли отчислено в резервный капитал, объявлены промежуточные дивиденды 20 (выплата в январе).</p><p>1) Долг акционеров после регистрации, после 20.01 и на 31.12. 2) Капитал на 31.12 по элементам.</p>',
+ j:'На 31.12 на счете 70, в январе нужно заплатить поставщику 50. Акционеры хотят объявить дивиденды 60 вместо 20. Что изменится и что ты посоветуешь?',
+ s:'<ol><li>Регистрация: УК +500, долг акционеров +500 (по новой форме — в разделе III в скобках, по старой — дебиторка). После 20.01: 500 − 450 = 50. На 31.12: 0.</li><li>Эмиссия: деньги +130, УК +100 (1 000 × 100 руб.), добавочный +30.</li><li>Резервный: 80 × 5% = 4. НП = 80 − 4 − 20 = 56. Дивиденды 20 — кредиторка до выплаты.</li><li>Капитал: УК 600 + добавочный 30 + резервный 4 + НП 56 = 690.</li></ol>',
+ js:'НП 56 → 16, капитал 690 → 650, кредиторка по дивидендам +40. В январе денег 70 − 60 = 10, а поставщику нужно 50: кассовый разрыв, придется брать кредит. Юридически можно: УК оплачен, прибыль есть. Экономически опасно. Совет: оставить 20 или выплатить остаток после поступлений от покупателей.'},
+{t:'Обязательства. Кредит и зарплата',
+ c:'<p>01.10.20х5 получен кредит 900 тыс. руб. на 2 года под 20% годовых. Проценты начисляются ежемесячно, платятся раз в квартал в последний день квартала, тело — в конце срока. Зарплата за декабрь начислена 31.12: производство 250, администрация 150, аванс не выплачивался, выплата 05.01. НДФЛ 13% удерживается при выплате. Взносы 30% и 0,2%.</p><p>1) Проценты за 20х5 и долг по процентам на 31.12. 2) В каком разделе кредит. 3) Обязательства по зарплате на 31.12. 4) Расходы декабря на персонал.</p>',
+ j:'Кредит взят на покупку готового оборудования. Директор предлагает включить проценты 45 в стоимость этого оборудования. Как это повлияет на отчетность и можно ли так?',
+ s:'<ol><li>Проценты в месяц: 900 × 20% / 12 = 15. За октябрь–декабрь 45, уплачены 31.12 — долг по процентам 0.</li><li>Погашение 01.10.20х7 — больше 12 месяцев от 31.12.20х5: раздел IV, долгосрочные.</li><li>Перед персоналом 400 (НДФЛ 52 удержат 05.01). По НДФЛ 0. По взносам 400 × 30,2% = 120,8.</li><li>Расходы на персонал: 400 + 120,8 = 520,8. Из них производство 325,5 (в себестоимость), администрация 195,3 (управленческие).</li></ol>',
+ js:'Прибыль 20х5 +45, ОС +45, дальше прибыль ниже через амортизацию. Так нельзя: по ПБУ 15/2008 проценты включаются в стоимость только инвестиционного актива, который долго создают. Готовое оборудование таким не является. Проценты — прочие расходы. Отклонить.'},
+{t:'Доходы и расходы. Декабрь',
+ c:'<p>Операции декабря 20х5, тыс. руб.:</p><div class="tbl"><table><tr><th>Дата</th><th>Операция</th><th class="n">Сумма</th></tr><tr><td>01.12</td><td>Получена предоплата за годовую подписку с 01.12</td><td class="n">120</td></tr><tr><td>10.12</td><td>Отгружены товары, оплата в январе (себестоимость 180)</td><td class="n">300</td></tr><tr><td>15.12</td><td>Оплачена аренда за декабрь–февраль</td><td class="n">90</td></tr><tr><td>20.12</td><td>Получен банковский кредит</td><td class="n">200</td></tr><tr><td>28.12</td><td>Начислена зарплата за декабрь (выплата 05.01)</td><td class="n">70</td></tr><tr><td>30.12</td><td>Покупатель оплатил ноябрьскую отгрузку</td><td class="n">50</td></tr></table></div><p>Прибыль декабря методом начисления и кассовым методом.</p>',
+ j:'Директор хочет признать всю подписку 120 выручкой декабря. Как это повлияет на прибыль и баланс?',
+ s:'<ol><li>Начисление, доходы: подписка 120 / 12 = 10; товары 300. Итого 310.</li><li>Начисление, расходы: себестоимость 180; аренда за декабрь 90 / 3 = 30; зарплата 70. Итого 280. Прибыль 30.</li><li>Кассовый, поступления: подписка 120 + оплата за ноябрь 50 = 170. Кредит 200 — не доход ни в каком методе.</li><li>Кассовый, платежи: аренда 90. Прибыль 170 − 90 = 80.</li></ol>',
+ js:'Выручка и прибыль декабря +110, кредиторка по авансам −110, НП +110, деньги без изменений. Нарушено условие признания: услуга за 11 месяцев не оказана. Обязательства занижены, в следующем году выручка будет на 110 меньше. Отклонить.'}
+];
+var mock=load('ft-mock',{start:0,done:false,sc:{}}), tick=null;
+function opts(max,val){var h='';for(var i=0;i<=max;i++)h+='<option value="'+i+'"'+(+val===i?' selected':'')+'>'+i+'</option>';return h;}
+function renderMock(){
+  var body=$('mockBody'), started=!!mock.start;
+  $('mockIntro').hidden=started; body.hidden=!started; $('mockTotal').hidden=!mock.done;
+  if(!started){$('timer').classList.remove('on');return;}
+  var h=(mock.done?'':(left()===0?'<p class="small"><b>Время вышло.</b> Нажми «Сдать и открыть решения» для самопроверки или «Прервать без проверки».</p>':'<p class="small">Идет пробная КР. Решай на бумаге. Внизу — «Сдать» и «Прервать».</p>'))+'<p class="part">Часть 1. Теория — 6 вопросов</p>';
+  THEORY.forEach(function(c,i){
+    var id='t'+i;
+    h+='<div class="item"><div class="head"><span class="no">'+(i+1)+'</span><h3>'+c.q+'</h3></div>'+
+      (mock.done?'<div class="sol"><h4>Эталонный ответ</h4>'+c.a+'<label class="score">Мой балл <select data-k="'+id+'">'+opts(5,mock.sc[id]||0)+'</select> из 5</label></div>':'')+'</div>';
+  });
+  h+='<p class="part">Часть 2. Задачи — 6 тем</p>';
+  TASKS.forEach(function(t,i){
+    var a='a'+i,b='b'+i;
+    h+='<div class="item"><div class="head"><span class="no">'+(i+1)+'</span><h3>'+t.t+'</h3></div>'+t.c+'<p class="judge"><b>Суждение.</b> '+t.j+'</p>'+
+      (mock.done?'<div class="sol"><h4>Решение</h4>'+t.s+'<label class="score">Задача <select data-k="'+a+'">'+opts(5,mock.sc[a]||0)+'</select> из 5</label><h4>Суждение</h4><p>'+t.js+'</p><label class="score">Суждение <select data-k="'+b+'">'+opts(5,mock.sc[b]||0)+'</select> из 5</label></div>':'')+'</div>';
+  });
+  if(!mock.done)h+='<div class="fbtns"><button class="primary" id="mockSubmit" type="button">Сдать и открыть решения</button><button class="ghost" id="mockAbort" type="button">Прервать без проверки</button></div>';
+  body.innerHTML=h;
+  if(!mock.done){$('mockSubmit').addEventListener('click',finish);var ab=$('mockAbort'),armed=false;ab.addEventListener('click',function(){if(!armed){armed=true;ab.textContent='Точно прервать? Нажми еще раз';return;}clearInterval(tick);mock={start:0,done:false,sc:{}};save('ft-mock',mock);renderMock();window.scrollTo(0,0);});}
+  body.querySelectorAll('select[data-k]').forEach(function(s){s.addEventListener('change',function(){mock.sc[s.dataset.k]=+s.value;save('ft-mock',mock);sum();});});
+  sum(); runTimer();
+}
+function sum(){var t=0;for(var k in mock.sc)t+=mock.sc[k];$('mockSum').textContent=t;}
+function left(){return Math.max(0,mock.start+80*60*1000-Date.now());}
+function runTimer(){
+  var el=$('timer'); clearInterval(tick);
+  if(!mock.start||mock.done){el.classList.remove('on');return;}
+  el.classList.add('on');
+  var upd=function(isInit){
+    var ms=left(),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+    el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    if(!ms && !isInit && !$('mock').hidden) finish();
+  };
+  upd(true);
+  if(left()>0) tick=setInterval(function(){upd(false);},1000);
+}
+function finish(){
+  if(mock.done)return;
+  var used=Math.round((80*60*1000-left())/60000);
+  mock.done=true; mock.used=used; save('ft-mock',mock); clearInterval(tick); renderMock();
+  var p=document.createElement('p'); p.className='small'; p.textContent='Затрачено минут: '+used+' из 80. Сверь ответы и выставь баллы.';
+  $('mockBody').insertBefore(p,$('mockBody').firstChild); window.scrollTo(0,$('mockBody').offsetTop-80);
+}
+$('mockStart').addEventListener('click',function(){mock={start:Date.now(),done:false,sc:{}};save('ft-mock',mock);renderMock();window.scrollTo(0,0);});
+$('mockReset').addEventListener('click',function(){mock={start:0,done:false,sc:{}};save('ft-mock',mock);renderMock();window.scrollTo(0,0);});
+
+/* ---------- старт ---------- */
+$('fCheck').addEventListener('click',fCheck);
+var clr=false;
+function resetClearArm(){clr=false;$('fClear').textContent='Очистить';}
+$('fClear').addEventListener('click',function(){if(!clr){clr=true;$('fClear').textContent='Точно очистить? Нажми еще раз';return;}resetClearArm();fdraft[fcur]=[];save('ft-fdraft',fdraft);fres=null;fRender();});
+renderDecks(); renderMock(); fRender(); qRender();
+var h=(location.hash||'').slice(1);
+
+  /* ---------- Модуль 2: карты Тем 3–7 и Полный Экзамен (80 баллов) ---------- */
+  (function upgradeTrainerM2(){
+    var M2 = window.FINUCH_M2;
+    if (M2 && Array.isArray(M2.cards) && M2.cards.length) {
+      var m2Notes = {
+        t3: 'анализ БФО, коэффициенты, ликвидность, ИО',
+        t4: 'План счетов № 94н, Т-счета, ОСВ, двойная запись',
+        t5: 'классификация затрат, ОПР, стандарт-кост, калькуляция',
+        t6: 'CVP-анализ, точка безубыточности, Директ vs Абсорпшен, ABC',
+        t7: 'мастер-бюджет, гибкий бюджет, цепные подстановки',
+        'case': 'бизнес-кейс «Клэйтрэйд / Академия Керамики»',
+        kr1: 'типовые ошибки КР1 и нюансы НДС'
+      };
+      var m2Names = {
+        t3: 'Тема 3 · Анализ',
+        t4: 'Тема 4 · Проводки',
+        t5: 'Тема 5 · Затраты',
+        t6: 'Тема 6 · CVP и ABC',
+        t7: 'Тема 7 · Бюджеты',
+        'case': 'Кейс «Керамика»',
+        kr1: 'Ловушки КР1'
+      };
+      M2.cards.forEach(function(item, idx) {
+        var tid = item[0], qtxt = item[1], atxt = item[2], tag = item[3];
+        var isHit = (tag === 'kr1' || tag === 'exam' || tid === 'kr1');
+        var formattedAns = '<p class="a">' + String(atxt).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>') + '</p>';
+        CARDS.push({
+          id: 'm2_' + tid + '_' + idx,
+          t: tid,
+          q: qtxt,
+          a: formattedAns,
+          h: isHit
+        });
+      });
+
+      Object.keys(m2Names).forEach(function(tid) {
+        var has = CARDS.some(function(c){ return c.t === tid; });
+        if (!has) return;
+        TOPIC[tid] = m2Names[tid];
+        DECKNOTE[tid] = m2Notes[tid] || '';
+        // Insert before 'all' and 'miss'
+        var allIdx = SETS.findIndex(function(s){ return s.k === 'all'; });
+        var def = { k: tid, n: m2Names[tid], f: (function(id){ return function(c){ return c.t === id; }; })(tid) };
+        if (allIdx >= 0) SETS.splice(allIdx, 0, def);
+        else SETS.push(def);
+      });
+      renderDecks();
+    }
+
+    // Dual-mode Mock Exam: KR1 Variant A (90 pts / 80 min) + Full Exam Variant (80 pts / 120 min)
+    var mockSection = $('mock');
+    if (mockSection && M2 && M2.examVariant) {
+      var exData = M2.examVariant;
+      var exState = load('ft-exam', { start: 0, done: false, sc: {} });
+      var modeKey = load('ft-mock-mode', 'exam');
+      if (modeKey !== 'kr1' && modeKey !== 'exam') modeKey = 'exam';
+
+      var switcher = document.createElement('div');
+      switcher.className = 'chips';
+      switcher.id = 'mockModeSwitch';
+      switcher.innerHTML =
+        '<button class="chip" type="button" data-mm="exam">Полный экзамен · 80 б. (120 мин)</button>' +
+        '<button class="chip" type="button" data-mm="kr1">Вариант КР1 · 90 б. (80 мин)</button>';
+      mockSection.insertBefore(switcher, mockSection.firstChild);
+
+      var examIntro = document.createElement('div');
+      examIntro.className = 'intro';
+      examIntro.id = 'examIntro';
+      examIntro.innerHTML =
+        '<h2>' + (exData.title || 'Итоговый экзамен ФиУУ (Вариант)') + '</h2>' +
+        '<p>Полный экзаменационный вариант по Темы 1–7: <b>10 заданий</b> (Часть 1 Финучет — 50 баллов, Часть 2 Упручет — 30 баллов). Максимум <b>' + (exData.maxScore || 80) + ' баллов</b>, время <b>' + (exData.durationMin || 120) + ' минут</b>.</p>' +
+        '<ul>' +
+          '<li>Решай на бумаге без шпаргалок — экзамен блокирующий (вес 40%).</li>' +
+          '<li>Обращай внимание на ставку НДС (22% по умолчанию в 2026 г., 20% в архивных условиях).</li>' +
+          '<li>После сдачи откроются критерии и эталонные ответы — выстави себе баллы по каждой задаче.</li>' +
+        '</ul>' +
+        '<button class="primary" id="examStart" type="button">Начать экзамен, ' + (exData.durationMin || 120) + ':00</button>';
+
+      var examBody = document.createElement('div');
+      examBody.id = 'examBody';
+      examBody.hidden = true;
+
+      var examTotal = document.createElement('div');
+      examTotal.className = 'total';
+      examTotal.id = 'examTotal';
+      examTotal.hidden = true;
+      examTotal.innerHTML = '<span>Итоговый экзамен: <span id="examSum">0</span> из ' + (exData.maxScore || 80) + '</span><button type="button" id="examReset">Сбросить</button>';
+
+      mockSection.appendChild(examIntro);
+      mockSection.appendChild(examBody);
+      mockSection.appendChild(examTotal);
+
+      var exTick = null;
+      var exDurMs = (exData.durationMin || 120) * 60 * 1000;
+      function exLeft(){ return Math.max(0, exState.start + exDurMs - Date.now()); }
+      function exSum(){
+        var s = 0;
+        for (var k in exState.sc) s += Number(exState.sc[k] || 0);
+        $('examSum').textContent = s;
+      }
+      function escH(s){
+        return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}).replace(/\n/g,'<br>');
+      }
+      function exFinish(fromTimer){
+        if (exState.done) return;
+        var used = Math.round((exDurMs - exLeft()) / 60000);
+        exState.done = true;
+        exState.used = used;
+        save('ft-exam', exState);
+        clearInterval(exTick);
+        renderExam(true);
+        if (fromTimer) {
+          var p = document.createElement('p');
+          p.className = 'small';
+          p.textContent = 'Затрачено минут: ' + used + ' из ' + (exData.durationMin || 120) + '. Сверь ответы и выставь баллы.';
+          examBody.insertBefore(p, examBody.firstChild);
+        }
+      }
+      function runExamTimer(){
+        var el = $('timer');
+        clearInterval(exTick);
+        if (modeKey !== 'exam' || !exState.start || exState.done) {
+          if (modeKey === 'exam') el.classList.remove('on');
+          return;
+        }
+        el.classList.add('on');
+        var upd = function(){
+          var ms = exLeft(), m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
+          el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+          if (!ms && exTick && !$('mock').hidden) {
+            exFinish(true);
+          }
+        };
+        upd();
+        if (exLeft() > 0) {
+          exTick = setInterval(upd, 1000);
+        }
+      }
+      function renderExam(fromAction){
+        var started = !!exState.start;
+        examIntro.hidden = (modeKey !== 'exam') || started;
+        examBody.hidden = (modeKey !== 'exam') || !started;
+        examTotal.hidden = (modeKey !== 'exam') || !exState.done;
+        if (modeKey !== 'exam') {
+          clearInterval(exTick);
+          return;
+        }
+        if (!started) {
+          $('timer').classList.remove('on');
+          return;
+        }
+        var expiredOnLoad = !exState.done && exLeft() === 0 && !fromAction;
+        var h = '';
+        if (expiredOnLoad) {
+          h += '<p class="small"><b>Время вышло.</b> Нажми «Сдать и открыть решения», чтобы сверить ответы и выставить баллы, или «Прервать без проверки».</p>';
+        } else if (!exState.done) {
+          h += '<p class="small">Идет итоговый экзамен ФиУУ. Решай на бумаге, затем проверь себя по критериям.</p>';
+        }
+        var lastPart = '';
+        (exData.tasks || []).forEach(function(tk){
+          if (tk.part && tk.part !== lastPart) {
+            lastPart = tk.part;
+            h += '<p class="part">' + escH(tk.part) + '</p>';
+          }
+          var id = 'ex' + tk.num;
+          h += '<div class="item"><div class="head"><span class="no">№' + tk.num + ' · ' + tk.maxPts + ' б.</span><h3>' + escH(tk.title) + '</h3></div>' +
+            '<p>' + escH(tk.text) + '</p>' +
+            (exState.done
+              ? '<div class="sol"><h4>Разбор и ответ</h4>' +
+                (tk.rubric ? '<p><b>Критерии:</b> ' + escH(tk.rubric) + '</p>' : '') +
+                '<p>' + escH(tk.answer) + '</p>' +
+                '<label class="score">Мой балл <select data-exk="' + id + '">' + opts(tk.maxPts, exState.sc[id] || 0) + '</select> из ' + tk.maxPts + '</label></div>'
+              : '') +
+            '</div>';
+        });
+        if (!exState.done) {
+          h += '<div class="fbtns"><button class="primary" id="examSubmit" type="button">Сдать и открыть решения</button><button class="ghost" id="examAbort" type="button">Прервать без проверки</button></div>';
+        }
+        examBody.innerHTML = h;
+        if (!exState.done) {
+          $('examSubmit').addEventListener('click', function(){ exFinish(true); });
+          var ab = $('examAbort'), armed = false;
+          ab.addEventListener('click', function(){
+            if (!armed) { armed = true; ab.textContent = 'Точно прервать? Нажми еще раз'; return; }
+            clearInterval(exTick);
+            exState = { start: 0, done: false, sc: {} };
+            save('ft-exam', exState);
+            renderExam(true);
+            window.scrollTo(0, 0);
+          });
+        }
+        examBody.querySelectorAll('select[data-exk]').forEach(function(sel){
+          sel.addEventListener('change', function(){
+            exState.sc[sel.dataset.exk] = +sel.value;
+            save('ft-exam', exState);
+            exSum();
+          });
+        });
+        exSum();
+        runExamTimer();
+      }
+
+      $('examStart').addEventListener('click', function(){
+        exState = { start: Date.now(), done: false, sc: {} };
+        save('ft-exam', exState);
+        renderExam(true);
+        window.scrollTo(0, 0);
+      });
+      $('examReset').addEventListener('click', function(){
+        exState = { start: 0, done: false, sc: {} };
+        save('ft-exam', exState);
+        renderExam(true);
+        window.scrollTo(0, 0);
+      });
+
+      function applyMockMode(m){
+        modeKey = m;
+        save('ft-mock-mode', modeKey);
+        switcher.querySelectorAll('.chip').forEach(function(b){
+          b.setAttribute('aria-pressed', b.dataset.mm === modeKey ? 'true' : 'false');
+        });
+        var isKr1 = (modeKey === 'kr1');
+        $('mockIntro').hidden = !isKr1 || !!mock.start;
+        $('mockBody').hidden = !isKr1 || !mock.start;
+        $('mockTotal').hidden = !isKr1 || !mock.done;
+        if (isKr1) {
+          clearInterval(exTick);
+          renderMock();
+        } else {
+          clearInterval(tick);
+          renderExam(false);
+        }
+      }
+      switcher.querySelectorAll('.chip').forEach(function(b){
+        b.addEventListener('click', function(){ applyMockMode(b.dataset.mm); });
+      });
+      applyMockMode(modeKey);
+    }
+  })();
+
+show(VIEWS.indexOf(h)>=0?h:load('ft-view','scope'));
+})();
+</script>
+</body>
+</html>
