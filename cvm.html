@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Центр виртуальных миров — тренажер деловой игры ВШБ ВШЭ</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,700&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="assets/theme.css">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body[data-page="cvm"] { background: var(--bg); color: var(--ink); }
+  ::selection { background: var(--hse-soft); color: var(--hse); }
+
+  /* Sticky Top HUD */
+  .hud {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--hse); color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 30, 95, 0.18);
+  }
+  .hud-inner {
+    max-width: 820px; margin: 0 auto;
+    padding: 8px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .hud-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .hud-step {
+    font-weight: 700; font-size: 13px; white-space: nowrap;
+    background: rgba(255,255,255,0.16); padding: 4px 8px; border-radius: 7px;
+  }
+  .hud-scores { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pill-coin {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 8px; border-radius: 7px;
+    background: rgba(255,255,255,0.14); color: #ffffff;
+  }
+  .pill-coin.yeti { background: rgba(239, 68, 68, 0.28); color: #fee2e2; }
+  @media (max-width: 500px) { .pill-coin.yeti { display: none; } }
+  .hud-right { display: flex; align-items: center; gap: 5px; }
+  .hud-btn.guide-pill {
+    background: #facc15; color: #0f1b2d; border-color: #fde047;
+    font-weight: 800; padding: 0 10px;
+  }
+  .hud-btn.guide-pill:active { background: #eab308; }
+  .guide-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .guide-tab {
+    flex: 1; min-height: 40px; padding: 7px 10px; border-radius: 9px;
+    border: 1.5px solid var(--border-strong); background: #fff; color: var(--ink-2);
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .guide-tab.active { background: var(--hse); color: #fff; border-color: var(--hse); }
+  .hud-timer {
+    font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px;
+    padding: 4px 8px; border-radius: 7px; background: rgba(0,0,0,0.22);
+    cursor: pointer; border: none; color: #fff; min-height: 32px;
+  }
+  .hud-timer.warn { background: #dc2626; }
+  .hud-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-width: 36px; min-height: 36px; padding: 0 9px;
+    border-radius: 8px; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12); color: #ffffff;
+    font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .hud-btn:active { background: rgba(255,255,255,0.26); }
+
+  /* Progress strip */
+  .progress-bar { height: 4px; background: rgba(255,255,255,0.22); width: 100%; }
+  .progress-fill { height: 100%; background: #34d399; transition: width 220ms ease; width: 0%; }
+
+  /* Main Container */
+  .wrap { max-width: 820px; margin: 0 auto; padding: 14px 12px 92px; }
+
+  /* Task Banner like real monitor */
+  .task-head {
+    background: var(--hse); color: #ffffff;
+    padding: 12px 14px; border-radius: var(--radius) var(--radius) 0 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .task-head h1 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .task-meta { font-size: 12px; opacity: 0.88; white-space: nowrap; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    margin-bottom: 12px; overflow: hidden;
+  }
+  .card.with-head { border-top-left-radius: 0; border-top-right-radius: 0; border-top: none; }
+  .card-body { padding: 14px; }
+
+  /* Helper Ref Buttons Bar (like right-side blue buttons in HSE simulator) */
+  .ref-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+  }
+  .ref-btn {
+    flex: 1 1 96px; min-height: 38px; padding: 7px 8px;
+    border-radius: 9px; border: 1px solid #bfdbfe;
+    background: var(--hse-soft); color: var(--hse);
+    font-weight: 700; font-size: 12.5px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap;
+  }
+  .ref-btn:active { background: #dbeafe; }
+
+  /* Story / Condition block */
+  .cond {
+    font-size: 15px; color: var(--ink); margin: 0 0 12px;
+  }
+  .cond p { margin: 0 0 8px; }
+  .cond p:last-child { margin-bottom: 0; }
+  .cond ul { margin: 6px 0 8px; padding-left: 18px; }
+  .cond li { margin-bottom: 5px; }
+  .warn-strip {
+    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+    border-radius: 9px; padding: 9px 12px; font-size: 14px; font-weight: 600;
+    margin: 10px 0 12px;
+  }
+
+  /* Data Table */
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 10px 0 12px; border: 1px solid var(--border); border-radius: 9px; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  table.dt th {
+    background: #e8f0fe; color: var(--hse); text-align: left;
+    padding: 8px 9px; font-weight: 700; border-bottom: 1px solid var(--border);
+  }
+  table.dt td { padding: 7px 9px; border-bottom: 1px solid #edf2f7; vertical-align: top; }
+  table.dt tr:last-child td { border-bottom: none; }
+  table.dt td.num, table.dt th.num { text-align: right; white-space: nowrap; }
+  table.dt tr.sub td { background: #f8fafc; font-weight: 700; color: var(--ink); }
+  table.dt tr.tot td { background: #e8f0fe; font-weight: 800; color: var(--hse); }
+
+  /* Input fields */
+  .q-list { display: flex; flex-direction: column; gap: 10px; }
+  .q-row {
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+    background: #fbfdff; transition: border-color 150ms ease, background 150ms ease;
+  }
+  .q-row.ok { background: var(--ok-soft); border-color: var(--ok-border); }
+  .q-row.err { background: var(--err-soft); border-color: var(--err-border); }
+  .q-label { display: block; font-weight: 600; font-size: 14.5px; color: var(--ink); margin-bottom: 7px; }
+  .q-sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .q-ctrl { display: flex; align-items: center; gap: 8px; }
+  .q-input {
+    flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px;
+    font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums;
+    border: 2px solid #93b4e8; border-radius: 9px;
+    background: #ffffff; color: var(--ink);
+  }
+  .q-input:focus { border-color: var(--hse); box-shadow: 0 0 0 3px rgba(0, 56, 168, 0.14); }
+  .q-row.ok .q-input { border-color: var(--ok); background: #ffffff; color: var(--ok); }
+  .q-row.err .q-input { border-color: var(--err); }
+  .q-unit { font-size: 13px; color: var(--muted); white-space: nowrap; font-weight: 600; }
+  .q-badge {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; flex-shrink: 0;
+  }
+  .q-badge.ok { background: var(--ok); color: #ffffff; }
+  .q-badge.err { background: var(--err); color: #ffffff; }
+  .q-fb { margin-top: 7px; font-size: 13.5px; line-height: 1.42; }
+  .q-fb.ok { color: var(--ok); font-weight: 600; }
+  .q-fb.err { color: var(--err); }
+
+  /* Select / Choice cards for accounting entries */
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  @media (max-width: 440px) { .opt-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    min-height: 44px; padding: 9px 10px; text-align: left;
+    border: 1.5px solid var(--border-strong); border-radius: 9px;
+    background: #ffffff; color: var(--ink); font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 140ms ease;
+  }
+  .opt-btn:active { transform: scale(0.99); }
+  .opt-btn.sel { border-color: var(--hse); background: var(--hse-soft); color: var(--hse); }
+  .opt-btn.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .opt-btn.err { border-color: var(--err); background: var(--err-soft); color: var(--err); }
+
+  /* Live Balance Check Strip */
+  .eq-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 9px; margin: 12px 0;
+    font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .eq-bar.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .eq-bar.diff { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+
+  /* Section divider inside form */
+  .sub-h {
+    font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+    color: var(--hse); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--hse-soft);
+  }
+
+  /* Primary / Action Buttons */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn {
+    min-height: 46px; padding: 10px 16px; border-radius: 10px; border: none;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-primary { background: var(--hse); color: #ffffff; flex: 1 1 180px; }
+  .btn-primary:active { background: var(--hse-hover); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-help { background: var(--help); color: #ffffff; flex: 1 1 160px; }
+  .btn-help:active { background: var(--help-hover); }
+  .btn-ghost { background: var(--surface); color: var(--ink-2); border: 1.5px solid var(--border-strong); flex: 0 1 auto; }
+  .btn-ok { background: var(--ok); color: #ffffff; flex: 1 1 180px; }
+
+  /* Opening balance responsive 2-table layout */
+  .bal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+  @media (max-width: 580px) { .bal-grid { grid-template-columns: 1fr; } }
+  .bal-grid .tbl-wrap { margin: 0; }
+
+  /* Start screen setup pills */
+  .setup-group { margin-bottom: 14px; }
+  .setup-title { font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg-btn {
+    min-height: 48px; padding: 8px 10px; border-radius: 10px;
+    border: 1.5px solid var(--border-strong); background: #ffffff;
+    color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer;
+    text-align: left;
+  }
+  .seg-btn small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .seg-btn.active { border-color: var(--hse); background: var(--hse-soft); color: var(--hse); }
+  .seg-btn.active small { color: #1e40af; }
+
+  /* Luppi Callout */
+  .luppi-box {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--hse-soft); border: 1px solid #bfdbfe; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; font-size: 14px; color: #1e3a8a;
+  }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar.luppi { background: var(--hse); color: #fff; }
+  .avatar.yeti { background: var(--err); color: #fff; }
+
+  /* Bottom Sheet / Modal Drawer */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(15, 27, 45, 0.52);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 640px; max-height: 86vh;
+    background: var(--surface); border-radius: 16px 16px 0 0;
+    box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;
+  }
+  @media (min-width: 680px) {
+    .backdrop { align-items: center; padding: 16px; }
+    .sheet { border-radius: 16px; max-height: 82vh; }
+  }
+  .sheet-head {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-2);
+  }
+  .sheet-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .sheet-close {
+    min-width: 36px; min-height: 36px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+    font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+  .sheet-body { padding: 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Calculator Pad */
+  .calc-display {
+    background: #0f1b2d; color: #f8fafc; border-radius: 10px;
+    padding: 12px 14px; text-align: right; margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-expr { font-size: 13px; color: #94a3b8; min-height: 18px; word-break: break-all; }
+  .calc-val { font-size: 26px; font-weight: 800; margin-top: 2px; word-break: break-all; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .c-key {
+    min-height: 48px; border-radius: 9px; border: 1px solid var(--border);
+    background: #f8fafc; color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+  .c-key:active { background: #e2e8f0; }
+  .c-key.op { background: var(--hse-soft); color: var(--hse); border-color: #bfdbfe; }
+  .c-key.eq { background: var(--hse); color: #ffffff; border-color: var(--hse); }
+  .c-key.util { background: #fef2f2; color: var(--err); border-color: #fecaca; font-size: 15px; }
+  .calc-paste { margin-top: 9px; width: 100%; }
+
+  /* Results Badges & Level Table */
+  .level-banner {
+    text-align: center; padding: 18px 14px; border-radius: 12px;
+    background: var(--hse-soft); border: 2px solid #93c5fd; margin-bottom: 14px;
+  }
+  .level-score { font-size: 32px; font-weight: 900; color: var(--hse); font-variant-numeric: tabular-nums; }
+  .level-name { font-size: 19px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .badges-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .medal {
+    padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--gold-soft); color: var(--gold); border: 1px solid #fcd34d;
+  }
+  .medal.off { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+  /* Stepper dots for quick review */
+  .step-nav {
+    display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .step-nav::-webkit-scrollbar { display: none; }
+  .st-chip {
+    flex: 0 0 auto; min-height: 32px; padding: 4px 9px; border-radius: 8px;
+    font-size: 12px; font-weight: 700; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+  }
+  .st-chip.cur { background: var(--hse); color: #fff; border-color: var(--hse); }
+  .st-chip.done { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .st-chip.locked { opacity: 0.45; cursor: not-allowed; }
+
+  /* Beginner Step-by-step Guide Card */
+  .guide-card {
+    border: 1.5px solid #a7f3d0; background: #f3fbf7; border-radius: 10px;
+    margin: 10px 0 12px; overflow: hidden;
+  }
+  .guide-head {
+    width: 100%; border: none; background: #e6f7ef; color: #065f46;
+    padding: 9px 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+  }
+  .guide-head span.g-tog { font-size: 12px; font-weight: 700; opacity: 0.85; white-space: nowrap; }
+  .guide-body {
+    padding: 10px 12px; font-size: 14px; line-height: 1.48; color: #0f1b2d;
+  }
+  .guide-body p { margin: 0 0 7px; }
+  .guide-body p:last-child { margin-bottom: 0; }
+  .guide-body ul, .guide-body ol { margin: 4px 0 7px; padding-left: 19px; }
+  .guide-body li { margin-bottom: 4px; }
+  .guide-body code {
+    background: #ffffff; border: 1px solid #ccebd9; border-radius: 5px;
+    padding: 1px 5px; font-family: inherit; font-weight: 700; color: #047857;
+  }
+
+  /* Per-field ? hint button and inline explanation */
+  .q-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .q-head-row .q-label { margin-bottom: 0; flex: 1; }
+  .hint-btn {
+    flex-shrink: 0; height: 30px; padding: 0 9px; white-space: nowrap;
+    border-radius: 7px; border: 1px solid #93c5fd; background: #eff6ff;
+    color: var(--hse); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hint-btn.open { background: var(--hse); color: #ffffff; border-color: var(--hse); }
+  .hint-inline {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: #f0f7ff; border: 1px solid #bfdbfe;
+    font-size: 13.5px; line-height: 1.44; color: #1e3a8a;
+  }
+  .hint-more-btn {
+    margin-top: 6px; padding: 5px 9px; border-radius: 6px;
+    border: 1px solid #93c5fd; background: #ffffff; color: var(--hse);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-block;
+  }
+  .zero-btn {
+    width: 100%; min-height: 44px; padding: 10px 12px; margin-bottom: 14px;
+    border-radius: 10px; border: 1.5px solid #6ee7b7; background: #ecfdf5;
+    color: #065f46; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+
+  /* Portal Theme Integration, Dark Mode & 375px Responsive Hardening */
+  body[data-page="cvm"] {
+    --surface: var(--paper, #ffffff);
+    --surface-2: var(--surface-alt, #f4f8fc);
+    --border-strong: var(--line-2, var(--border, #c3d2e0));
+    --ink-2: var(--ink, #3d5468);
+    --hse-hover: var(--go-hover, #0c5d9c);
+    --hse-soft: var(--go-soft, var(--accent-soft, #e4eff8));
+    --help: #c2410c;
+    --help-hover: #9a3412;
+    --help-soft: #fff4ec;
+    --ok-soft: var(--ok-s, #e3f4ef);
+    --ok-border: var(--ok, #116b57);
+    --err: var(--bad, #9c3a2c);
+    --err-soft: var(--bad-s, #fbeae7);
+    --err-border: var(--bad, #9c3a2c);
+    --gold: var(--amb, #7d5310);
+    --gold-soft: var(--amb-s, #fbf1de);
+    --radius: 12px;
+    --font: var(--f-body, "Manrope", system-ui, -apple-system, sans-serif);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  body[data-page="cvm"] .hud {
+    z-index: 25;
+    background: var(--hero-bg, #0d2b45);
+  }
+
+  body[data-page="cvm"] .wrap {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 14px 96px;
+    min-width: 0;
+  }
+
+  body[data-page="cvm"] .wrap > *,
+  body[data-page="cvm"] .card,
+  body[data-page="cvm"] .card-body,
+  body[data-page="cvm"] .task-head,
+  body[data-page="cvm"] .luppi-box,
+  body[data-page="cvm"] .q-list,
+  body[data-page="cvm"] .q-row,
+  body[data-page="cvm"] .q-head-row,
+  body[data-page="cvm"] .q-ctrl,
+  body[data-page="cvm"] .eq-bar,
+  body[data-page="cvm"] .seg,
+  body[data-page="cvm"] .seg > *,
+  body[data-page="cvm"] .opt-grid,
+  body[data-page="cvm"] .opt-grid > *,
+  body[data-page="cvm"] .bal-grid,
+  body[data-page="cvm"] .bal-grid > *,
+  body[data-page="cvm"] .calc-grid > *,
+  body[data-page="cvm"] .ref-bar > *,
+  body[data-page="cvm"] .btn-row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body[data-page="cvm"] .task-head {
+    background: var(--hero-bg, #0d2b45);
+    flex-wrap: wrap;
+  }
+
+  body[data-page="cvm"] .task-head h1,
+  body[data-page="cvm"] .task-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+    min-width: 0;
+    flex: 1 1 200px;
+    overflow-wrap: break-word;
+  }
+
+  body[data-page="cvm"] .tbl-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[data-page="cvm"] .seg,
+  body[data-page="cvm"] .opt-grid,
+  body[data-page="cvm"] .bal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="cvm"] .eq-bar {
+    flex-wrap: wrap;
+  }
+
+  body[data-page="cvm"] .q-input:focus-visible {
+    outline: 2px solid var(--go, var(--macaw, #0f6fb8));
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    body[data-page="cvm"] .hud-inner {
+      flex-wrap: wrap;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    body[data-page="cvm"] .hud-left,
+    body[data-page="cvm"] .hud-right {
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    body[data-page="cvm"] .hud-btn {
+      padding: 0 7px;
+      font-size: 12px;
+      min-width: 34px;
+      min-height: 36px;
+    }
+    body[data-page="cvm"] .hud-timer {
+      font-size: 12px;
+      padding: 4px 6px;
+    }
+    body[data-page="cvm"] .wrap {
+      padding: 12px 10px 92px;
+    }
+    body[data-page="cvm"] .card-body {
+      padding: 12px;
+    }
+    body[data-page="cvm"] .seg,
+    body[data-page="cvm"] .opt-grid,
+    body[data-page="cvm"] .bal-grid {
+      grid-template-columns: 1fr;
+    }
+    body[data-page="cvm"] .ref-btn {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+    body[data-page="cvm"] .btn {
+      width: 100%;
+      flex: 1 1 100%;
+    }
+  }
+
+  /* Dark theme surface & WCAG AA contrast adaptation */
+  [data-theme="dark"] body[data-page="cvm"] .hud,
+  [data-theme="dark"] body[data-page="cvm"] .task-head {
+    background: #153c5c;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .q-row,
+  [data-theme="dark"] body[data-page="cvm"] .q-input,
+  [data-theme="dark"] body[data-page="cvm"] .opt-btn,
+  [data-theme="dark"] body[data-page="cvm"] .seg-btn,
+  [data-theme="dark"] body[data-page="cvm"] .guide-tab,
+  [data-theme="dark"] body[data-page="cvm"] .sheet-close,
+  [data-theme="dark"] body[data-page="cvm"] .c-key,
+  [data-theme="dark"] body[data-page="cvm"] .hint-more-btn {
+    background: var(--paper, #172231);
+    color: var(--ink, #F1F7FB);
+    border-color: var(--border, #27364B);
+  }
+  [data-theme="dark"] body[data-page="cvm"] .q-row.ok {
+    background: #132A22;
+    border-color: #2E8B57;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .q-row.ok .q-input {
+    background: #0F1E1A;
+    color: #93D333;
+    border-color: #4BB543;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .q-row.err {
+    background: #2C161B;
+    border-color: #D84848;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .opt-btn.sel,
+  [data-theme="dark"] body[data-page="cvm"] .seg-btn.active,
+  [data-theme="dark"] body[data-page="cvm"] .ref-btn,
+  [data-theme="dark"] body[data-page="cvm"] .hint-btn,
+  [data-theme="dark"] body[data-page="cvm"] .luppi-box,
+  [data-theme="dark"] body[data-page="cvm"] .hint-inline,
+  [data-theme="dark"] body[data-page="cvm"] .level-banner {
+    background: #1B2C42;
+    color: #E2EEF9;
+    border-color: #3B5D8A;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .seg-btn.active small {
+    color: #BFD7F5;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .guide-card,
+  [data-theme="dark"] body[data-page="cvm"] .zero-btn {
+    background: #132620;
+    border-color: #2A6A52;
+    color: #DDF7EB;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .guide-head {
+    background: #19352C;
+    color: #DDF7EB;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .guide-body {
+    color: #E6F0F8;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .guide-body code {
+    background: #0F1722;
+    border-color: #2A6A52;
+    color: #86EFAC;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .warn-strip,
+  [data-theme="dark"] body[data-page="cvm"] .eq-bar.diff {
+    background: #2D2414;
+    border-color: #8A6922;
+    color: #FDE68A;
+  }
+  [data-theme="dark"] body[data-page="cvm"] table.dt th,
+  [data-theme="dark"] body[data-page="cvm"] table.dt tr.tot td {
+    background: #1D314D;
+    color: #E6F1FC;
+  }
+  [data-theme="dark"] body[data-page="cvm"] table.dt td {
+    border-bottom-color: var(--border, #27364B);
+  }
+  [data-theme="dark"] body[data-page="cvm"] table.dt tr.sub td {
+    background: #142030;
+    color: #E6F1FC;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .btn-primary,
+  [data-theme="dark"] body[data-page="cvm"] .guide-tab.active,
+  [data-theme="dark"] body[data-page="cvm"] .st-chip.cur,
+  [data-theme="dark"] body[data-page="cvm"] .c-key.eq {
+    background: #2B4EA2;
+    border-color: #2B4EA2;
+    color: #FFFFFF;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .btn-ok {
+    background: #1E7E4E;
+    color: #FFFFFF;
+  }
+  [data-theme="dark"] body[data-page="cvm"] .btn-help {
+    background: #B4410E;
+    color: #FFFFFF;
+  }
+
+</style>
+</head>
+<body data-page="cvm">
+<div id="finuch-shell"></div>
+
+<header class="hud">
+  <div class="hud-inner">
+    <div class="hud-left">
+      <span class="hud-step" id="hudStep">Старт</span>
+      <div class="hud-scores">
+        <span class="pill-coin" title="Твои монеты (Луппи)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
+          <span id="hudCoins">0</span>
+        </span>
+        <span class="pill-coin yeti" title="Монеты у Йети (штрафы за ошибки)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+          <span id="hudYeti">0</span>
+        </span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button type="button" class="hud-timer" id="hudTimer" title="Нажми для паузы">60:00</button>
+      <button type="button" class="hud-btn guide-pill" id="btnGuideHud" title="Пошаговый гайд и объяснение с нуля">Гайд</button>
+      <button type="button" class="hud-btn" id="btnCalc" title="Калькулятор">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+      </button>
+      <button type="button" class="hud-btn" id="btnRefTop" title="Начальный баланс и расчеты">Баланс</button>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<!-- Bottom Sheet: Reference / Help / Calc / Yeti Blitz -->
+<div class="backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="modalTitle">Справка</h2>
+      <button type="button" class="sheet-close" id="modalClose" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="sheet-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="assets/shell.js" defer></script>
+<script src="assets/cvm-guide.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'cvm_sim_v1';
+  const openHints = {};
+  const openHintFull = {};
+  const guideState = {};
+
+  const DEFAULT_STATE = {
+    step: 0,           // 0=Start, 1..10=Tasks, 11=Finish
+    maxStep: 0,
+    vatPct: 22,        // 22 (норма курса ФиУУ 2026) or 20 (версия 2024-2025)
+    method: 'FIFO',    // 'FIFO' or 'AVG'
+    mode: 'train',     // 'train' or 'exam'
+    coins: 0,
+    yetiCoins: 0,
+    timerSec: 3600,
+    timerPaused: false,
+    started: false,
+    answers: {},       // key -> { val, ok, attempts, earned, lost }
+    stepDone: {},      // stepIdx -> true
+    stepErrors: {},    // stepIdx -> count of errors on step
+    blitzDone: {},     // stepIdx -> true
+    mistakes: []       // { step, title, q, user, right, why }
+  };
+
+  let state = loadState();
+  let lastFocusedInput = null;
+  let timerInterval = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      return Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(raw));
+    } catch (e) {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Exact verified math model for all 4 combinations (FIFO/AVG x 22%/20%)
+  function getModel() {
+    const v = state.vatPct / 100;
+    const isFifo = state.method === 'FIFO';
+
+    const osNet = 150;
+    const osVat = Math.round(osNet * v * 100) / 100; // 33 or 30
+    const osGross = osNet + osVat;                   // 183 or 180
+    const osDeliv = 50;
+    const osInit = 200;                              // 150 + 50
+    const osLiq = 8;
+    const osLifeMonths = 48;
+    const osNewDep = 4;                              // (200 - 8)/48
+    const osNewBV = 196;                             // 200 - 4
+    const osOldDep = 11;
+    const nmaDep = 5;
+    const totDep = 20;                               // 4 + 11 + 5
+    const recruitExp = 15;
+    const closeOS = 585;                             // 400 + 200 - 15
+    const closeNMA = 115;                            // 120 - 5
+
+    // Inventory
+    const invOpenQty = 30, invOpenPrice = 1.0, invOpenSum = 30;
+    const p1Qty = 20, p1NetPrice = 2.5, p1Net = 50;
+    const p1GrossPrice = +(p1NetPrice * (1 + v)).toFixed(3); // 3.05 or 3.00
+    const p1Vat = Math.round(p1Net * v * 100) / 100;         // 11 or 10
+    const p1Gross = p1Net + p1Vat;                           // 61 or 60
+
+    const p2Qty = 50, p2NetPrice = 2.0, p2Net = 100;
+    const p2GrossPrice = +(p2NetPrice * (1 + v)).toFixed(3); // 2.44 or 2.40
+    const p2Vat = Math.round(p2Net * v * 100) / 100;         // 22 or 20
+    const p2Gross = p2Net + p2Vat;                           // 122 or 120
+
+    const invVatTot = p1Vat + p2Vat;                         // 33 or 30
+    const invUsed = isFifo ? 100 : 108;
+    const invClose = isFifo ? 80 : 72;
+
+    // Payroll & Rent & Interest
+    const payOps = 100, payAdmin = 50, payTot = 150;
+    const ndfl = 19.5;
+    const payNet = 130.5;
+    const contribOps = 30, contribAdmin = 15, contribTot = 45;
+    const laborTotalExp = 195;
+
+    const rentPaid = 90, rentExp = 30, rentAdv = 60;
+    const loanAmt = 240, loanRate = 20, interestExp = 4;
+
+    // Revenue, Advances, VAT
+    const revNet = 500;
+    const revVat = Math.round(revNet * v * 100) / 100;       // 110 or 100
+    const revGross = revNet + revVat;                        // 610 or 600
+    const cashRevGross = Math.round(400 * (1 + v));          // 488 or 480
+    const arRevGross = Math.round(100 * (1 + v));            // 122 or 120
+
+    const advNet = 50;
+    const advVat = Math.round(advNet * v * 100) / 100;       // 11 or 10
+    const advGross = advNet + advVat;                        // 61 or 60
+
+    const vatOut = revVat + advVat;                          // 121 or 110
+    const vatIn = osVat + invVatTot;                         // 66 or 60
+    const vatPayable = vatOut - vatIn;                       // 55 or 50
+
+    // OFR
+    const cogs = 20 + invUsed + 130 + 30;                    // 280 or 288
+    const gp = revNet - cogs;                                // 220 or 212
+    const admin = 65 + 15;                                   // 80
+    const ebit = gp - admin;                                 // 140 or 132
+    const ebt = ebit - interestExp;                          // 136 or 128
+    const ptax = ebt * 0.25;                                 // 34 or 32
+    const ni = ebt - ptax;                                   // 102 or 96
+
+    // Closing Balance
+    const closeCash = 400 - 50 - 15 - p1Gross - 70 - 90 + 90 - 80 + cashRevGross + advGross; // 673 or 665
+    const closeAR = arRevGross;                              // 122 or 120
+    const closeAdvOut = 60;
+    const closeAssets = closeNMA + closeOS + invClose + closeAR + closeAdvOut + closeCash;   // 1635 / 1625 / 1627 / 1617
+
+    const closeCap = 500;
+    const closeRE = 150 + ni;                                // 252 or 246
+    const closeLTDebt = 240;
+    const closeAP = osGross + p2Gross;                       // 305 or 300
+    const closeAdvIn = advNet;                               // 50
+    const closePayroll = payNet;                             // 130.5
+    const closeTaxes = ndfl + contribTot + vatPayable + ptax;// 153.5 / 148.5 / 151.5 / 146.5
+    const closeIntPay = 4;
+    const closePass = closeCap + closeRE + closeLTDebt + closeAP + closeAdvIn + closePayroll + closeTaxes + closeIntPay;
+
+    return {
+      vatPct: state.vatPct, method: state.method, isFifo,
+      osNet, osVat, osGross, osDeliv, osInit, osLiq, osLifeMonths, osNewDep, osNewBV, osOldDep, nmaDep, totDep, recruitExp,
+      closeOS, closeNMA,
+      invOpenQty, invOpenPrice, invOpenSum, p1Qty, p1NetPrice, p1Net, p1GrossPrice, p1Vat, p1Gross,
+      p2Qty, p2NetPrice, p2Net, p2GrossPrice, p2Vat, p2Gross, invVatTot, invUsed, invClose,
+      payOps, payAdmin, payTot, ndfl, payNet, contribOps, contribAdmin, contribTot, laborTotalExp,
+      rentPaid, rentExp, rentAdv, loanAmt, loanRate, interestExp,
+      revNet, revVat, revGross, cashRevGross, arRevGross, advNet, advVat, advGross,
+      vatOut, vatIn, vatPayable,
+      cogs, gp, admin, ebit, ebt, ptax, ni,
+      closeCash, closeAR, closeAdvOut, closeAssets,
+      closeCap, closeRE, closeLTDebt, closeAP, closeAdvIn, closePayroll, closeTaxes, closeIntPay, closePass
+    };
+  }
+
+  function fmt(n) {
+    if (n === null || n === undefined || Number.isNaN(n)) return '—';
+    const s = Number.isInteger(n) ? String(n) : String(+n.toFixed(2)).replace('.', ',');
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function parseNum(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    const clean = String(raw).trim().replace(/\s+/g, '').replace(',', '.');
+    if (!clean) return NaN;
+    return Number(clean);
+  }
+
+  // Build steps definition dynamically from current model
+  function getSteps(m) {
+    const mName = m.isFifo ? 'ФИФО' : 'средней себестоимости';
+    return [
+      { id: 0, code: 'Старт', title: 'Начальный баланс и правила' },
+      {
+        id: 1, code: '1.1', block: 'Блок 1 · ВНА',
+        title: 'Задание 1.1 · Проводки по покупке VR-оборудования',
+        reward: 10, penalty: 4,
+        luppi: 'Сначала отражаем покупку и ввод нового оборудования по Плану счетов № 94н. Внимательно отдели затраты на ОС от текущих расходов.',
+        condHtml: `
+          <p><strong>01.11.2026</strong> ООО «Центр виртуальных миров» приобрело у поставщика новый комплект VR-тренажеров с отсрочкой платежа за <strong>${fmt(m.osGross)} тыс. руб.</strong> (в т.ч. НДС ${m.vatPct}% — ${fmt(m.osVat)} тыс. руб.).</p>
+          <ul>
+            <li>Доставка и монтаж сторонним подрядчиком (без НДС, оплачено с р/с): <strong>${fmt(m.osDeliv)} тыс. руб.</strong></li>
+            <li>Услуги кадрового агентства по подбору VR-оператора (без НДС, оплачено с р/с): <strong>${fmt(m.recruitExp)} тыс. руб.</strong></li>
+            <li>В тот же день тренажер введен в эксплуатацию.</li>
+          </ul>
+          <p>Выбери правильную бухгалтерскую проводку для каждой операции.</p>
+        `,
+        helpHtml: `
+          <p><strong>План счетов № 94н для основных средств:</strong></p>
+          <ul>
+            <li>Покупка капитального актива (до ввода) собирается на счете <strong>08</strong> «Вложения во внеоборотные активы» (Дт 08 Кт 60).</li>
+            <li>Входящий НДС выделяется отдельно на счет <strong>19</strong> (Дт 19 Кт 60).</li>
+            <li>Ввод в эксплуатацию переводит актив со счета 08 на счет <strong>01</strong> «Основные средства» (Дт 01 Кт 08).</li>
+            <li>Подбор и обучение персонала <strong>не включаются</strong> в стоимость ОС — это управленческие расходы периода (счет <strong>26</strong>).</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Входит ли оплата кадровому агентству за подбор сотрудника в первоначальную стоимость основного средства по ФСБУ 6/2020?',
+          opts: ['Да, если без сотрудника оборудование не работает', 'Нет, это расход текущего периода (счет 26)', 'Только в размере 50%'],
+          ans: 1,
+          why: 'По ФСБУ 6/2020 затраты на подбор и обучение персонала в первоначальную стоимость ОС не включаются — они сразу списываются в расходы периода.'
+        },
+        items: [
+          {
+            key: 's1_q1', type: 'choice', label: '1. Отражена стоимость VR-тренажера без НДС от поставщика (150 тыс. руб.)',
+            opts: ['Дт 08 Кт 60', 'Дт 01 Кт 51', 'Дт 10 Кт 60', 'Дт 20 Кт 60'], ans: 0,
+            why: 'Сначала капвложения собираются на сч. 08; оплаты еще нет, значит растет долг поставщику (Кт 60).'
+          },
+          {
+            key: 's1_q2', type: 'choice', label: `2. Выделен входящий НДС ${m.vatPct}% по покупке тренажера (${fmt(m.osVat)} тыс. руб.)`,
+            opts: ['Дт 68 Кт 60', 'Дт 19 Кт 60', 'Дт 08 Кт 19', 'Дт 19 Кт 51'], ans: 1,
+            why: 'Входной НДС по документам поставщика отражается по Дт 19 «НДС по приобретенным ценностям» в корреспонденции с Кт 60.'
+          },
+          {
+            key: 's1_q3', type: 'choice', label: '3. VR-тренажер введен в эксплуатацию (после доставки и монтажа)',
+            opts: ['Дт 08 Кт 01', 'Дт 01 Кт 60', 'Дт 01 Кт 08', 'Дт 20 Кт 01'], ans: 2,
+            why: 'Ввод в эксплуатацию закрывает капвложения (Кт 08) и ставит объект на учет как основное средство (Дт 01).'
+          },
+          {
+            key: 's1_q4', type: 'choice', label: '4. Начислены услуги кадрового агентства по подбору оператора (15 тыс. руб.)',
+            opts: ['Дт 08 Кт 60', 'Дт 01 Кт 60', 'Дт 26 Кт 60', 'Дт 70 Кт 51'], ans: 2,
+            why: 'Подбор персонала не формирует стоимость ОС — это управленческий расход периода (Дт 26 Кт 60).'
+          }
+        ]
+      },
+      {
+        id: 2, code: '1.2', block: 'Блок 1 · ВНА',
+        title: 'Задание 1.2 · Первоначальная стоимость и амортизация ОС',
+        reward: 12, penalty: 5,
+        luppi: 'Точно как на реальном экране «Задание 1.2»: посчитай 4 показателя по новому VR-тренажеру в тыс. руб.',
+        condHtml: `
+          <p>По новому VR-тренажеру (введен <strong>01.11.2026</strong>):</p>
+          <ul>
+            <li>Цена поставщика: <strong>${fmt(m.osGross)} тыс. руб.</strong> (в т.ч. НДС ${m.vatPct}%).</li>
+            <li>Доставка и монтаж: <strong>${fmt(m.osDeliv)} тыс. руб.</strong> (без НДС).</li>
+            <li>Подбор VR-оператора: <strong>${fmt(m.recruitExp)} тыс. руб.</strong> (без НДС).</li>
+            <li>Срок полезного использования (СПИ): <strong>4 года (48 мес.)</strong>.</li>
+            <li>Ликвидационная стоимость (ЛС): <strong>${fmt(m.osLiq)} тыс. руб.</strong></li>
+            <li>Способ амортизации: <strong>линейный</strong>. По учетной политике амортизация начинается <strong>с даты признания</strong> (за ноябрь начисляется полный месяц).</li>
+          </ul>
+          <div class="warn-strip">Не забудь: НДС возмещаемый (снимается), подбор персонала не входит в ОС, а амортизация считается от разницы «Первоначальная − Ликвидационная».</div>
+        `,
+        helpHtml: `
+          <p><strong>Формулы по Теме 2.1 (ФСБУ 6/2020):</strong></p>
+          <ol>
+            <li>Цена без НДС = Цена с НДС ÷ ${(1 + m.vatPct / 100).toFixed(2).replace('.', ',')}.</li>
+            <li>Первоначальная стоимость = Цена без НДС + Доставка и монтаж (подбор персонала не берем!).</li>
+            <li>Амортизация за месяц (линейная) = (Первоначальная − Ликвидационная) ÷ СПИ в месяцах.</li>
+            <li>Балансовая (остаточная) стоимость = Первоначальная − Накопленная амортизация.</li>
+          </ol>
+        `,
+        blitz: {
+          q: 'Как считается ежемесячная линейная амортизация по ФСБУ 6/2020 при наличии ликвидационной стоимости (ЛС)?',
+          opts: ['Первоначальная ÷ СПИ (мес.)', '(Первоначальная − ЛС) ÷ СПИ (мес.)', '(Первоначальная + ЛС) ÷ СПИ (мес.)'],
+          ans: 1,
+          why: 'Амортизируемая величина по ФСБУ 6/2020 = Первоначальная стоимость минус Ликвидационная стоимость.'
+        },
+        items: [
+          {
+            key: 's2_init', type: 'num', label: 'Первоначальная стоимость нового ОС на 01.11.2026', unit: 'тыс. руб.', ans: m.osInit,
+            why: `${fmt(m.osGross)} ÷ ${(1 + m.vatPct / 100).toFixed(2).replace('.', ',')} = ${fmt(m.osNet)} (без НДС) + ${fmt(m.osDeliv)} (доставка/монтаж) = ${fmt(m.osInit)}. Подбор персонала (${fmt(m.recruitExp)}) не включается.`
+          },
+          {
+            key: 's2_dep', type: 'num', label: 'Сумма амортизации нового ОС за ноябрь 2026', unit: 'тыс. руб.', ans: m.osNewDep,
+            why: `(${fmt(m.osInit)} − ${fmt(m.osLiq)}) ÷ 48 мес. = 192 ÷ 48 = ${fmt(m.osNewDep)} тыс. руб.`
+          },
+          {
+            key: 's2_acc', type: 'num', label: 'Накопленная амортизация нового ОС на 30.11.2026', unit: 'тыс. руб.', ans: m.osNewDep,
+            why: 'Объект новый, эксплуатировался первый месяц (ноябрь), поэтому накопленная амортизация равна амортизации за ноябрь = 4 тыс. руб.'
+          },
+          {
+            key: 's2_bv', type: 'num', label: 'Балансовая (остаточная) стоимость нового ОС на 30.11.2026', unit: 'тыс. руб.', ans: m.osNewBV,
+            why: `${fmt(m.osInit)} − ${fmt(m.osNewDep)} = ${fmt(m.osNewBV)} тыс. руб.`
+          }
+        ]
+      },
+      {
+        id: 3, code: '1.3', block: 'Блок 1 · ВНА',
+        title: 'Задание 1.3 · Перенос ВНА в ОФР и Баланс',
+        reward: 12, penalty: 5,
+        luppi: 'Точно как экран «Задание 1.3» в классе: переносим итог операций Блока 1 в строки ОФР и Баланса. Используй кнопки «Начальный баланс» и «Мои расчеты».',
+        condHtml: `
+          <p>Дополнительные данные по имеющимся активам (см. Начальный баланс):</p>
+          <ul>
+            <li>По <strong>старым основным средствам</strong> (на 01.11 было 400 тыс. руб.) за ноябрь начислена амортизация <strong>${fmt(m.osOldDep)} тыс. руб.</strong></li>
+            <li>По <strong>нематериальным активам</strong> (VR-софт, на 01.11 было 120 тыс. руб.) за ноябрь начислена амортизация <strong>${fmt(m.nmaDep)} тыс. руб.</strong></li>
+            <li>Вся амортизация VR-оборудования и VR-софта относится к <strong>себестоимости продаж</strong>.</li>
+          </ul>
+          <p>Заполни влияние Блока 1 на строки ОФР и Баланса на 30.11.2026.</p>
+        `,
+        helpHtml: `
+          <p><strong>Как собрать строки:</strong></p>
+          <ul>
+            <li><strong>Амортизация в ОФР</strong> = новая ОС (${fmt(m.osNewDep)}) + старая ОС (${fmt(m.osOldDep)}) + НМА (${fmt(m.nmaDep)}).</li>
+            <li><strong>ОС в Балансе</strong> = Начальный остаток (400) + Поступление нового ОС (${fmt(m.osInit)}) − Амортизация всех ОС (${fmt(m.osNewDep + m.osOldDep)}).</li>
+            <li><strong>НМА в Балансе</strong> = Начальный остаток (120) − Амортизация НМА (${fmt(m.nmaDep)}).</li>
+            <li><strong>Подбор персонала</strong> (${fmt(m.recruitExp)}) идет в управленческие расходы ОФР.</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'По какой стоимости Основные средства и НМА отражаются в Бухгалтерском балансе?',
+          opts: ['По первоначальной стоимости', 'По балансовой (остаточной) стоимости: Первоначальная − Накопленная амортизация', 'По цене с НДС'],
+          ans: 1,
+          why: 'В балансе ОС и НМА всегда показываются в нетто-оценке (по балансовой/остаточной стоимости за минусом накопленной амортизации).'
+        },
+        items: [
+          {
+            key: 's3_dep', type: 'num', section: 'ОФР за ноябрь (вклад Блока 1)', label: 'Амортизация ВНА в составе себестоимости продаж', unit: 'тыс. руб.', ans: m.totDep,
+            why: `${fmt(m.osNewDep)} (новое ОС) + ${fmt(m.osOldDep)} (старое ОС) + ${fmt(m.nmaDep)} (НМА) = ${fmt(m.totDep)} тыс. руб.`
+          },
+          {
+            key: 's3_rec', type: 'num', label: 'Расходы на подбор персонала (управленческие расходы)', unit: 'тыс. руб.', ans: m.recruitExp,
+            why: 'Услуги кадрового агентства (15 тыс. руб.) не капитализируются и полностью попадают в управленческие расходы ноября.'
+          },
+          {
+            key: 's3_os', type: 'num', section: 'Баланс на 30.11.2026 (раздел I ВНА)', label: 'Основные средства (остаточная стоимость всего)', unit: 'тыс. руб.', ans: m.closeOS,
+            why: `400 (на начало) + ${fmt(m.osInit)} (новое ОС) − ${fmt(m.osNewDep + m.osOldDep)} (амортизация всех ОС) = ${fmt(m.closeOS)} тыс. руб.`
+          },
+          {
+            key: 's3_nma', type: 'num', label: 'Нематериальные активы (остаточная стоимость)', unit: 'тыс. руб.', ans: m.closeNMA,
+            why: `120 (на начало) − ${fmt(m.nmaDep)} (амортизация за ноябрь) = ${fmt(m.closeNMA)} тыс. руб.`
+          },
+          {
+            key: 's3_vat', type: 'num', section: 'НДС по Блоку 1 (для зачета в Блоке 4)', label: `Входящий НДС ${m.vatPct}% по новому VR-тренажеру`, unit: 'тыс. руб.', ans: m.osVat,
+            why: `${fmt(m.osGross)} − ${fmt(m.osNet)} = ${fmt(m.osVat)} тыс. руб. (или 150 × ${m.vatPct}%).`
+          }
+        ]
+      },
+      {
+        id: 4, code: '2.1', block: 'Блок 2 · Запасы',
+        title: `Задание 2.1 · Движение запасов (${mName})`,
+        reward: 14, penalty: 5,
+        luppi: 'Экран «Задание 2.1» (движение запасов): сначала сними НДС с поступлений, потом считай списание и остаток!',
+        condHtml: `
+          <p>Ниже приведено движение дезинфицирующего средства для обработки VR-шлемов и помещений за ноябрь 2026 года:</p>
+          <div class="tbl-wrap">
+            <table class="dt">
+              <thead><tr><th>Операция</th><th class="num">Кол-во, л</th><th class="num">Цена, тыс./л</th></tr></thead>
+              <tbody>
+                <tr><td>Остаток на 01.11.2026 (без НДС)</td><td class="num">${m.invOpenQty}</td><td class="num">${fmt(m.invOpenPrice)}</td></tr>
+                <tr><td>05.11 · Поступило (оплачено с р/с, <strong>в т.ч. НДС ${m.vatPct}%</strong>)</td><td class="num">${m.p1Qty}</td><td class="num">${fmt(m.p1GrossPrice)}</td></tr>
+                <tr><td>18.11 · Поступило (не оплачено, <strong>в т.ч. НДС ${m.vatPct}%</strong>)</td><td class="num">${m.p2Qty}</td><td class="num">${fmt(m.p2GrossPrice)}</td></tr>
+                <tr class="sub"><td>Израсходовано за ноябрь 2026</td><td class="num">60</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="warn-strip">Задание: рассчитай себестоимость списанного средства и остаток на 30.11 методом <strong>${mName}</strong>. Не забудь выделить НДС!</div>
+        `,
+        helpHtml: `
+          <p><strong>Шаг 1 — очисти цены от НДС ${m.vatPct}%:</strong></p>
+          <ul>
+            <li>Партия 05.11: ${fmt(m.p1GrossPrice)} ÷ ${(1 + m.vatPct / 100).toFixed(2).replace('.', ',')} = <strong>${fmt(m.p1NetPrice)}</strong> тыс./л (всего 20 × 2,5 = 50 без НДС; НДС = ${fmt(m.p1Vat)}).</li>
+            <li>Партия 18.11: ${fmt(m.p2GrossPrice)} ÷ ${(1 + m.vatPct / 100).toFixed(2).replace('.', ',')} = <strong>${fmt(m.p2NetPrice)}</strong> тыс./л (всего 50 × 2,0 = 100 без НДС; НДС = ${fmt(m.p2Vat)}).</li>
+          </ul>
+          <p><strong>Шаг 2 — метод ${mName}:</strong></p>
+          ${m.isFifo
+            ? '<p>ФИФО («первым пришел — первым ушел»): списываем 60 л сверху вниз: 30 л × 1,0 + 20 л × 2,5 + 10 л × 2,0. Остаток — нижние 40 л × 2,0.</p>'
+            : '<p>Средняя: всего 30 + 20 + 50 = 100 л на сумму 30 + 50 + 100 = 180 тыс. руб. Средняя = 180 ÷ 100 = 1,8 тыс./л. Списание = 60 × 1,8; Остаток = 40 × 1,8.</p>'
+          }
+        `,
+        blitz: {
+          q: 'Включается ли возмещаемый НДС поставщика в фактическую себестоимость запасов по ФСБУ 5/2019?',
+          opts: ['Да, запасы всегда приходуются по цене счета с НДС', 'Нет, возмещаемый НДС выделяется отдельно на счет 19', 'Только если запасы уже оплачены'],
+          ans: 1,
+          why: 'По ФСБУ 5/2019 возмещаемые налоги (НДС) в себестоимость запасов не включаются — они учитываются отдельно на счете 19.'
+        },
+        items: [
+          {
+            key: 's4_used', type: 'num', label: `Стоимость израсходованных запасов за ноябрь (${mName}, без НДС)`, unit: 'тыс. руб.', ans: m.invUsed,
+            why: m.isFifo
+              ? 'Очищенные цены: 1,0 / 2,5 / 2,0. По ФИФО 60 л = 30×1,0 + 20×2,5 + 10×2,0 = 30 + 50 + 20 = 100 тыс. руб.'
+              : 'Всего 100 л на сумму 30 + 50 + 100 = 180 (без НДС). Средняя = 1,8. Списание 60 × 1,8 = 108 тыс. руб.'
+          },
+          {
+            key: 's4_close', type: 'num', label: 'Остаток запасов на 30.11.2026 (в Баланс, без НДС)', unit: 'тыс. руб.', ans: m.invClose,
+            why: m.isFifo
+              ? 'Осталось 40 л из партии 18.11 по очищенной цене 2,0: 40 × 2,0 = 80 тыс. руб. (Проверка: 100 + 80 = 180).'
+              : 'Осталось 40 л × 1,8 = 72 тыс. руб. (Проверка: 108 + 72 = 180).'
+          },
+          {
+            key: 's4_vat', type: 'num', label: `Суммарный входящий НДС ${m.vatPct}% по двум закупкам запасов`, unit: 'тыс. руб.', ans: m.invVatTot,
+            why: `Закупка 05.11: 50 × ${m.vatPct}% = ${fmt(m.p1Vat)}. Закупка 18.11: 100 × ${m.vatPct}% = ${fmt(m.p2Vat)}. Итого ${fmt(m.invVatTot)} тыс. руб.`
+          }
+        ]
+      },
+      {
+        id: 5, code: '2.2', block: 'Блок 2 · Запасы',
+        title: 'Задание 2.2 · Проводки по движению запасов',
+        reward: 8, penalty: 4,
+        luppi: 'Закрепим учет запасов в проводках по Плану счетов № 94н — часто попадается в тесте и блице.',
+        condHtml: `<p>Выбери правильные бухгалтерские проводки для операций с дезинфицирующими средствами в ноябре.</p>`,
+        helpHtml: `
+          <ul>
+            <li>Материалы и расходники учитываются на активном счете <strong>10</strong> «Материалы».</li>
+            <li>Входной НДС — <strong>Дт 19 Кт 60</strong>.</li>
+            <li>Списание материалов в основную деятельность (себестоимость VR-услуг) — <strong>Дт 20 Кт 10</strong>.</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Что происходит с Балансом при списании материалов со склада в основное производство (Дт 20 Кт 10)?',
+          opts: ['Итог Баланса сразу уменьшается', 'Актив перераспределяется (Запасы ↓, Незавершенное производство ↑), итог пока не меняется', 'Растет кредиторская задолженность'],
+          ans: 1,
+          why: 'Дт 20 Кт 10 — операция внутри Актива (1-й тип изменений баланса). Расход в ОФР признается при списании себестоимости проданных услуг (Дт 90.2 Кт 20).'
+        },
+        items: [
+          {
+            key: 's5_q1', type: 'choice', label: '1. Оприходованы расходники от поставщика (без НДС)',
+            opts: ['Дт 10 Кт 60', 'Дт 20 Кт 51', 'Дт 41 Кт 51', 'Дт 60 Кт 10'], ans: 0,
+            why: 'Расходники для собственного оказания услуг — это материалы (сч. 10), поступление от поставщика отражается Дт 10 Кт 60.'
+          },
+          {
+            key: 's5_q2', type: 'choice', label: '2. Списаны израсходованные материалы на себестоимость VR-услуг',
+            opts: ['Дт 10 Кт 20', 'Дт 20 Кт 10', 'Дт 90 Кт 60', 'Дт 20 Кт 51'], ans: 1,
+            why: 'Уменьшение активного счета 10 идет по Кредиту, накопление затрат основного производства — по Дебету счета 20.'
+          },
+          {
+            key: 's5_q3', type: 'choice', label: `3. Оплачена поставщику с р/с первая партия запасов (${fmt(m.p1Gross)} тыс. руб.)`,
+            opts: ['Дт 10 Кт 51', 'Дт 51 Кт 60', 'Дт 60 Кт 51', 'Дт 20 Кт 51'], ans: 2,
+            why: 'Погашение долга поставщику — уменьшение пассивного сч. 60 (Дт 60) и списание денег с р/с (Кт 51).'
+          }
+        ]
+      },
+      {
+        id: 6, code: '3.1', block: 'Блок 3 · ЗП и обязательства',
+        title: 'Задание 3.1 · Зарплата, НДФЛ и страховые взносы',
+        reward: 14, penalty: 5,
+        luppi: 'Главная ловушка Темы 2.3: не перепутай НДФЛ (удерживается ИЗ зарплаты) и страховые взносы (начисляются СВЕРХУ на расходы компании)!',
+        condHtml: `
+          <ul>
+            <li><strong>05.11.2026:</strong> с р/с полностью погашена задолженность за октябрь — зарплата персоналу <strong>40 тыс. руб.</strong> и налоги/взносы <strong>30 тыс. руб.</strong> (см. Начальный баланс).</li>
+            <li><strong>30.11.2026:</strong> начислена зарплата за ноябрь (выплата будет в декабре):
+              <br>— VR-операторам (в себестоимость): <strong>100 тыс. руб.</strong>
+              <br>— Администрации (в управленческие расходы): <strong>50 тыс. руб.</strong>
+            </li>
+            <li>Ставки по условию: <strong>НДФЛ = 13%</strong>, <strong>страховые взносы = 30%</strong> (итоговый тариф).</li>
+          </ul>
+        `,
+        helpHtml: `
+          <p><strong>Схема расчета ФОТ:</strong></p>
+          <ul>
+            <li>Начислено всего = 100 + 50 = <strong>150 тыс. руб.</strong></li>
+            <li>НДФЛ 13% = 150 × 0,13 = <strong>19,5</strong> (удерживаем <strong>из</strong> 150 → Дт 70 Кт 68).</li>
+            <li>К выдаче (долг по сч. 70 на 30.11) = 150 − 19,5 = <strong>130,5</strong>.</li>
+            <li>Взносы 30% = 150 × 0,30 = <strong>45</strong> (30 в себестоимость + 15 в управленческие; начисляются <strong>сверху</strong> → Дт 20/26 Кт 69).</li>
+            <li>Расход компании в ОФР = Начисленная ЗП + Взносы = 150 + 45 = <strong>195</strong> (НДФЛ уже внутри 150!).</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Увеличивает ли удержанный НДФЛ (13%) расходы компании в Отчете о финансовых результатах?',
+          opts: ['Да, компания платит НДФЛ сверх зарплаты как дополнительный расход', 'Нет, НДФЛ удерживается из уже начисленной зарплаты сотрудника (Дт 70 Кт 68)', 'Зависит от того, выплачена ли зарплата'],
+          ans: 1,
+          why: 'Плательщик НДФЛ — сам сотрудник, компания лишь налоговый агент. Расход компании = начисленная «грязная» ЗП + страховые взносы сверху.'
+        },
+        items: [
+          {
+            key: 's6_ndfl', type: 'num', label: 'Удержанный НДФЛ за ноябрь (13%)', unit: 'тыс. руб.', ans: m.ndfl,
+            why: '150 × 13% = 19,5 тыс. руб.'
+          },
+          {
+            key: 's6_net', type: 'num', label: 'Задолженность перед персоналом «на руки» на 30.11 (в Баланс)', unit: 'тыс. руб.', ans: m.payNet,
+            why: 'Октябрьские 40 уже выплачены. За ноябрь к выдаче: 150 − 19,5 = 130,5 тыс. руб.'
+          },
+          {
+            key: 's6_contrib', type: 'num', label: 'Страховые взносы за ноябрь всего (30%)', unit: 'тыс. руб.', ans: m.contribTot,
+            why: '100 × 30% = 30 (в себестоимость) + 50 × 30% = 15 (в управленческие) = 45 тыс. руб.'
+          },
+          {
+            key: 's6_tot', type: 'num', label: 'Итого расход компании на оплату труда в ОФР (ЗП + взносы)', unit: 'тыс. руб.', ans: m.laborTotalExp,
+            why: '150 (начисленная ЗП) + 45 (взносы) = 195 тыс. руб. НДФЛ сюда НЕ добавляется (он внутри 150).'
+          },
+          {
+            key: 's6_p1', type: 'choice', label: 'Проводка: удержан НДФЛ из зарплаты сотрудников',
+            opts: ['Дт 20 Кт 68', 'Дт 70 Кт 68', 'Дт 68 Кт 70', 'Дт 70 Кт 69'], ans: 1,
+            why: 'Долг перед сотрудниками (сч. 70) уменьшается по Дебету, долг перед бюджетом по налогам (сч. 68) растет по Кредиту.'
+          }
+        ]
+      },
+      {
+        id: 7, code: '3.2', block: 'Блок 3 · РБП и кредит',
+        title: 'Задание 3.2 · Предоплата аренды и проценты по кредиту',
+        reward: 12, penalty: 5,
+        luppi: 'Классика метода начисления: деньги ушли сейчас за 3 месяца вперед, а проценты наоборот — начислены, но еще не оплачены.',
+        condHtml: `
+          <ul>
+            <li><strong>01.11.2026:</strong> компания оплатила с р/с аренду VR-зала сразу за 3 месяца (ноябрь, декабрь, январь) в сумме <strong>90 тыс. руб.</strong> (без НДС). Расход относится к себестоимости услуг.</li>
+            <li><strong>30.11.2026:</strong> начислены проценты за ноябрь по долгосрочному кредиту (из Начального баланса: <strong>240 тыс. руб.</strong>) под <strong>20% годовых</strong>. Выплата процентов — в декабре.</li>
+          </ul>
+        `,
+        helpHtml: `
+          <ul>
+            <li><strong>Аренда:</strong> по методу начисления в расход ноября идет только 1/3 суммы (` + '90 ÷ 3 = 30' + `). Оставшиеся 2 месяца (` + '60' + `) — это актив (аванс выданный / РБП в Балансе).</li>
+            <li><strong>Проценты:</strong> годовая сумма = 240 × 20% = 48. За 1 месяц = 48 ÷ 12 = <strong>4 тыс. руб.</strong> Раз еще не оплачены — это одновременно расход в ОФР (Проценты к уплате) и краткосрочное обязательство в Балансе!</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Если компания оплатила аренду за 3 месяца вперед (90 тыс. руб.), какую сумму показать в расходах ОФР за первый месяц?',
+          opts: ['Все 90 тыс. руб., потому что деньги уже списаны со счета', 'Только 30 тыс. руб. (за 1 месяц), а 60 тыс. руб. остаются активом в Балансе', '0 руб., пока не закончится весь договор'],
+          ans: 1,
+          why: 'По методу начисления расходы признаются в том периоде, к которому они относятся, независимо от даты оплаты.'
+        },
+        items: [
+          {
+            key: 's7_rentExp', type: 'num', label: 'Расход на аренду VR-зала в ОФР за ноябрь', unit: 'тыс. руб.', ans: m.rentExp,
+            why: '90 ÷ 3 месяца = 30 тыс. руб. относится к ноябрю.'
+          },
+          {
+            key: 's7_rentAdv', type: 'num', label: 'Аванс выданный / РБП по аренде в Балансе на 30.11', unit: 'тыс. руб.', ans: m.rentAdv,
+            why: '90 − 30 = 60 тыс. руб. (оплачено за декабрь и январь — это оборотный актив).'
+          },
+          {
+            key: 's7_int', type: 'num', label: 'Начисленные проценты по кредиту за ноябрь (в ОФР и в обязательства)', unit: 'тыс. руб.', ans: m.interestExp,
+            why: '240 × 20% ÷ 12 мес. = 4 тыс. руб.'
+          }
+        ]
+      },
+      {
+        id: 8, code: '4.1', block: 'Блок 4 · Выручка и НДС',
+        title: 'Задание 4.1 · Выручка, аванс клиента и НДС к уплате',
+        reward: 14, penalty: 5,
+        luppi: 'Последний расчетный блок перед итоговой отчетностью! Отдели выручку ноября от аванса за декабрь и сверь итоговый НДС к уплате.',
+        condHtml: `
+          <ul>
+            <li><strong>Расчеты по прошлым долгам:</strong> в ноябре покупатель погасил старую ДЗ с начала месяца (<strong>90 тыс. руб.</strong> поступило на р/с), а компания погасила старую КЗ поставщикам (<strong>80 тыс. руб.</strong> ушло с р/с).</li>
+            <li><strong>Выручка ноября:</strong> проведены VR-сеансы на сумму <strong>${fmt(m.revGross)} тыс. руб.</strong> (в т.ч. НДС ${m.vatPct}% — ${fmt(m.revVat)} тыс. руб.). Из них <strong>${fmt(m.cashRevGross)} тыс. руб.</strong> оплачено сразу на р/с, а <strong>${fmt(m.arRevGross)} тыс. руб.</strong> — с отсрочкой (остается в ДЗ).</li>
+            <li><strong>25.11.2026 (аванс):</strong> корпоративный клиент перечислил предоплату за декабрьский турнир — <strong>${fmt(m.advGross)} тыс. руб.</strong> (в т.ч. НДС ${m.vatPct}% — ${fmt(m.advVat)} тыс. руб.). Турнир пройдет в декабре.</li>
+            <li><strong>Вычет НДС:</strong> весь накопленный за ноябрь входящий НДС (по ОС из Блока 1 и по запасам из Блока 2) принят к вычету в полном объеме.</li>
+          </ul>
+        `,
+        helpHtml: `
+          <ul>
+            <li><strong>Выручка в ОФР</strong> = только оказанные в ноябре услуги <strong>без НДС</strong>: ${fmt(m.revGross)} − ${fmt(m.revVat)} = <strong>500</strong>. Декабрьский аванс в выручку НЕ идет!</li>
+            <li><strong>Исходящий НДС всего</strong> = НДС с реализации (${fmt(m.revVat)}) + НДС с полученного аванса (${fmt(m.advVat)}) = <strong>${fmt(m.vatOut)}</strong>.</li>
+            <li><strong>Входящий НДС к вычету</strong> = ОС (${fmt(m.osVat)}) + Запасы (${fmt(m.invVatTot)}) = <strong>${fmt(m.vatIn)}</strong>.</li>
+            <li><strong>НДС к уплате в бюджет</strong> = Исходящий (${fmt(m.vatOut)}) − Входящий (${fmt(m.vatIn)}) = <strong>${fmt(m.vatPayable)}</strong>.</li>
+            <li><strong>Авансы полученные в Балансе</strong> (по РСБУ) показываются за вычетом НДС: ${fmt(m.advGross)} − ${fmt(m.advVat)} = <strong>50</strong> (сам НДС ${fmt(m.advVat)} уже сидит в НДС к уплате).</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Попадает ли предоплата от клиента за услуги следующего месяца в Выручку текущего месяца?',
+          opts: ['Да, раз деньги уже пришли на расчетный счет', 'Нет, это обязательство (Аванс полученный) в Балансе до момента оказания услуги', 'Попадает наполовину'],
+          ans: 1,
+          why: 'Выручка признается только при передаче товара или оказании услуги (метод начисления). До этого аванс — обязательство перед клиентом.'
+        },
+        items: [
+          {
+            key: 's8_rev', type: 'num', label: 'Выручка за ноябрь в ОФР (без НДС)', unit: 'тыс. руб.', ans: m.revNet,
+            why: `${fmt(m.revGross)} ÷ ${(1 + m.vatPct / 100).toFixed(2).replace('.', ',')} = 500 тыс. руб. Предоплата за декабрьский турнир в выручку ноября не включается.`
+          },
+          {
+            key: 's8_vout', type: 'num', label: `Исходящий НДС всего (реализация + полученный аванс)`, unit: 'тыс. руб.', ans: m.vatOut,
+            why: `${fmt(m.revVat)} (с реализации) + ${fmt(m.advVat)} (с аванса за турнир) = ${fmt(m.vatOut)} тыс. руб.`
+          },
+          {
+            key: 's8_vnet', type: 'num', label: 'Итоговый НДС к уплате в бюджет за ноябрь', unit: 'тыс. руб.', ans: m.vatPayable,
+            why: `Исходящий (${fmt(m.vatOut)}) − Входящий к вычету (${fmt(m.osVat)} по ОС + ${fmt(m.invVatTot)} по запасам = ${fmt(m.vatIn)}) = ${fmt(m.vatPayable)} тыс. руб.`
+          },
+          {
+            key: 's8_adv', type: 'num', label: 'Авансы полученные в Балансе (за вычетом НДС)', unit: 'тыс. руб.', ans: m.advNet,
+            why: `По РСБУ авансы полученные отражаются в пассиве без НДС: ${fmt(m.advGross)} − ${fmt(m.advVat)} = 50 тыс. руб.`
+          }
+        ]
+      },
+      {
+        id: 9, code: '5.1', block: 'Блок 5 · Отчетность',
+        title: 'Задание 5.1 · Отчет о финансовых результатах (ОФР)',
+        reward: 16, penalty: 5,
+        luppi: 'Финишная прямая! Собери ОФР за ноябрь по своим расчетам. Ставка налога на прибыль — 25% (норма НК РФ 2026). Жми «Мои расчеты» сверху, если нужно подсмотреть цифры.',
+        condHtml: `
+          <p>Заполни строки <strong>Отчета о финансовых результатах</strong> ООО «Центр виртуальных миров» за ноябрь 2026 года (тыс. руб.). Расходы вводи <strong>положительными числами</strong> (без минуса).</p>
+          <div class="warn-strip">Напоминание: Себестоимость = Амортизация ВНА + Списанные запасы + ЗП операторов с взносами + Аренда ноября. Управленческие = ЗП админов с взносами + Подбор персонала. Налог на прибыль = 25% от Прибыли до налогообложения.</div>
+        `,
+        helpHtml: `
+          <ul>
+            <li>Выручка = <strong>500</strong></li>
+            <li>Себестоимость = 20 (аморт.) + ${fmt(m.invUsed)} (запасы) + 130 (ЗП 100 + взн. 30) + 30 (аренда) = <strong>${fmt(m.cogs)}</strong></li>
+            <li>Валовая прибыль = 500 − ${fmt(m.cogs)} = <strong>${fmt(m.gp)}</strong></li>
+            <li>Управленческие = 65 (ЗП 50 + взн. 15) + 15 (подбор) = <strong>80</strong></li>
+            <li>Прибыль от продаж = ${fmt(m.gp)} − 80 = <strong>${fmt(m.ebit)}</strong></li>
+            <li>Проценты к уплате = <strong>4</strong> → Прибыль до налогообложения = <strong>${fmt(m.ebt)}</strong></li>
+            <li>Налог на прибыль (25%) = ${fmt(m.ebt)} × 0,25 = <strong>${fmt(m.ptax)}</strong> → Чистая прибыль = <strong>${fmt(m.ni)}</strong></li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Как связана Чистая прибыль из ОФР с Бухгалтерским балансом?',
+          opts: ['Прибавляется к Денежным средствам в Активе', 'Прибавляется к Нераспределенной прибыли в разделе «Капитал и резервы» Пассива', 'Никак не связана'],
+          ans: 1,
+          why: 'Чистая прибыль за период увеличивает Нераспределенную прибыль (сч. 84) в Капитале — это главный мостик между ОФР и Балансом.'
+        },
+        items: [
+          { key: 's9_rev', type: 'num', label: 'Выручка', unit: 'тыс. руб.', ans: m.revNet, why: 'Выручка без НДС за оказанные VR-услуги = 500.' },
+          { key: 's9_cogs', type: 'num', label: 'Себестоимость продаж', unit: 'тыс. руб.', ans: m.cogs, why: `20 (аморт.) + ${fmt(m.invUsed)} (запасы) + 130 (операторы с взн.) + 30 (аренда) = ${fmt(m.cogs)}.` },
+          { key: 's9_gp', type: 'num', label: 'Валовая прибыль', unit: 'тыс. руб.', ans: m.gp, why: `500 − ${fmt(m.cogs)} = ${fmt(m.gp)}.` },
+          { key: 's9_adm', type: 'num', label: 'Управленческие расходы', unit: 'тыс. руб.', ans: m.admin, why: '50 (ЗП админов) + 15 (взносы админов) + 15 (подбор персонала) = 80.' },
+          { key: 's9_ebit', type: 'num', label: 'Прибыль от продаж', unit: 'тыс. руб.', ans: m.ebit, why: `${fmt(m.gp)} − 80 = ${fmt(m.ebit)}.` },
+          { key: 's9_ebt', type: 'num', label: 'Прибыль до налогообложения (после процентов 4)', unit: 'тыс. руб.', ans: m.ebt, why: `${fmt(m.ebit)} − 4 (проценты по кредиту) = ${fmt(m.ebt)}.` },
+          { key: 's9_tax', type: 'num', label: 'Текущий налог на прибыль (25%)', unit: 'тыс. руб.', ans: m.ptax, why: `${fmt(m.ebt)} × 25% = ${fmt(m.ptax)}.` },
+          { key: 's9_ni', type: 'num', label: 'Чистая прибыль', unit: 'тыс. руб.', ans: m.ni, why: `${fmt(m.ebt)} − ${fmt(m.ptax)} = ${fmt(m.ni)}.` }
+        ]
+      },
+      {
+        id: 10, code: '5.2', block: 'Блок 5 · Отчетность',
+        title: 'Задание 5.2 · Итоговый Бухгалтерский баланс на 30.11.2026',
+        reward: 20, penalty: 5,
+        isBalanceStep: true,
+        luppi: 'Последний шаг до «Главного бухгалтера»! Собери Баланс на 30.11.2026 и добейся сходимости: Актив обязан равняться Пассиву.',
+        condHtml: `
+          <p>Заполни итоговые статьи <strong>Бухгалтерского баланса</strong> на 30.11.2026 (тыс. руб.). По кнопке <strong>«Мои расчеты»</strong> открывается расшифровка движения денег и всех прошлых блоков.</p>
+        `,
+        helpHtml: `
+          <p><strong>Быстрая сверка самых частых строк:</strong></p>
+          <ul>
+            <li><strong>Денежные средства:</strong> 400 (нач.) − 50 (дост. ОС) − 15 (подбор) − ${fmt(m.p1Gross)} (зап. 05.11) − 70 (долги окт.) − 90 (аренда) + 90 (старая ДЗ) − 80 (старая КЗ) + ${fmt(m.cashRevGross)} (выручка) + ${fmt(m.advGross)} (аванс) = <strong>${fmt(m.closeCash)}</strong>.</li>
+            <li><strong>Нераспределенная прибыль:</strong> 150 (нач.) + ${fmt(m.ni)} (Чистая прибыль) = <strong>${fmt(m.closeRE)}</strong>.</li>
+            <li><strong>КЗ поставщикам:</strong> 80 (нач.) − 80 (оплатили) + ${fmt(m.osGross)} (новое ОС с НДС) + ${fmt(m.p2Gross)} (зап. 18.11 с НДС) = <strong>${fmt(m.closeAP)}</strong>.</li>
+            <li><strong>Налоги и взносы:</strong> 19,5 (НДФЛ) + 45 (взносы) + ${fmt(m.vatPayable)} (НДС) + ${fmt(m.ptax)} (налог на прибыль) = <strong>${fmt(m.closeTaxes)}</strong>.</li>
+            <li><strong>Валюта баланса (Актив = Пассив):</strong> <strong>${fmt(m.closeAssets)}</strong>.</li>
+          </ul>
+        `,
+        blitz: {
+          q: 'Почему в Балансе может не сходиться Актив с Пассивом, если все операции проведены верно?',
+          opts: ['Забыли перенести Чистую прибыль из ОФР в Нераспределенную прибыль (или забыли налог на прибыль в пассиве)', 'Актив в реальности всегда больше Пассива', 'Из-за округления НДС'],
+          ans: 0,
+          why: 'Главная причина расхождения баланса в задачах ВШЭ — забытый перенос Чистой прибыли в Капитал либо забытая сумма налога на прибыль / процентов в обязательствах.'
+        },
+        items: [
+          { key: 's10_nma', side: 'A', section: 'АКТИВ · Внеоборотные и оборотные активы', type: 'num', label: 'Нематериальные активы', unit: 'тыс. руб.', ans: m.closeNMA, why: '120 − 5 = 115.' },
+          { key: 's10_os', side: 'A', type: 'num', label: 'Основные средства', unit: 'тыс. руб.', ans: m.closeOS, why: '400 + 200 − 15 = 585.' },
+          { key: 's10_inv', side: 'A', type: 'num', label: 'Запасы', unit: 'тыс. руб.', ans: m.invClose, why: `Остаток запасов из Задания 2.1 = ${fmt(m.invClose)}.` },
+          { key: 's10_ar', side: 'A', type: 'num', label: 'Дебиторская задолженность покупателей (с НДС)', unit: 'тыс. руб.', ans: m.closeAR, why: `Старая 90 погашена; новая отсрочка по выручке с НДС = ${fmt(m.closeAR)}.` },
+          { key: 's10_advout', side: 'A', type: 'num', label: 'Авансы выданные / РБП (аренда на дек–янв)', unit: 'тыс. руб.', ans: m.closeAdvOut, why: '90 оплачено − 30 расход ноября = 60.' },
+          { key: 's10_cash', side: 'A', type: 'num', label: 'Денежные средства (р/с)', unit: 'тыс. руб.', ans: m.closeCash, why: `400 − 50 − 15 − ${fmt(m.p1Gross)} − 70 − 90 + 90 − 80 + ${fmt(m.cashRevGross)} + ${fmt(m.advGross)} = ${fmt(m.closeCash)}.` },
+
+          { key: 's10_cap', side: 'P', section: 'ПАССИВ · Капитал и обязательства', type: 'num', label: 'Уставный капитал', unit: 'тыс. руб.', ans: m.closeCap, why: 'Без изменений = 500.' },
+          { key: 's10_re', side: 'P', type: 'num', label: 'Нераспределенная прибыль', unit: 'тыс. руб.', ans: m.closeRE, why: `150 (нач.) + ${fmt(m.ni)} (Чистая прибыль из ОФР) = ${fmt(m.closeRE)}.` },
+          { key: 's10_lt', side: 'P', type: 'num', label: 'Долгосрочные заемные средства (кредит)', unit: 'тыс. руб.', ans: m.closeLTDebt, why: 'Тело кредита не погашалось = 240.' },
+          { key: 's10_ap', side: 'P', type: 'num', label: 'КЗ поставщикам (с НДС)', unit: 'тыс. руб.', ans: m.closeAP, why: `80 − 80 + ${fmt(m.osGross)} (новое ОС) + ${fmt(m.p2Gross)} (запасы 18.11) = ${fmt(m.closeAP)}.` },
+          { key: 's10_advin', side: 'P', type: 'num', label: 'Авансы полученные от клиентов (без НДС)', unit: 'тыс. руб.', ans: m.closeAdvIn, why: 'Предоплата за декабрьский турнир без НДС = 50.' },
+          { key: 's10_pay', side: 'P', type: 'num', label: 'Задолженность перед персоналом (ЗП к выдаче)', unit: 'тыс. руб.', ans: m.closePayroll, why: 'Октябрьские 40 выплачены; за ноябрь 150 − 19,5 = 130,5.' },
+          { key: 's10_tax', side: 'P', type: 'num', label: 'Задолженность по налогам и взносам всего', unit: 'тыс. руб.', ans: m.closeTaxes, why: `19,5 (НДФЛ) + 45 (взносы) + ${fmt(m.vatPayable)} (НДС) + ${fmt(m.ptax)} (налог на приб.) = ${fmt(m.closeTaxes)}.` },
+          { key: 's10_int', side: 'P', type: 'num', label: 'Проценты к уплате (краткосрочные)', unit: 'тыс. руб.', ans: m.closeIntPay, why: 'Начислено 4 тыс. руб., выплата в декабре.' }
+        ]
+      },
+      { id: 11, code: 'Итог', title: 'Результаты симуляции' }
+    ];
+  }
+
+  function calcMaxCoins(steps) {
+    let total = 0;
+    for (const s of steps) {
+      if (s.items) total += s.items.length * s.reward;
+    }
+    return total;
+  }
+
+  // Timer loop
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (!state.started || state.timerPaused || state.step === 0 || state.step === 11) return;
+      if (state.timerSec > 0) {
+        state.timerSec--;
+        updateHud();
+        if (state.timerSec % 10 === 0) saveState();
+      }
+    }, 1000);
+  }
+
+  function fmtTime(sec) {
+    const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+    const ss = String(sec % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  function updateHud() {
+    const m = getModel();
+    const steps = getSteps(m);
+    const cur = steps[state.step] || steps[0];
+    document.getElementById('hudStep').textContent = state.step === 0 ? 'Старт' : (state.step === 11 ? 'Финиш' : `Шаг ${cur.code}`);
+    document.getElementById('hudCoins').textContent = state.coins;
+    document.getElementById('hudYeti').textContent = state.yetiCoins;
+    const tEl = document.getElementById('hudTimer');
+    tEl.textContent = state.timerPaused ? 'Пауза' : fmtTime(state.timerSec);
+    tEl.classList.toggle('warn', state.timerSec <= 300 && !state.timerPaused);
+    const doneCount = Object.keys(state.stepDone).length;
+    document.getElementById('progressFill').style.width = `${Math.round((doneCount / 10) * 100)}%`;
+  }
+
+  // Renderers
+  function render(keepScroll) {
+    const m = getModel();
+    const steps = getSteps(m);
+    updateHud();
+    const app = document.getElementById('app');
+
+    if (state.step === 0) {
+      app.innerHTML = renderStart(m);
+      bindStartEvents();
+      return;
+    }
+    if (state.step === 11) {
+      app.innerHTML = renderFinish(m, steps);
+      bindFinishEvents();
+      return;
+    }
+
+    const st = steps[state.step];
+    app.innerHTML = renderStepNav(steps) + renderTask(st, m);
+    bindTaskEvents(st, m, steps);
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStepNav(steps) {
+    let html = '<div class="step-nav">';
+    for (let i = 1; i <= 10; i++) {
+      const s = steps[i];
+      const isCur = state.step === i;
+      const isDone = !!state.stepDone[i];
+      const unlocked = i <= state.maxStep || isDone || state.mode === 'train';
+      const cls = isCur ? 'cur' : (isDone ? 'done' : (unlocked ? '' : 'locked'));
+      html += `<button type="button" class="st-chip ${cls}" data-jump="${i}" ${unlocked ? '' : 'disabled'}>${s.code}${isDone ? ' ✓' : ''}</button>`;
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderStart(m) {
+    const hasProgress = state.started && Object.keys(state.answers).length > 0;
+    return `
+      <div class="task-head">
+        <h1>Центр виртуальных миров: от операций к отчетности</h1>
+        <span class="task-meta">ВШБ ВШЭ</span>
+      </div>
+      <div class="card with-head">
+        <div class="card-body">
+          <div class="luppi-box">
+            <div class="avatar luppi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div><strong>Луппи (наставник):</strong> это точная тренировка деловой игры. 10 шагов: ВНА → Запасы → ЗП и РБП → Выручка и НДС → ОФР → Баланс. На любое подчеркнутое слово можно нажать или навести мышкой — появится объяснение.</div>
+          </div>
+
+          <button type="button" class="zero-btn" id="btnIntroZero">Я вообще с нуля — объясни всю логику за 2 минуты</button>
+
+          <div class="setup-group">
+            <div class="setup-title">1. Ставка НДС в заданиях</div>
+            <div class="seg">
+              <button type="button" class="seg-btn ${state.vatPct === 22 ? 'active' : ''}" data-vat="22">НДС 22% <small>Норма курса ФиУУ 2026</small></button>
+              <button type="button" class="seg-btn ${state.vatPct === 20 ? 'active' : ''}" data-vat="20">НДС 20% <small>Если в симуляторе старая ставка</small></button>
+            </div>
+          </div>
+
+          <div class="setup-group">
+            <div class="setup-title">2. Вариант оценки запасов</div>
+            <div class="seg">
+              <button type="button" class="seg-btn ${state.method === 'FIFO' ? 'active' : ''}" data-method="FIFO">Вариант 1 · ФИФО <small>Первым пришел — первым ушел</small></button>
+              <button type="button" class="seg-btn ${state.method === 'AVG' ? 'active' : ''}" data-method="AVG">Вариант 2 · Средняя <small>Другие числа ОФР и Баланса</small></button>
+            </div>
+          </div>
+
+          <div class="setup-group">
+            <div class="setup-title">3. Режим прохождения</div>
+            <div class="seg">
+              <button type="button" class="seg-btn ${state.mode === 'train' ? 'active' : ''}" data-mode="train">С гидом (с нуля) <small>Разбор каждого шага + кнопка ? у полей</small></button>
+              <button type="button" class="seg-btn ${state.mode === 'exam' ? 'active' : ''}" data-mode="exam">Как в классе <small>Таймер 60 мин, гид свернут</small></button>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:6px;margin-bottom:14px;">
+            ${hasProgress ? '<button type="button" class="btn btn-ok" id="btnResume">Продолжить с шага ' + (state.maxStep || 1) + '</button>' : ''}
+            <button type="button" class="btn btn-primary" id="btnStartNew">${hasProgress ? 'Начать заново' : 'Начать симуляцию →'}</button>
+          </div>
+
+          <div class="sub-h">Начальный Бухгалтерский баланс на 31.10.2026 (тыс. руб.)</div>
+          ${renderOpeningBalanceHtml()}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOpeningBalanceHtml() {
+    return `
+      <div class="bal-grid">
+        <div class="tbl-wrap">
+          <table class="dt">
+            <thead><tr><th>АКТИВ</th><th class="num">Тыс. руб.</th></tr></thead>
+            <tbody>
+              <tr class="sub"><td colspan="2">I. Внеоборотные активы</td></tr>
+              <tr><td>НМА (VR-софт)</td><td class="num">120</td></tr>
+              <tr><td>Основные средства</td><td class="num">400</td></tr>
+              <tr class="sub"><td colspan="2">II. Оборотные активы</td></tr>
+              <tr><td>Запасы (30 л × 1,0)</td><td class="num">30</td></tr>
+              <tr><td>НДС по приобр. ценностям</td><td class="num">0</td></tr>
+              <tr><td>Дебиторская задолженность</td><td class="num">90</td></tr>
+              <tr><td>Денежные средства</td><td class="num">400</td></tr>
+              <tr class="tot"><td>ИТОГО АКТИВ</td><td class="num">1 040</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table class="dt">
+            <thead><tr><th>ПАССИВ</th><th class="num">Тыс. руб.</th></tr></thead>
+            <tbody>
+              <tr class="sub"><td colspan="2">III. Капитал и резервы</td></tr>
+              <tr><td>Уставный капитал</td><td class="num">500</td></tr>
+              <tr><td>Нераспределенная прибыль</td><td class="num">150</td></tr>
+              <tr class="sub"><td colspan="2">IV. Долгосрочные обязательства</td></tr>
+              <tr><td>Заемные средства (20% год.)</td><td class="num">240</td></tr>
+              <tr class="sub"><td colspan="2">V. Краткосрочные обязательства</td></tr>
+              <tr><td>КЗ поставщикам</td><td class="num">80</td></tr>
+              <tr><td>Задолженность перед персоналом</td><td class="num">40</td></tr>
+              <tr><td>Налоги и взносы</td><td class="num">30</td></tr>
+              <tr class="tot"><td>ИТОГО ПАССИВ</td><td class="num">1 040</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTask(st, m) {
+    let itemsHtml = '';
+    for (const it of st.items) {
+      if (it.section) itemsHtml += `<div class="sub-h">${it.section}</div>`;
+      const saved = state.answers[it.key] || {};
+      const rowCls = saved.ok === true ? 'ok' : (saved.ok === false ? 'err' : '');
+      const fHint = window.CvmGuide ? window.CvmGuide.getFieldHint(it.key, m) : '';
+      const isHintOpen = !!openHints[it.key];
+      const isHintFull = !!openHintFull[it.key];
+      const hintBtnHtml = fHint && saved.ok !== true
+        ? `<button type="button" class="hint-btn ${isHintOpen ? 'open' : ''}" data-hint-key="${it.key}">${isHintOpen ? 'Скрыть' : 'Как считать?'}</button>`
+        : '';
+      const hintBoxHtml = (fHint && isHintOpen && saved.ok !== true)
+        ? `<div class="hint-inline">
+            <div><strong>Как решить это поле:</strong> ${fHint}</div>
+            ${state.mode === 'train' && !isHintFull ? `<button type="button" class="hint-more-btn" data-hint-full="${it.key}">Показать готовый расчет</button>` : ''}
+            ${isHintFull ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #93c5fd;"><strong>Расчет:</strong> ${it.why}</div>` : ''}
+          </div>`
+        : '';
+
+      if (it.type === 'num') {
+        itemsHtml += `
+          <div class="q-row ${rowCls}" data-qkey="${it.key}">
+            <div class="q-head-row">
+              <label class="q-label" for="inp_${it.key}">${it.label}</label>
+              ${hintBtnHtml}
+            </div>
+            <div class="q-ctrl">
+              <input class="q-input" id="inp_${it.key}" data-key="${it.key}" data-side="${it.side || ''}"
+                type="text" inputmode="decimal" autocomplete="off" placeholder="0"
+                value="${saved.val !== undefined ? saved.val : ''}" ${saved.ok === true ? 'readonly' : ''}>
+              <span class="q-unit">${it.unit || ''}</span>
+              ${saved.ok === true ? '<span class="q-badge ok">✓</span>' : (saved.ok === false ? '<span class="q-badge err">!</span>' : '')}
+            </div>
+            ${hintBoxHtml}
+            ${renderFeedback(saved, it)}
+          </div>
+        `;
+      } else if (it.type === 'choice') {
+        const optsHtml = it.opts.map((opt, idx) => {
+          let cls = '';
+          if (saved.ok === true && idx === it.ans) cls = 'ok';
+          else if (saved.val === idx && saved.ok === false) cls = 'err';
+          else if (saved.val === idx) cls = 'sel';
+          return `<button type="button" class="opt-btn ${cls}" data-choice-key="${it.key}" data-idx="${idx}" ${saved.ok === true ? 'disabled' : ''}>${opt}</button>`;
+        }).join('');
+        itemsHtml += `
+          <div class="q-row ${rowCls}" data-qkey="${it.key}">
+            <div class="q-head-row">
+              <div class="q-label">${it.label}</div>
+              ${hintBtnHtml}
+            </div>
+            <div class="opt-grid">${optsHtml}</div>
+            ${hintBoxHtml}
+            ${renderFeedback(saved, it)}
+          </div>
+        `;
+      }
+    }
+
+    const eqBarHtml = st.isBalanceStep ? `
+      <div class="eq-bar" id="liveEqBar">
+        <span>Актив: <strong id="eqA">0</strong></span>
+        <span>Пассив: <strong id="eqP">0</strong></span>
+        <span id="eqStatus">Заполни поля</span>
+      </div>
+    ` : '';
+
+    const guideHtml = window.CvmGuide ? window.CvmGuide.getStepGuide(st.id, m) : '';
+    const isGuideOpen = guideState[st.id] !== undefined ? guideState[st.id] : (state.mode === 'train');
+    const guideCardHtml = guideHtml ? `
+      <div class="guide-card">
+        <button type="button" class="guide-head" id="btnToggleGuide">
+          <span>Гайд: как решить шаг ${st.code} с нуля (с примером)</span>
+          <span class="g-tog">${isGuideOpen ? 'Свернуть ▲' : 'Открыть ▼'}</span>
+        </button>
+        ${isGuideOpen ? `<div class="guide-body">${guideHtml}</div>` : ''}
+      </div>
+    ` : '';
+
+    const allOk = st.items.every(it => state.answers[it.key]?.ok === true);
+
+    return `
+      <div class="ref-bar">
+        <button type="button" class="ref-btn" id="btnOpenBal">Начальный баланс</button>
+        <button type="button" class="ref-btn" id="btnOpenPrev">Мои прошлые расчеты</button>
+      </div>
+      <div class="task-head">
+        <h2>${st.title}</h2>
+        <span class="task-meta">${st.block}</span>
+      </div>
+      <div class="card with-head">
+        <div class="card-body">
+          <div class="luppi-box">
+            <div class="avatar luppi">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div>${st.luppi}</div>
+          </div>
+          ${guideCardHtml}
+          <div class="cond">${st.condHtml}</div>
+          <div class="q-list">${itemsHtml}</div>
+          ${eqBarHtml}
+          <div class="btn-row">
+            ${!allOk ? '<button type="button" class="btn btn-primary" id="btnCheck">Проверить ответы</button>' : ''}
+            ${allOk ? `<button type="button" class="btn btn-ok" id="btnNext">${state.step === 10 ? 'Завершить и узнать уровень →' : 'Следующее задание →'}</button>` : ''}
+            <button type="button" class="btn btn-help" id="btnHelp">Гайд и помощь по шагу</button>
+            ${state.mode === 'train' && !allOk ? '<button type="button" class="btn btn-ghost" id="btnReveal">Показать ключ</button>' : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFeedback(saved, it) {
+    if (saved.ok === true) {
+      return `<div class="q-fb ok">Верно! +${saved.earned || 0} монет. ${it.why}</div>`;
+    }
+    if (saved.ok === false) {
+      if (state.mode === 'train') {
+        return `<div class="q-fb err">Йети снял монеты. Подсказка: ${it.why}</div>`;
+      }
+      return `<div class="q-fb err">Неверно — Йети снял монеты. Пересчитай (или открой «Помощь бухгалтера»).</div>`;
+    }
+    return '';
+  }
+
+  function renderFinish(m, steps) {
+    const maxCoins = calcMaxCoins(steps);
+    const netCoins = Math.min(maxCoins, Math.max(0, state.coins - state.yetiCoins));
+    const pct = maxCoins > 0 ? Math.round((netCoins / maxCoins) * 100) : 0;
+    let lvl = 1, lvlName = 'Стажер';
+    if (pct >= 90) { lvl = 4; lvlName = 'Главный бухгалтер'; }
+    else if (pct >= 75) { lvl = 3; lvlName = 'Опытный бухгалтер'; }
+    else if (pct >= 55) { lvl = 2; lvlName = 'Начинающий бухгалтер'; }
+
+    const blocks = [
+      { name: 'ВНА (1.1–1.3)', ids: [1, 2, 3] },
+      { name: 'Запасы (2.1–2.2)', ids: [4, 5] },
+      { name: 'ЗП и РБП (3.1–3.2)', ids: [6, 7] },
+      { name: 'Выручка и НДС (4.1)', ids: [8] },
+      { name: 'ОФР и Баланс (5.1–5.2)', ids: [9, 10] }
+    ];
+    const medalsHtml = blocks.map(b => {
+      const errs = b.ids.reduce((acc, id) => acc + (state.stepErrors[id] || 0), 0);
+      return `<span class="medal ${errs === 0 ? '' : 'off'}">${errs === 0 ? '★ ' : ''}${b.name}${errs === 0 ? ' · без ошибок' : ` · ошибок: ${errs}`}</span>`;
+    }).join('');
+
+    const mistakesHtml = state.mistakes.length === 0
+      ? '<p style="color:var(--ok);font-weight:700;">Ошибок не было — ты готов к деловой игре на 4/4.</p>'
+      : `<div class="tbl-wrap"><table class="dt"><thead><tr><th>Шаг</th><th>Где ошибся</th><th>Твой ответ → Верно</th></tr></thead><tbody>` +
+        state.mistakes.slice(0, 15).map(mk => `<tr><td>${mk.code}</td><td>${mk.q}<div style="font-size:12px;color:var(--muted);margin-top:2px;">${mk.why}</div></td><td class="num">${mk.user} → <strong>${mk.right}</strong></td></tr>`).join('') +
+        `</tbody></table></div>`;
+
+    const otherMethod = state.method === 'FIFO' ? 'AVG' : 'FIFO';
+    const otherLabel = otherMethod === 'AVG' ? 'Вариант 2 (Средняя)' : 'Вариант 1 (ФИФО)';
+
+    return `
+      <div class="task-head">
+        <h2>Итоги симуляции</h2>
+        <span class="task-meta">${state.method === 'FIFO' ? 'ФИФО' : 'Средняя'} · НДС ${state.vatPct}%</span>
+      </div>
+      <div class="card with-head">
+        <div class="card-body">
+          <div class="level-banner">
+            <div class="level-score">${lvl} / 4 балла</div>
+            <div class="level-name">Уровень ${lvl}: ${lvlName}</div>
+            <div style="font-size:14px;color:var(--ink-2);margin-top:6px;">
+              Итог с учетом Йети: <strong>${netCoins}</strong> из ${maxCoins} (${pct}%) · Набрано: ${state.coins} · Йети: −${state.yetiCoins}
+            </div>
+          </div>
+
+          <div class="sub-h">Медали-бейджи по блокам</div>
+          <div class="badges-wrap">${medalsHtml}</div>
+
+          <div class="sub-h">Шкала оценки курса ФиУУ (Smart LMS)</div>
+          <div class="tbl-wrap">
+            <table class="dt">
+              <tbody>
+                <tr class="${lvl === 4 ? 'tot' : ''}"><td>Уровень 4: Главный бухгалтер (≥ 90%)</td><td class="num">4 / 4</td></tr>
+                <tr class="${lvl === 3 ? 'tot' : ''}"><td>Уровень 3: Опытный бухгалтер (75–89%)</td><td class="num">3 / 4</td></tr>
+                <tr class="${lvl === 2 ? 'tot' : ''}"><td>Уровень 2: Начинающий бухгалтер (55–74%)</td><td class="num">2 / 4</td></tr>
+                <tr class="${lvl === 1 ? 'tot' : ''}"><td>Уровень 1: Стажер (&lt; 55%)</td><td class="num">1 / 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sub-h">Разбор твоих ошибок (${state.mistakes.length})</div>
+          ${mistakesHtml}
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnTryOther">Пройти ${otherLabel}</button>
+            <button type="button" class="btn btn-help" id="btnTryExam">Повторить в режиме «Как в классе»</button>
+            <button type="button" class="btn btn-ghost" id="btnToStart">На старт</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Event Bindings
+  function bindStartEvents() {
+    const btnIntro = document.getElementById('btnIntroZero');
+    if (btnIntro) btnIntro.addEventListener('click', () => {
+      if (window.CvmGuide) openModal('Вся логика игры за 2 минуты', window.CvmGuide.getIntroGuideHtml());
+    });
+    document.querySelectorAll('[data-vat]').forEach(b => b.addEventListener('click', () => {
+      state.vatPct = Number(b.dataset.vat);
+      resetProgressKeepSettings();
+      render();
+    }));
+    document.querySelectorAll('[data-method]').forEach(b => b.addEventListener('click', () => {
+      state.method = b.dataset.method;
+      resetProgressKeepSettings();
+      render();
+    }));
+    document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+      state.mode = b.dataset.mode;
+      saveState();
+      render();
+    }));
+    const btnResume = document.getElementById('btnResume');
+    if (btnResume) btnResume.addEventListener('click', () => {
+      state.step = Math.min(10, Math.max(1, state.maxStep || 1));
+      state.timerPaused = false;
+      saveState();
+      render();
+    });
+    document.getElementById('btnStartNew').addEventListener('click', () => {
+      resetProgressKeepSettings();
+      state.started = true;
+      state.step = 1;
+      state.maxStep = 1;
+      state.timerSec = 3600;
+      state.timerPaused = false;
+      saveState();
+      render();
+    });
+  }
+
+  function resetProgressKeepSettings() {
+    const { vatPct, method, mode } = state;
+    state = Object.assign(structuredClone(DEFAULT_STATE), { vatPct, method, mode });
+    saveState();
+  }
+
+  function bindTaskEvents(st, m, steps) {
+    const btnTogGuide = document.getElementById('btnToggleGuide');
+    if (btnTogGuide) btnTogGuide.addEventListener('click', () => {
+      const curOpen = guideState[st.id] !== undefined ? guideState[st.id] : (state.mode === 'train');
+      guideState[st.id] = !curOpen;
+      render(true);
+    });
+
+    document.querySelectorAll('[data-hint-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.hintKey;
+        openHints[k] = !openHints[k];
+        render(true);
+      });
+    });
+
+    document.querySelectorAll('[data-hint-full]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.hintFull;
+        openHintFull[k] = true;
+        render(true);
+      });
+    });
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.dataset.jump);
+      state.step = idx;
+      saveState();
+      render();
+    }));
+
+    document.querySelectorAll('.q-input').forEach(inp => {
+      inp.addEventListener('focus', () => { lastFocusedInput = inp; });
+      inp.addEventListener('input', () => {
+        const key = inp.dataset.key;
+        if (!state.answers[key]) state.answers[key] = {};
+        state.answers[key].val = inp.value;
+        if (st.isBalanceStep) updateLiveBalance(st);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const btnCheck = document.getElementById('btnCheck');
+          if (btnCheck) btnCheck.click();
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-choice-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.choiceKey;
+        const idx = Number(btn.dataset.idx);
+        if (!state.answers[key]) state.answers[key] = {};
+        state.answers[key].val = idx;
+        state.answers[key].ok = undefined;
+        saveState();
+        // highlight immediately without full scroll jump
+        document.querySelectorAll(`[data-choice-key="${key}"]`).forEach(x => {
+          x.classList.remove('sel', 'err');
+          if (Number(x.dataset.idx) === idx) x.classList.add('sel');
+        });
+      });
+    });
+
+    if (st.isBalanceStep) updateLiveBalance(st);
+
+    const btnCheck = document.getElementById('btnCheck');
+    if (btnCheck) btnCheck.addEventListener('click', () => checkStep(st, m));
+
+    const btnNext = document.getElementById('btnNext');
+    if (btnNext) btnNext.addEventListener('click', () => {
+      state.step = Math.min(11, state.step + 1);
+      if (state.step > state.maxStep && state.step <= 10) state.maxStep = state.step;
+      saveState();
+      render();
+    });
+
+    document.getElementById('btnHelp').addEventListener('click', () => {
+      openGuideDrawer('step');
+    });
+    document.getElementById('btnOpenBal').addEventListener('click', () => {
+      openModal('Начальный баланс на 31.10.2026 (тыс. руб.)', renderOpeningBalanceHtml());
+    });
+    document.getElementById('btnOpenPrev').addEventListener('click', () => {
+      openModal('Мои прошлые расчеты', renderPastSummaryHtml(m));
+    });
+
+    const btnReveal = document.getElementById('btnReveal');
+    if (btnReveal) btnReveal.addEventListener('click', () => {
+      for (const it of st.items) {
+        if (state.answers[it.key]?.ok === true) continue;
+        state.answers[it.key] = { val: it.type === 'num' ? fmt(it.ans).replace(/\s/g, '') : it.ans, ok: true, earned: 0, attempts: 1 };
+      }
+      state.stepDone[st.id] = true;
+      if (st.id + 1 > state.maxStep && st.id < 10) state.maxStep = st.id + 1;
+      saveState();
+      render();
+    });
+  }
+
+  function updateLiveBalance(st) {
+    let a = 0, p = 0;
+    for (const it of st.items) {
+      const inp = document.getElementById('inp_' + it.key);
+      const v = parseNum(inp ? inp.value : '');
+      if (!Number.isNaN(v)) {
+        if (it.side === 'A') a += v;
+        if (it.side === 'P') p += v;
+      }
+    }
+    a = Math.round(a * 100) / 100;
+    p = Math.round(p * 100) / 100;
+    const eqBar = document.getElementById('liveEqBar');
+    if (!eqBar) return;
+    document.getElementById('eqA').textContent = fmt(a);
+    document.getElementById('eqP').textContent = fmt(p);
+    const diff = Math.round((a - p) * 100) / 100;
+    const stEl = document.getElementById('eqStatus');
+    eqBar.classList.remove('ok', 'diff');
+    if (a > 0 && diff === 0) {
+      eqBar.classList.add('ok');
+      stEl.textContent = 'Сходится!';
+    } else if (a > 0 || p > 0) {
+      eqBar.classList.add('diff');
+      stEl.textContent = `Разница: ${diff > 0 ? '+' : ''}${fmt(diff)}`;
+    } else {
+      stEl.textContent = 'Заполни поля';
+    }
+  }
+
+  function checkStep(st, m) {
+    let newErrors = 0;
+    for (const it of st.items) {
+      const saved = state.answers[it.key] || { attempts: 0 };
+      if (saved.ok === true) continue;
+
+      let isOk = false;
+      let userDisp = 'пусто';
+
+      if (it.type === 'num') {
+        const inp = document.getElementById('inp_' + it.key);
+        const raw = inp ? inp.value : (saved.val || '');
+        saved.val = raw;
+        const v = parseNum(raw);
+        userDisp = raw.trim() || 'пусто';
+        if (!Number.isNaN(v) && Math.abs(v - it.ans) <= 0.05) isOk = true;
+      } else if (it.type === 'choice') {
+        if (saved.val !== undefined) {
+          userDisp = it.opts[saved.val] || '—';
+          if (saved.val === it.ans) isOk = true;
+        }
+      }
+
+      saved.attempts = (saved.attempts || 0) + 1;
+      if (isOk) {
+        const earn = Math.max(2, st.reward - (saved.attempts - 1) * 3);
+        saved.ok = true;
+        saved.earned = earn;
+        state.coins += earn;
+      } else {
+        saved.ok = false;
+        state.yetiCoins += st.penalty;
+        state.stepErrors[st.id] = (state.stepErrors[st.id] || 0) + 1;
+        newErrors++;
+        if (saved.attempts === 1) {
+          state.mistakes.push({
+            code: st.code,
+            q: it.label,
+            user: userDisp,
+            right: it.type === 'num' ? fmt(it.ans) : it.opts[it.ans],
+            why: it.why
+          });
+        }
+      }
+      state.answers[it.key] = saved;
+    }
+
+    const allOk = st.items.every(it => state.answers[it.key]?.ok === true);
+    if (allOk) {
+      state.stepDone[st.id] = true;
+      if (st.id + 1 > state.maxStep && st.id < 10) state.maxStep = st.id + 1;
+    }
+    saveState();
+    render();
+
+    // Adaptive Yeti Blitz if >=2 errors accumulated on this step and blitz not shown yet
+    if (!allOk && newErrors > 0 && (state.stepErrors[st.id] || 0) >= 2 && !state.blitzDone[st.id] && st.blitz) {
+      state.blitzDone[st.id] = true;
+      saveState();
+      openBlitzModal(st);
+    }
+  }
+
+  function openBlitzModal(st) {
+    const b = st.blitz;
+    const html = `
+      <div class="luppi-box" style="background:var(--err-soft);border-color:var(--err-border);color:var(--err);">
+        <div class="avatar yeti">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>
+        </div>
+        <div><strong>Блиц от Йети!</strong> На этом шаге накопились ошибки — как в реальном симуляторе ВШЭ, включается быстрый вопрос на правило. Ответишь верно — вернешь 4 монеты.</div>
+      </div>
+      <p style="font-weight:700;font-size:15px;margin-bottom:10px;">${b.q}</p>
+      <div class="q-list" id="blitzOpts">
+        ${b.opts.map((o, i) => `<button type="button" class="opt-btn" data-bidx="${i}">${o}</button>`).join('')}
+      </div>
+      <div id="blitzFb" style="margin-top:10px;font-size:14px;"></div>
+    `;
+    openModal('Адаптивный блиц от Йети', html);
+    document.querySelectorAll('[data-bidx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.bidx);
+        document.querySelectorAll('[data-bidx]').forEach(x => x.disabled = true);
+        const fb = document.getElementById('blitzFb');
+        if (idx === b.ans) {
+          btn.classList.add('ok');
+          state.coins += 4;
+          saveState();
+          updateHud();
+          fb.innerHTML = `<div class="q-fb ok">Верно! +4 монеты возвращено. ${b.why}</div>`;
+        } else {
+          btn.classList.add('err');
+          document.querySelector(`[data-bidx="${b.ans}"]`).classList.add('ok');
+          fb.innerHTML = `<div class="q-fb err">Правильный ответ выделен зеленым. ${b.why}</div>`;
+        }
+      });
+    });
+  }
+
+  function renderPastSummaryHtml(m) {
+    const rows = [];
+    if (state.stepDone[2] || state.stepDone[3]) {
+      rows.push(['Блок 1 · ВНА', `Новое ОС = ${fmt(m.osInit)} (покуп. ${fmt(m.osGross)} с НДС, в т.ч. НДС ${fmt(m.osVat)} — в КЗ; дост. 50 — с р/с). Аморт. всего = ${fmt(m.totDep)} (новое ОС 4 + старое ОС 11 + НМА 5). Подбор персонала = 15 (упр. расход, с р/с). ОС на 30.11 = ${fmt(m.closeOS)}, НМА = ${fmt(m.closeNMA)}.`]);
+    }
+    if (state.stepDone[4]) {
+      rows.push([`Блок 2 · Запасы (${m.isFifo ? 'ФИФО' : 'Средняя'})`, `Приход 05.11: ${fmt(m.p1Gross)} с р/с (без НДС 50, НДС ${fmt(m.p1Vat)}). Приход 18.11: ${fmt(m.p2Gross)} на КЗ (без НДС 100, НДС ${fmt(m.p2Vat)}). Списано в себестоимость = ${fmt(m.invUsed)}, Остаток = ${fmt(m.invClose)}. Входной НДС запасов = ${fmt(m.invVatTot)}.`]);
+    }
+    if (state.stepDone[6]) {
+      rows.push(['Блок 3.1 · ЗП', `Погашены долги окт. с р/с: 40 ЗП + 30 налоги = 70. Начислено за ноябрь: 100 опер. (+30 взн. = 130 в себест.) и 50 админ (+15 взн. = 65 в упр.). НДФЛ = 19,5, К выдаче = 130,5, Взносы = 45.`]);
+    }
+    if (state.stepDone[7]) {
+      rows.push(['Блок 3.2 · РБП и кредит', `Аренда 90 оплачена с р/с (30 в себестоимость, 60 в авансы выданные / РБП). Проценты по кредиту = 4 (в ОФР и в краткосрочн. обязательства).`]);
+    }
+    if (state.stepDone[8]) {
+      rows.push(['Блок 4 · Выручка и НДС', `Погашена старая ДЗ (+90 на р/с) и старая КЗ (−80 с р/с). Выручка = 500 (на р/с поступило ${fmt(m.cashRevGross)}, в ДЗ ${fmt(m.arRevGross)}). Аванс клиента: +${fmt(m.advGross)} на р/с (в баланс без НДС = 50). НДС к уплате = ${fmt(m.vatPayable)}.`]);
+    }
+    if (state.stepDone[9]) {
+      rows.push(['Блок 5.1 · ОФР', `Выручка 500, Себест. ${fmt(m.cogs)}, Упр. 80, Проц. 4, Приб. до нал. ${fmt(m.ebt)}, Налог на приб. (25%) = ${fmt(m.ptax)}, Чистая прибыль = ${fmt(m.ni)}.`]);
+    }
+
+    if (rows.length === 0) {
+      return '<p style="color:var(--muted);">Здесь будут появляться твои подтвержденные цифры по мере прохождения шагов 1–5.</p>';
+    }
+    return `<div class="tbl-wrap"><table class="dt"><thead><tr><th>Блок</th><th>Подтвержденные цифры (тыс. руб.)</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td style="font-weight:700;white-space:nowrap;">${r[0]}</td><td>${r[1]}</td></tr>`).join('') +
+      `</tbody></table></div>`;
+  }
+
+  function bindFinishEvents() {
+    document.getElementById('btnTryOther').addEventListener('click', () => {
+      state.method = state.method === 'FIFO' ? 'AVG' : 'FIFO';
+      resetProgressKeepSettings();
+      state.started = true; state.step = 1; state.maxStep = 1;
+      saveState(); render();
+    });
+    document.getElementById('btnTryExam').addEventListener('click', () => {
+      state.mode = 'exam';
+      resetProgressKeepSettings();
+      state.started = true; state.step = 1; state.maxStep = 1;
+      saveState(); render();
+    });
+    document.getElementById('btnToStart').addEventListener('click', () => {
+      state.step = 0;
+      saveState(); render();
+    });
+  }
+
+  // Modal helpers
+  const backdrop = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  function openModal(title, html) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    backdrop.classList.add('open');
+  }
+  function closeModal() { backdrop.classList.remove('open'); }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // Built-in Mobile Calculator
+  let calcExpr = '';
+  let calcRes = '0';
+
+  function openCalculator() {
+    const keys = [
+      { t: 'C', cls: 'util' }, { t: '⌫', cls: 'util' }, { t: '(', cls: 'op' }, { t: ')', cls: 'op' },
+      { t: '7' }, { t: '8' }, { t: '9' }, { t: '÷', cls: 'op' },
+      { t: '4' }, { t: '5' }, { t: '6' }, { t: '×', cls: 'op' },
+      { t: '1' }, { t: '2' }, { t: '3' }, { t: '−', cls: 'op' },
+      { t: '0' }, { t: ',' }, { t: '=', cls: 'eq' }, { t: '+', cls: 'op' }
+    ];
+    const html = `
+      <div class="calc-display">
+        <div class="calc-expr" id="cExpr">${calcExpr || ' '}</div>
+        <div class="calc-val" id="cVal">${calcRes}</div>
+      </div>
+      <div class="calc-grid">
+        ${keys.map(k => `<button type="button" class="c-key ${k.cls || ''}" data-ck="${k.t}">${k.t}</button>`).join('')}
+      </div>
+      <button type="button" class="btn btn-ok calc-paste" id="cPaste">Вставить результат в активное поле</button>
+    `;
+    openModal('Калькулятор', html);
+
+    const updateDisplay = () => {
+      document.getElementById('cExpr').textContent = calcExpr || ' ';
+      document.getElementById('cVal').textContent = calcRes;
+    };
+
+    document.querySelectorAll('[data-ck]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.ck;
+        if (k === 'C') { calcExpr = ''; calcRes = '0'; }
+        else if (k === '⌫') { calcExpr = calcExpr.slice(0, -1); }
+        else if (k === '=') {
+          try {
+            const safe = calcExpr.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+            if (!/^[0-9+\-*/().\s]+$/.test(safe)) throw new Error('bad');
+            const v = Function('"use strict";return (' + safe + ')')();
+            if (typeof v === 'number' && Number.isFinite(v)) {
+              calcRes = String(+v.toFixed(4)).replace('.', ',');
+              calcExpr = calcRes;
+            }
+          } catch (e) { calcRes = 'Ошибка'; }
+        } else {
+          calcExpr += k;
+          try {
+            const safe = calcExpr.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+            if (/^[0-9+\-*/().\s]+$/.test(safe)) {
+              const v = Function('"use strict";return (' + safe + ')')();
+              if (typeof v === 'number' && Number.isFinite(v)) calcRes = String(+v.toFixed(4)).replace('.', ',');
+            }
+          } catch (e) {}
+        }
+        updateDisplay();
+      });
+    });
+
+    document.getElementById('cPaste').addEventListener('click', () => {
+      if (lastFocusedInput && !lastFocusedInput.readOnly && calcRes !== 'Ошибка') {
+        lastFocusedInput.value = calcRes;
+        lastFocusedInput.dispatchEvent(new Event('input', { bubbles: true }));
+        closeModal();
+        lastFocusedInput.focus();
+      } else {
+        closeModal();
+      }
+    });
+  }
+
+  function openGuideDrawer(tab) {
+    const m = getModel();
+    const steps = getSteps(m);
+    const hasStep = state.step >= 1 && state.step <= 10;
+    const activeTab = (tab === 'step' && hasStep) ? 'step' : (hasStep && tab !== 'intro' ? 'step' : 'intro');
+    const st = hasStep ? steps[state.step] : null;
+    const stepHtml = st
+      ? ((window.CvmGuide ? window.CvmGuide.getStepGuide(st.id, m) : '') +
+         '<div class="sub-h" style="margin-top:12px;">Памятка «Помощь бухгалтера» по этому шагу</div>' +
+         (st.helpHtml || ''))
+      : '';
+    const introHtml = window.CvmGuide ? window.CvmGuide.getIntroGuideHtml() : '';
+
+    const tabsHtml = hasStep ? `
+      <div class="guide-tabs">
+        <button type="button" class="guide-tab ${activeTab === 'step' ? 'active' : ''}" id="gtabStep">Как решить шаг ${st.code}</button>
+        <button type="button" class="guide-tab ${activeTab === 'intro' ? 'active' : ''}" id="gtabIntro">С нуля за 2 мин</button>
+      </div>
+    ` : '';
+
+    openModal(
+      activeTab === 'step' ? `Гайд · Шаг ${st.code}` : 'Гайд: вся логика игры за 2 минуты',
+      tabsHtml + `<div class="guide-body" style="padding:0;">${activeTab === 'step' ? stepHtml : introHtml}</div>`
+    );
+
+    const bStep = document.getElementById('gtabStep');
+    const bIntro = document.getElementById('gtabIntro');
+    if (bStep) bStep.addEventListener('click', () => openGuideDrawer('step'));
+    if (bIntro) bIntro.addEventListener('click', () => openGuideDrawer('intro'));
+  }
+
+  // Top HUD buttons
+  document.getElementById('btnGuideHud').addEventListener('click', () => openGuideDrawer('auto'));
+  document.getElementById('btnCalc').addEventListener('click', openCalculator);
+  document.getElementById('btnRefTop').addEventListener('click', () => {
+    const m = getModel();
+    openModal('Начальный баланс и расчеты',
+      '<div class="sub-h" style="margin-top:0">Начальный баланс на 31.10.2026</div>' +
+      renderOpeningBalanceHtml() +
+      '<div class="sub-h">Мои прошлые расчеты</div>' +
+      renderPastSummaryHtml(m)
+    );
+  });
+  document.getElementById('hudTimer').addEventListener('click', () => {
+    if (state.step === 0 || state.step === 11) return;
+    state.timerPaused = !state.timerPaused;
+    saveState();
+    updateHud();
+  });
+
+  startTimer();
+  render();
+})();
+</script>
+<script src="assets/cvm-glossary.js" defer></script>
+</body>
+</html>

@@ -4,176 +4,792 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <title>ФиУУ: прокачка (Темы 1–7)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23203878'/%3E%3Cpath d='M5 9h14M10 9v10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>ФиУУ · ВШЭ — Прокачка</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230F2D69'/%3E%3Cpath fill='%23FFF' d='M27.3 15.6c0 2.6-1.9 3.6-2.9 3.8v.1c1 .1 3.7 1.3 3.7 4.7 0 2.9-2.2 5.4-5.9 5.4h-8.5V10.4h7.9c3.7 0 5.7 2.2 5.7 5.2ZM16 12.1v15.8h5.7c2.4 0 3.7-1.6 3.7-3.9 0-2.5-1.5-3.7-3.6-3.7h-2.9v-1.8h2.6c1.9 0 3.1-1.2 3.1-3.2 0-1.9-1.2-3.2-3.4-3.2H16Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,700&family=JetBrains+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="assets/theme.css">
   <style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--f);-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.wrap{width:100%;max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-/* верх */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);padding-block:12px 8px}
-.stats{display:flex;align-items:center;gap:14px;font-weight:800;font-size:15px}
-.stats .brand{margin-right:auto;font-size:17px;letter-spacing:-.01em}
-.stat{display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
-.stat svg{width:20px;height:20px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;background:var(--soft);padding:5px;border-radius:16px}
-.seg button{border-radius:12px;padding:9px 4px;font-weight:700;font-size:14px;color:var(--muted);display:grid;gap:1px}
-.seg button small{font-size:11px;font-weight:600;opacity:.8}
-.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
-/* путь */
-.unit{margin-top:14px;border-radius:18px;padding:16px 18px;color:#fff;background:var(--navy);box-shadow:0 5px 0 var(--navy-d);display:flex;gap:12px;align-items:center}
-.unit b{display:block;font-size:18px;font-weight:800;line-height:1.2}
-.unit span{font-size:13px;opacity:.88;font-weight:600}
-.unit .pts{margin-left:auto;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 11px;font-weight:800;font-size:13px;white-space:nowrap}
-.path{display:grid;gap:6px;padding-block:22px 40px}
-.node{display:grid;justify-items:center;gap:7px;width:max-content;transition:transform .2s}
-.node .bt{width:76px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c,var(--navy));box-shadow:0 7px 0 var(--cd,var(--navy-d));transition:transform .08s,box-shadow .08s;position:relative}
-.node .bt:active{transform:translateY(5px);box-shadow:0 2px 0 var(--cd,var(--navy-d))}
-.node .bt svg{width:32px;height:32px}
-.node.done .bt{--c:var(--ok);--cd:var(--ok-d)}
-.node .lb{font-size:13px;font-weight:700;text-align:center;max-width:150px;line-height:1.25}
-.node .st{display:flex;gap:2px;height:14px}
-.node .st svg{width:14px;height:14px}
-.node.hit .bt{--c:var(--amb);--cd:#8a5810}
-.node.hit.done .bt{--c:var(--ok);--cd:var(--ok-d)}
-.nodes-hint{font-size:13px;color:var(--muted);font-weight:600;text-align:center;margin-top:-4px}
-/* урок */
-#lesson{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;flex-direction:column;overflow:auto;padding-top:env(safe-area-inset-top,0px)}
-#lesson[hidden]{display:none}
-.lhead{display:flex;align-items:center;gap:12px;padding-block:14px 6px}
-.x{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
-.x svg{width:22px;height:22px}
-.bar{flex:1;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:8px;background:var(--ok);transition:opacity .2s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
-.combo{font-weight:800;font-size:14px;color:var(--amb);display:flex;align-items:center;gap:3px;min-width:46px;justify-content:flex-end;font-variant-numeric:tabular-nums}
-.combo svg{width:18px;height:18px}
-.stage{flex:1;padding-block:8px 170px}
-.kind{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--vio);margin:8px 0 6px}
-.q{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
-.cond{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14.5px;line-height:1.5}
-.cond b{font-weight:800}
-.cond table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-.cond td{padding:3px 0;border-bottom:1px solid var(--line)}
-.cond td:last-child{text-align:right;font-family:var(--m);font-weight:700;white-space:nowrap;padding-left:10px}
-.cond .new{display:inline-block;font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-s);border-radius:8px;padding:2px 8px;margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
-.opts{display:grid;gap:10px}
-.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:600;font-size:15.5px;box-shadow:0 4px 0 var(--line);transition:transform .06s}
-.opt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
-.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-s);box-shadow:0 4px 0 var(--blue)}
-.opt.good{border-color:var(--ok);background:var(--ok-s);box-shadow:0 4px 0 var(--ok)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-s);box-shadow:0 4px 0 var(--bad)}
-.inp{width:100%;font:700 20px var(--m);padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none}
-.inp:focus{border-color:var(--blue)}
-.inp.good{border-color:var(--ok);background:var(--ok-s)} .inp.wrong{border-color:var(--bad);background:var(--bad-s)}
-.unitlbl{font-size:13px;color:var(--muted);font-weight:600;margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 13px;font-weight:700;font-size:14.5px;box-shadow:0 3px 0 var(--line);text-align:left;line-height:1.25}
-.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.chip.sel{border-color:var(--blue);background:var(--blue-s);box-shadow:0 3px 0 var(--blue)}
-.chip.good{border-color:var(--ok);background:var(--ok-s);box-shadow:0 3px 0 var(--ok)}
-.chip.wrong{border-color:var(--bad);background:var(--bad-s);box-shadow:0 3px 0 var(--bad)}
-.chip.ghost{visibility:hidden}
-.pool{min-height:52px;padding:4px 0 16px}
-.buckets{display:grid;gap:10px}
-.bk{border:2px dashed var(--lock);border-radius:16px;padding:10px;min-height:76px;text-align:left;display:grid;gap:8px;align-content:start;width:100%;transition:border-color .15s,background .15s}
-.bk.armed{border-color:var(--blue);background:var(--blue-s)}
-.bk h4{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
-.bk h4 span{font-weight:700;text-transform:none;letter-spacing:0}
-.seq{display:grid;gap:8px;min-height:60px;margin-bottom:14px;counter-reset:s}
-.seq .chip{display:flex;gap:10px;align-items:center;width:100%;counter-increment:s}
-.seq .chip::before{content:counter(s);font-family:var(--m);font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
-.seq:empty::before{content:"Нажимай по порядку — сюда";color:var(--muted);font-weight:600;font-size:14px;border:2px dashed var(--lock);border-radius:14px;padding:16px;text-align:center}
-.pool.col{display:grid;gap:8px}
-.pool.col .chip{width:100%}
-.fill{font-size:18px;font-weight:600;line-height:2.1;margin-bottom:18px}
-.blank{display:inline-block;min-width:96px;border-bottom:3px solid var(--line);padding:0 8px;line-height:1.5;font-weight:800;color:var(--blue);text-align:center;vertical-align:baseline;border-radius:6px 6px 0 0}
-.blank.cur{border-bottom-color:var(--blue);background:var(--blue-s)}
-.blank.good{color:var(--ok);border-bottom-color:var(--ok);background:var(--ok-s)} .blank.wrong{color:var(--bad);border-bottom-color:var(--bad);background:var(--bad-s)}
-/* низ */
-.foot{position:fixed;left:0;right:0;bottom:0;z-index:25;padding-block:14px max(16px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--line);transition:background .2s}
-.foot.ok{background:var(--ok-s);border-color:transparent} .foot.bad{background:var(--bad-s);border-color:transparent}
-.fb{display:none;gap:4px;margin-bottom:12px}
-.foot.ok .fb,.foot.bad .fb{display:grid}
-.fb b{font-size:19px;font-weight:800;display:flex;gap:8px;align-items:center}
-.foot.ok .fb b{color:var(--ok)} .foot.bad .fb b{color:var(--bad)}
-.fb b svg{width:24px;height:24px}
-.fb .ans{font-weight:700;font-size:15px}
-.fb .why{font-size:14.5px;line-height:1.45;font-weight:500;max-height:34vh;overflow:auto}
-.big{width:100%;border-radius:16px;padding:15px;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--ok);box-shadow:0 5px 0 var(--ok-d);transition:transform .06s}
-.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ok-d)}
-.big:disabled{background:var(--soft);box-shadow:0 4px 0 var(--line);color:var(--ink);opacity:.7;cursor:default}
-.foot.bad .big{background:var(--bad);box-shadow:0 5px 0 var(--bad-d)}
-.cond tr.hl td{background:var(--amb-s);font-weight:700}
-.cond tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--amb)}
-.hintb{margin-top:14px;display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:14px;color:var(--vio);background:var(--vio-s);border-radius:8px;padding:9px 14px}
-.hintb svg{width:18px;height:18px}
-.hintbox{margin-top:10px;background:var(--vio-s);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;font-weight:600}
-.logic{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:l}
-.logic li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px 12px 50px;position:relative;font-size:15.5px;line-height:1.45;counter-increment:l}
-.logic li::before{content:counter(l);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px var(--m)}
-.logic b{font-weight:800}
-.skip{display:block;margin:10px auto 0;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline}
-/* итог */
-.fin{text-align:center;padding-top:30px;display:grid;gap:16px;justify-items:center}
-.fin h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
-.dstars{display:flex;gap:8px}.dstars svg{width:46px;height:46px}
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.dgrid div{border:2px solid var(--line);border-radius:16px;padding:12px 6px;background:var(--card)}
-.dgrid b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
-.dgrid span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.wlist{width:100%;text-align:left;display:grid;gap:8px}
-.wlist div{background:var(--card);border-left:5px solid var(--bad);border-radius:0 12px 12px 0;padding:10px 12px;font-size:14px}
-.wlist div b{display:block;font-weight:700}
-.reset{font-size:12px;color:var(--muted);text-decoration:underline;margin:0 auto 30px;display:block}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.foot.ok .fb,.foot.bad .fb{animation:pop .25s ease-out}
+/* Prokachka Path & Lesson Focus UI (tokens from assets/theme.css) */
+.pk-wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 18px 44px;
+}
+.pk-top {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.pk-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pk-head-row h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(24px, 3.2vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-h);
+}
+.pk-prog-strip {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.pk-prog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-h);
+  font-variant-numeric: tabular-nums;
+}
+.pk-prog-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pk-prog-meta svg { width: 16px; height: 16px; flex: none; }
+.pk-prog-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.pk-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--go, #0f6fb8);
+  transition: width 220ms ease-out;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.seg button {
+  font-family: var(--f-body);
+  border-radius: 14px;
+  padding: 10px 8px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  background: var(--paper);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 90ms ease-out, background-color 120ms ease-out;
+}
+.seg button small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.seg button[aria-selected="true"] {
+  background: var(--iguana);
+  border-color: var(--blue-jay);
+  color: var(--macaw-text);
+}
+.seg button[aria-selected="true"] small {
+  color: var(--macaw-text);
+}
+.seg button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Unit Chapter Banner */
+.unit {
+  margin-top: 14px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--unit-lip, #091e30);
+  border-bottom-width: 4px;
+  background: var(--unit-bg, #0d2b45);
+  color: var(--unit-ink, #FFFFFF);
+}
+.unit-theory { --unit-bg: #0d2b45; --unit-lip: #091e30; --unit-ink: #FFFFFF; }
+.unit-tasks { --unit-bg: #116b57; --unit-lip: #0c4f40; --unit-ink: #FFFFFF; }
+.unit-judge { --unit-bg: #3b3578; --unit-lip: #282357; --unit-ink: #FFFFFF; }
+.unit-crow { flex: none; display: grid; place-items: center; }
+.unit-txt { flex: 1; min-width: 0; }
+.unit-txt b { display: block; font-size: 19px; font-weight: 800; line-height: 1.2; color: #FFFFFF; }
+.unit-txt span { display: block; font-size: 13.5px; font-weight: 600; margin-top: 3px; color: rgba(255, 255, 255, 0.94); }
+.unit-actions { display: grid; gap: 6px; justify-items: end; flex: none; }
+.unit .pts {
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  background: #091e30;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+.unit-tasks .pts {
+  background: #0c4f40;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.unit-judge .pts {
+  background: #282357;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.34);
+}
+:root[data-theme="dark"] .unit,
+:root[data-theme="dark"] .unit-theory {
+  --unit-bg: #2B4EA2;
+  --unit-lip: #1B3470;
+  --unit-ink: #FFFFFF;
+}
+:root[data-theme="dark"] .unit-tasks {
+  --unit-bg: #1E6B3A;
+  --unit-lip: #134726;
+  --unit-ink: #FFFFFF;
+}
+:root[data-theme="dark"] .unit-judge {
+  --unit-bg: #543BA1;
+  --unit-lip: #392673;
+  --unit-ink: #FFFFFF;
+}
+:root[data-theme="dark"] .unit .pts {
+  background: #1B3470;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+:root[data-theme="dark"] .unit-tasks .pts {
+  background: #134726;
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .unit-judge .pts {
+  background: #392673;
+  color: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .unit,
+  :root:not([data-theme="light"]) .unit-theory {
+    --unit-bg: #2B4EA2;
+    --unit-lip: #1B3470;
+    --unit-ink: #FFFFFF;
+  }
+  :root:not([data-theme="light"]) .unit-tasks {
+    --unit-bg: #1E6B3A;
+    --unit-lip: #134726;
+    --unit-ink: #FFFFFF;
+  }
+  :root:not([data-theme="light"]) .unit-judge {
+    --unit-bg: #543BA1;
+    --unit-lip: #392673;
+    --unit-ink: #FFFFFF;
+  }
+  :root:not([data-theme="light"]) .unit .pts {
+    background: #1B3470;
+    color: #FFFFFF;
+  }
+}
+
+/* Section Divider & Winding Path */
+.path-sep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.path-sep::before, .path-sep::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+.path-sep span {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.path {
+  display: grid;
+  gap: 10px;
+  padding-block: 10px 28px;
+}
+.node {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  width: max-content;
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+}
+.node .bt {
+  width: 78px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--nc, #0d2b45);
+  color: var(--nink, #FFFFFF);
+  border: 2px solid var(--nlip, #091e30);
+  border-bottom-width: 7px;
+  transition: transform 90ms ease-out, border-color 120ms ease-out;
+}
+.node .bt:active, .node:active .bt {
+  transform: translateY(4px);
+  border-bottom-width: 3px;
+}
+.node .bt svg { width: 30px; height: 30px; }
+.node.m2 .bt { --nc: #3b3578; --nlip: #282357; --nink: #FFFFFF; }
+.node.done .bt { --nc: #116b57; --nlip: #0c4f40; --nink: #FFFFFF; }
+:root[data-theme="dark"] .node .bt { --nc: #2B4EA2; --nlip: #1B3470; --nink: #FFFFFF; }
+:root[data-theme="dark"] .node.m2 .bt { --nc: #543BA1; --nlip: #392673; --nink: #FFFFFF; }
+:root[data-theme="dark"] .node.done .bt { --nc: #1E6B3A; --nlip: #134726; --nink: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .node .bt { --nc: #2B4EA2; --nlip: #1B3470; --nink: #FFFFFF; }
+  :root:not([data-theme="light"]) .node.m2 .bt { --nc: #543BA1; --nlip: #392673; --nink: #FFFFFF; }
+  :root:not([data-theme="light"]) .node.done .bt { --nc: #1E6B3A; --nlip: #134726; --nink: #FFFFFF; }
+}
+.node.next-target .bt {
+  outline: 3px solid var(--hse-blue);
+  outline-offset: 4px;
+}
+.node.topic-focus .bt {
+  outline: 3px solid var(--macaw);
+  outline-offset: 4px;
+}
+
+.node .st { display: flex; gap: 3px; height: 15px; }
+.node .st svg { width: 15px; height: 15px; }
+.node .lb {
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  max-width: 175px;
+  line-height: 1.25;
+  color: var(--ink-h);
+}
+.node .lb small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.pk-foot-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 2px solid var(--border);
+}
+.nodes-hint { font-size: 13px; color: var(--muted); font-weight: 700; margin: 0; }
+.reset {
+  font-family: var(--f-body);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Focus Lesson Runner (#lesson) */
+#lesson {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+#lesson[hidden] { display: none; }
+.lwrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.lhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 16px 8px;
+}
+.x {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  cursor: pointer;
+}
+.x:hover { color: var(--ink); background: var(--surface-alt); }
+.x svg { width: 20px; height: 20px; }
+.combo {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--fox-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 48px;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.combo svg { width: 18px; height: 18px; color: var(--fox); }
+
+.stage { flex: 1; padding-block: 10px 245px; }
+.kind {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vio);
+  margin: 6px 0 6px;
+}
+.q {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  color: var(--ink-h);
+}
+.cond {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.cond b { font-weight: 800; }
+.cond table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.cond td { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.cond td:last-child {
+  text-align: right;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  white-space: nowrap;
+  padding-left: 12px;
+}
+.cond tr.hl td { background: var(--amb-s); font-weight: 700; }
+.cond .new {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--owl-text);
+  background: var(--ok-s);
+  border: 1px solid var(--owl-lip);
+  border-radius: 8px;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 90ms ease-out, border-color 120ms ease-out;
+}
+.opt:active { transform: translateY(2px); border-bottom-width: 2px; }
+.opt-k {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  flex: none;
+}
+.opt[aria-pressed="true"] {
+  border-color: var(--blue-jay);
+  background: var(--iguana);
+  color: var(--macaw-text);
+}
+.opt[aria-pressed="true"] .opt-k {
+  border-color: var(--macaw-lip);
+  color: var(--macaw-text);
+}
+.opt.good {
+  border-color: var(--owl-lip);
+  background: var(--ok-s);
+  color: var(--owl-text);
+}
+.opt.wrong {
+  border-color: var(--cardinal-lip);
+  background: var(--bad-s);
+  color: var(--cardinal-text);
+}
+
+.inp {
+  width: 100%;
+  font: 700 20px var(--f-mono);
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  background: var(--paper);
+  color: var(--ink-h);
+}
+.inp:focus { border-color: var(--go, var(--macaw)); }
+.inp:focus-visible { outline: 2px solid var(--go, var(--macaw)); outline-offset: 2px; border-color: var(--go, var(--macaw)); }
+.inp.good { border-color: var(--owl-lip); background: var(--ok-s); }
+.inp.wrong { border-color: var(--cardinal-lip); background: var(--bad-s); }
+.unitlbl { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 8px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-family: var(--f-body);
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.chip:active { transform: translateY(2px); border-bottom-width: 2px; }
+.chip.sel { border-color: var(--blue-jay); background: var(--iguana); color: var(--macaw-text); }
+.chip.good { border-color: var(--owl-lip); background: var(--ok-s); color: var(--owl-text); }
+.chip.wrong { border-color: var(--cardinal-lip); background: var(--bad-s); color: var(--cardinal-text); }
+.chip.ghost { visibility: hidden; }
+.pool { min-height: 52px; padding: 4px 0 16px; }
+.buckets { display: grid; gap: 10px; }
+.bk {
+  border: 2px dashed var(--lock);
+  border-radius: 16px;
+  padding: 12px;
+  min-height: 78px;
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  width: 100%;
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+.bk.armed { border-color: var(--macaw); background: var(--iguana); }
+.bk h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+.bk h4 span { font-weight: 700; text-transform: none; letter-spacing: 0; }
+
+.seq { display: grid; gap: 8px; min-height: 60px; margin-bottom: 14px; counter-reset: s; }
+.seq .chip { display: flex; gap: 10px; align-items: center; width: 100%; counter-increment: s; }
+.seq .chip::before {
+  content: counter(s);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.seq:empty::before {
+  content: "Нажимай по порядку — элементы встанут сюда";
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px dashed var(--lock);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.pool.col { display: grid; gap: 8px; }
+.pool.col .chip { width: 100%; }
+
+.fill { font-size: 18px; font-weight: 700; line-height: 2.1; margin-bottom: 18px; }
+.blank {
+  display: inline-block;
+  min-width: 96px;
+  border: 0;
+  border-bottom: 3px solid var(--border);
+  padding: 0 8px;
+  line-height: 1.5;
+  font-family: var(--f-body);
+  font-weight: 800;
+  color: var(--macaw-text);
+  background: var(--surface-alt);
+  text-align: center;
+  vertical-align: baseline;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+}
+.blank.cur { border-bottom-color: var(--macaw); background: var(--iguana); }
+.blank.good { color: var(--owl-text); border-bottom-color: var(--owl-lip); background: var(--ok-s); }
+.blank.wrong { color: var(--cardinal-text); border-bottom-color: var(--cardinal-lip); background: var(--bad-s); }
+
+/* Lesson Bottom Feedback Bar */
+.foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 65;
+  padding-block: 14px max(16px, env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  border-top: 2px solid var(--border);
+}
+.foot.ok { background: var(--ok-s); border-top-color: var(--owl-lip); }
+.foot.bad { background: var(--bad-s); border-top-color: var(--cardinal-lip); }
+.fb { display: none; gap: 4px; margin-bottom: 12px; }
+.foot.ok .fb, .foot.bad .fb { display: grid; }
+.fb b { font-size: 19px; font-weight: 800; display: flex; gap: 8px; align-items: center; }
+.foot.ok .fb b { color: var(--owl-text); }
+.foot.bad .fb b { color: var(--cardinal-text); }
+.fb b svg { width: 22px; height: 22px; }
+.fb .ans { font-weight: 800; font-size: 15px; color: var(--ink-h); }
+.fb .why { font-size: 14.5px; line-height: 1.45; font-weight: 600; color: var(--ink); max-height: 30vh; overflow: auto; }
+
+.big {
+  width: 100%;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--owl-ink);
+  background: var(--owl);
+  border: 2px solid var(--owl-lip);
+  border-bottom-width: 5px;
+  cursor: pointer;
+}
+.big:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 3px; }
+.big:disabled {
+  background: var(--lock);
+  border-color: var(--border);
+  color: var(--disabled-ink);
+  cursor: default;
+}
+.foot.bad .big {
+  background: var(--cardinal);
+  border-color: var(--cardinal-lip);
+  color: #131F24;
+}
+
+.hintb {
+  margin: 0 0 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--f-body);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--vio);
+  background: var(--vio-s);
+  border: 2px solid var(--betta);
+  border-bottom-width: 3px;
+  border-radius: 12px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.hintb svg { width: 17px; height: 17px; }
+.hintbox {
+  margin: 0 0 14px;
+  background: var(--vio-s);
+  border: 2px solid var(--betta);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.logic { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: l; }
+.logic li {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px 12px 50px;
+  position: relative;
+  font-size: 15.5px;
+  line-height: 1.5;
+  counter-increment: l;
+}
+.logic li::before {
+  content: counter(l);
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--humpback);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font: 700 13px var(--f-mono);
+}
+.logic b { font-weight: 800; }
+.skip {
+  display: block;
+  margin: 10px auto 0;
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Lesson Result Screen */
+.fin { text-align: center; padding-top: 24px; display: grid; gap: 16px; justify-items: center; }
+.fin h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-h); }
+.dstars { display: flex; gap: 8px; }
+.dstars svg { width: 44px; height: 44px; }
+.dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.dgrid div { border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; background: var(--paper); }
+.dgrid b { display: block; font-family: var(--f-mono); font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dgrid span { font-size: 12px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.wlist { width: 100%; text-align: left; display: grid; gap: 8px; }
+.wlist div {
+  background: var(--paper);
+  border: 2px solid var(--cardinal-lip);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.wlist div b { display: block; font-weight: 800; color: var(--cardinal-text); margin-bottom: 2px; }
+
+@media (max-width: 600px) {
+  .pk-wrap { padding: 14px 14px 28px; }
+  .unit { flex-wrap: wrap; }
+  .unit-crow { display: none; }
+  .unit-actions { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .seg button { padding: 8px 4px; font-size: 13px; }
+  .seg button small { font-size: 10.5px; }
+}
   </style>
 </head>
 <body>
   <div id="finuch-shell"></div>
-<div class="top"><div class="wrap">
- <div class="stats">
-  <span class="brand">Финучет · прокачка</span>
-  <span class="stat" title="Опыт"><svg viewBox="0 0 24 24" fill="#e0a24b"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="xp">0</span></span>
-  <span class="stat" title="Уровни со звездами"><svg viewBox="0 0 24 24" fill="#e0a24b"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><span id="stars">0</span></span>
- </div>
- <div class="seg" role="tablist">
-  <button role="tab" data-p="theory" aria-selected="true">Теория<small>Темы 1–7</small></button>
-  <button role="tab" data-p="tasks" aria-selected="false">Задачи<small>12 генераторов</small></button>
-  <button role="tab" data-p="judge" aria-selected="false">Суждения<small>13 кейсов</small></button>
- </div>
-</div></div>
-<main class="wrap" id="home"></main>
+  <main class="pk-wrap" id="pk-main">
+    <header class="pk-top">
+      <div class="pk-head-row">
+        <h1>Прокачка ФиУУ: Темы 1–7</h1>
+        <button type="button" class="duo-btn duo-btn-green" id="continue-btn">Продолжить</button>
+      </div>
+      <div class="pk-prog-strip" aria-label="Общий прогресс прокачки">
+        <div class="pk-prog-meta">
+          <span><svg viewBox="0 0 24 24" fill="#FFC800" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>Звезды: <strong id="stars">0 / 138</strong></span>
+          <span><svg viewBox="0 0 24 24" fill="#FF9600" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Опыт: <strong id="xp">0</strong> XP</span>
+        </div>
+        <div class="pk-prog-track"><div class="pk-prog-fill" id="pk-prog-fill"></div></div>
+      </div>
+      <div class="seg" role="tablist" aria-label="Режимы прокачки">
+        <button type="button" role="tab" data-p="theory" aria-selected="true">Теория<small id="tab-theory-sub">14 тем</small></button>
+        <button type="button" role="tab" data-p="tasks" aria-selected="false">Задачи<small id="tab-tasks-sub">15 генераторов</small></button>
+        <button type="button" role="tab" data-p="judge" aria-selected="false">Суждения<small id="tab-judge-sub">17 кейсов</small></button>
+      </div>
+    </header>
+    <div id="home"></div>
+  </main>
 
-<section id="lesson" hidden>
- <div class="wrap lhead">
-  <button class="x" id="close" aria-label="Выйти из уровня"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="bar"><i id="prog"></i></div>
-  <span class="combo" id="combo"></span>
- </div>
- <div class="wrap stage" id="stage"></div>
- <div class="foot" id="foot"><div class="wrap">
-  <div class="fb" id="fb"><b id="fbt"></b><div class="ans" id="fba"></div><div class="why" id="fbw"></div></div>
-  <button class="big" id="go" disabled>Проверить</button>
-  <button class="skip" id="idk" hidden>Не знаю — покажи ответ</button>
- </div></div>
-</section>
+  <section id="lesson" hidden aria-label="Фокус-урок">
+    <div class="lwrap lhead">
+      <button type="button" class="x" id="close" aria-label="Выйти из урока"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="duo-bar"><i id="prog"></i></div>
+      <span class="combo" id="combo"></span>
+    </div>
+    <div class="lwrap stage" id="stage"></div>
+    <div class="foot" id="foot"><div class="lwrap">
+      <div class="fb" id="fb"><b id="fbt"></b><div class="ans" id="fba"></div><div class="why" id="fbw"></div></div>
+      <button type="button" class="big" id="go" disabled>Проверить</button>
+      <button type="button" class="skip" id="idk" hidden>Не знаю — покажи ответ</button>
+    </div></div>
+  </section>
 
-<script src="assets/course_m2.js"></script>
-<script src="assets/shell.js"></script>
-<script>
-/* ===================== ДАННЫЕ: ТЕОРИЯ ===================== */
-// типы: c — выбрать, w — вписать, s — разложить по группам, o — по порядку, f — пропуски из фишек
+  <script src="assets/crow-mascot.js"></script>
+  <script src="assets/course_m2.js"></script>
+  <script src="assets/shell.js"></script>
+  <script>
 const THEORY=[
-{id:'hit',name:'Было на КР',sub:'9 вопросов, что уже попадались',hit:1,ex:[
+
+{id:'core12',name:'Базовые вопросы (Темы 1–2)',sub:'9 ключевых правил финансового учета',ex:[
  {t:'f',q:'Определение учета',text:'Финансовый учет — процесс {0}, {1} и {2} сбора, измерения, регистрации и обобщения финансовой информации. Результат — {3}.',a:['сплошного','непрерывного','документального','финансовая отчетность'],bank:['сплошного','непрерывного','документального','финансовая отчетность','выборочного','управленческий отчет'],why:'Сплошной — все операции. Непрерывный — без перерывов. Документальный — каждая запись на основе первичного документа.'},
  {t:'s',q:'Внеоборотный или оборотный актив?',g:['Внеоборотные','Оборотные'],it:[['Станок',0],['Здание',0],['Патент',0],['Акции другой компании на 3 года',0],['Сырье',1],['Товары',1],['Долг покупателя',1],['Деньги на счете',1]],why:'Внеоборотные служат больше 12 месяцев и переносят стоимость частями через амортизацию. Оборотные — до 12 месяцев, потребляются целиком за один цикл.'},
  {t:'s',q:'Допущение или требование учетной политики?',g:['Допущения (4)','Требования'],it:[['Имущественная обособленность',0],['Непрерывность деятельности',0],['Временная определенность',0],['Последовательность',0],['Полнота',1],['Осмотрительность',1],['Приоритет содержания над формой',1],['Рациональность',1]],why:'Допущений ровно четыре — это базовые правила по умолчанию. Требования: полнота, осмотрительность, приоритет содержания, нейтральность, существенность, своевременность, рациональность.'},
@@ -217,7 +833,7 @@ const THEORY=[
 {id:'t21',name:'Внеоборотные активы',sub:'ОС, амортизация, НМА, ФВ',ex:[
  {t:'s',q:'Основное средство или запас?',g:['ОС','Запас'],it:[['Кофемашина в кофейне',0],['Ноутбук бухгалтера',0],['Здание офиса',0],['Кофемашина в магазине техники',1],['Бумага для принтера',1],['Зерно',1]],why:'ОС: материальное, используется в деятельности больше 12 месяцев, не для перепродажи. Купленное для перепродажи — товар.'},
  {t:'c',q:'Станок ввели 15 марта. С какого дня начисляют амортизацию?',o:['С 15 марта','С 1 марта','С 1 апреля'],a:2,why:'С 1-го числа месяца после ввода. На КР — всегда, даже если ввели 1-го числа.'},
- {t:'c',q:'В задаче «ускоренный способ». Что считать?',o:['Сумму чисел лет','Уменьшаемый остаток, k = 2','Линейный с коэффициентом'],a:1,why:'Подтверждено ассистентами 21.10: уменьшаемый остаток с коэффициентом 2, не подбирать.'},
+ {t:'c',q:'В задаче «ускоренный способ». Что считать?',o:['Сумму чисел лет','Уменьшаемый остаток, k = 2','Линейный с коэффициентом'],a:1,why:'По правилам курса: способ уменьшаемого остатка с коэффициентом ускорения k = 2.'},
  {t:'f',q:'Стоимости',text:'Остаточная стоимость = {0} − {1}. Результат продажи ОС = {2} − остаточная стоимость.',a:['первоначальная стоимость','накопленная амортизация','цена продажи'],bank:['первоначальная стоимость','накопленная амортизация','цена продажи','выручка','ликвидационная стоимость'],why:'Результат продажи — прочий доход или прочий расход, не выручка.'},
  {t:'c',q:'Общий срок пересмотрели на 5 лет, 1 год уже прошел. На сколько делить остаток?',o:['На 5','На 4','На 6'],a:1,why:'Новый срок считается от начала использования: 5 − 1 = 4. Прошлые годы не пересчитывают.'},
  {t:'s',q:'НМА или нет?',g:['НМА','Не НМА'],it:[['Купленная программа (исключительное право)',0],['Патент',0],['Товарный знак',0],['Деловая репутация, созданная своими силами',1],['Квалификация сотрудников',1],['Подписка на программу на месяц',1]],why:'НМА: нет физической формы, больше 12 месяцев, есть оформленные права, можно отделить. Гудвилл — только при покупке компании.'},
@@ -235,7 +851,7 @@ const THEORY=[
  {t:'c',q:'Чем в учете оборотные активы отличаются от внеоборотных?',o:['Оборотные амортизируют быстрее','Оборотные списывают в расход целиком, когда истратили','Разницы нет'],a:1,why:'Зерно не амортизируют: истратили — списали. Кофемашину — по частям через амортизацию.'},
 ]},
 {id:'t23a',name:'Обязательства',sub:'зарплата, кредиты, резервы, НДС',ex:[
- {t:'c',q:'Начисленные, но не уплаченные проценты по кредиту — какая строка?',o:['Кредиторская задолженность','Заемные средства','Оценочные обязательства'],a:1,why:'Правило курса (шпаргалка Паньковой): тело кредита и начисленные проценты — «Заемные средства».'},
+ {t:'c',q:'Начисленные, но не уплаченные проценты по кредиту — какая строка?',o:['Кредиторская задолженность','Заемные средства','Оценочные обязательства'],a:1,why:'Правило курса (ФСБУ 4/2023): тело кредита и начисленные, но не уплаченные проценты отражаются по строке «Заемные средства».'},
  {t:'c',q:'Резерв отпусков — какая строка баланса?',o:['Кредиторская задолженность','Оценочные обязательства','Заемные средства'],a:1,why:'Сумма или срок оцениваются — это оценочное обязательство. На консультации звучало «кредиторка», но по форме это отдельная строка.'},
  {t:'s',q:'Что это за обязательство?',g:['Кредиторка','Оценочное','Условное (только в пояснениях)'],it:[['Долг поставщику по накладной',0],['Начисленная зарплата',0],['Гарантийный ремонт проданных товаров',1],['Будущие отпускные',1],['Суд, исход неясен',2]],why:'Резерв создают, если обязанность из прошлого, платить почти наверняка и сумму можно оценить. Иначе — условное, только в пояснениях.'},
  {t:'c',q:'Исходы: 30% — 600 000, 70% — 240 000. Резерв?',o:['420 000','348 000','600 000'],a:1,why:'Средневзвешенное: 30% × 600 000 + 70% × 240 000 = 180 000 + 168 000 = 348 000. Середина (420 000) — если известен только диапазон.'},
@@ -261,9 +877,9 @@ const THEORY=[
  {t:'c',q:'Минимальный уставный капитал ООО',o:['10 000 ₽','100 000 ₽','1 млн ₽'],a:0,why:'ООО и непубличное АО — 10 000 ₽, публичное АО — 100 000 ₽.'},
 ]},
 ];
-
 const LEARN={
-hit:['<b>Учет</b> — сбор, измерение, регистрация и обобщение информации о компании в деньгах. Признаки: <b>сплошной</b> (все операции), <b>непрерывный</b> (без перерывов), <b>документальный</b> (каждая запись по документу). Результат — <b>финансовая отчетность</b>.',
+
+core12:['<b>Учет</b> — сбор, измерение, регистрация и обобщение информации о компании в деньгах. Признаки: <b>сплошной</b> (все операции), <b>непрерывный</b> (без перерывов), <b>документальный</b> (каждая запись по документу). Результат — <b>финансовая отчетность</b>.',
  '<b>Внеоборотные</b> активы служат больше 12 месяцев и списываются частями через амортизацию: станок, здание, патент. <b>Оборотные</b> — до 12 месяцев, тратятся целиком: сырье, товары, деньги, долги покупателей.',
  '<b>Допущений четыре</b>: имущественная обособленность, непрерывность деятельности, временная определенность, последовательность. Полнота, осмотрительность, приоритет содержания и прочее — это <b>требования</b>.',
  '<b>Выручка</b> признается при 5 условиях сразу: право по договору, сумма известна, уверенность в оплате, право собственности перешло, расходы известны. Деньги на счете не обязательны.',
@@ -316,16 +932,14 @@ t23c:['Капитал растет от прибыли, выпуска акци�
  'По новой форме неоплаченные вклады — в разделе III в скобках. Раздел III по порядку: УК; собственные акции и долг акционеров; накопленная дооценка; добавочный; резервный; НП.',
  '<b>Чистая прибыль</b> — за один период. <b>НП</b> — накоплена за все годы минус дивиденды.'],
 };
-THEORY.forEach(l=>l.learn=LEARN[l.id]);
+THEORY.forEach(l=>{ if(!l.learn&&LEARN[l.id]) l.learn=LEARN[l.id]; });
 const JUDGE_LOGIC=['Тебе дают ситуацию: кто-то хочет сделать «удобно», но не по правилам учета.','Шаг 1 — <b>правило</b>: назови стандарт или принцип (ФСБУ, метод начисления, осмотрительность…).','Шаг 2 — <b>почему нельзя</b>: что исказится в отчетности (прибыль, активы, долги) и кого это обманет.','Шаг 3 — <b>как правильно</b>: что сделать вместо этого.','Эмоции и «так не принято» баллов не дают. 3–5 предложений.'];
-
-/* ===================== ДАННЫЕ: СУЖДЕНИЯ ===================== */
-// o — варианты ответа (a — лучший), st — шаги в верном порядке
 const JUDGE=[
-{id:'j1',name:'ЛИФО ради налога',q:'Руководитель предлагает перейти на ЛИФО, чтобы снизить налог на прибыль. Ваше мнение?',hit:1,
+
+{id:'j1',name:'ЛИФО ради налога',q:'Руководитель предлагает перейти на ЛИФО, чтобы снизить налог на прибыль. Ваше мнение?',
  o:['Согласен: при росте цен ЛИФО снижает прибыль и налог, это законная экономия.','Не согласен: ФСБУ 5/2019 не разрешает ЛИФО. Остаток запасов был бы занижен, прибыль искажена. Оставить ФИФО или среднюю; метод меняют только с нового года с раскрытием.','Не согласен, потому что налоговая может проверить.'],a:1,
  st:['Правило: ФСБУ 5/2019 разрешает только ФИФО, среднюю и по единице','Почему нельзя: занижен остаток запасов, искажена прибыль, нарушена последовательность','Как правильно: оставить ФИФО или среднюю, менять метод только с нового года']},
-{id:'j2',name:'Премии из кассы',q:'Директор берет деньги из кассы на премии сотрудникам и не отражает это в учете.',hit:1,
+{id:'j2',name:'Премии из кассы',q:'Директор берет деньги из кассы на премии сотрудникам и не отражает это в учете.',
  o:['Нарушены полнота и документальность. Расходы и деньги искажены, НДФЛ не удержан, взносы не начислены. Нужен приказ, начисление премии в зарплату, НДФЛ 13%, взносы 30,2%.','Можно, если сумма небольшая — это несущественно.','Нельзя, потому что сотрудники могут пожаловаться.'],a:0,
  st:['Правило: полнота и документальность учета','Почему нельзя: искажены расходы и деньги, налоговые риски по НДФЛ и взносам','Как правильно: приказ, начислить премию, удержать НДФЛ, начислить взносы, выплатить']},
 {id:'j3',name:'Без амортизации в убыточный год',q:'Год убыточный. Директор предлагает в этом году не начислять амортизацию.',
@@ -337,7 +951,7 @@ const JUDGE=[
 {id:'j5',name:'Кредит в текущей деятельности',q:'Директор хочет показать полученный кредит в текущей деятельности ОДДС, чтобы поток выглядел лучше.',
  o:['Можно: деньги же пришли на счет.','Поток относят к виду деятельности по сути операции, кредит — финансовая. Иначе пользователи решат, что бизнес сам зарабатывает, хотя живет в долг. Кредит — в финансовой, проценты — в текущей.','Нельзя, потому что так не принято.'],a:1,
  st:['Правило: поток относят к виду деятельности по сути, кредит — финансовая','Почему нельзя: вводит в заблуждение о способности бизнеса зарабатывать','Как правильно: кредит — финансовая, уплаченные проценты — текущая']},
-{id:'j6',name:'Зарплата администрации в себестоимость',q:'Прибыль ниже плана. Продано 60% продукции января. Директор предлагает отнести зарплату администрации со взносами не в управленческие расходы, а в себестоимость продукции.',hit:1,
+{id:'j6',name:'Зарплата администрации в себестоимость',q:'Прибыль ниже плана. Продано 60% продукции января. Директор предлагает отнести зарплату администрации со взносами не в управленческие расходы, а в себестоимость продукции.',
  o:['Отлично: прибыль вырастет на 40% этой суммы, ничего не нарушено.','Управленческие расходы не связаны с выпуском и признаются в периоде. Перенос в себестоимость завысит запасы и прибыль на долю непроданной продукции (40%) — это искажение. Оставить в управленческих расходах.','Нельзя, потому что зарплата администрации меньше производственной.'],a:1,
  st:['Правило: управленческие расходы — расход периода, в себестоимость не входят','Почему нельзя: завышены запасы и прибыль на долю непроданного','Как правильно: оставить в управленческих расходах января']},
 {id:'j7',name:'Без резерва по долгам',q:'Покупатель полгода не платит, суд о банкротстве. Директор не хочет создавать резерв по сомнительным долгам, чтобы не уменьшать прибыль.',
@@ -353,15 +967,15 @@ const JUDGE=[
  o:['Можно: цена может снова вырасти.','Запасы показывают по меньшей из сумм: себестоимость или чистая стоимость продажи. Иначе завышены активы и прибыль. Создать резерв под обесценение — расход периода.','Нельзя, потому что товар надо срочно продать.'],a:1,
  st:['Правило: запасы — по меньшей из себестоимости и чистой стоимости продажи','Почему нельзя: завышены активы и прибыль, нарушена осмотрительность','Как правильно: резерв под обесценение, расход периода']},
 ];
-
-/* ===================== ЗАДАЧИ: ГЕНЕРАТОРЫ ===================== */
 const R=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const fm=n=>{const r=Math.round(n*100)/100;return r.toLocaleString('ru-RU',{maximumFractionDigits:2}).replace(/ /g,' ')};
+const fm=n=>{const r=Math.round(n*100)/100;return r.toLocaleString('ru-RU',{maximumFractionDigits:2}).replace(/\u00a0/g,' ')};
 const row=(a,b)=>`<tr data-k="${a}"><td>${a}</td><td>${b}</td></tr>`;
 const MONTHS_IN=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
 const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
 const TASKS=[
+
 {id:'k1',name:'Балансовое уравнение',sub:'найди пропущенное',
  logic:['Все, что есть у компании (активы), куплено либо на деньги владельцев (капитал), либо на чужие деньги (обязательства, то есть долги).','Поэтому всегда: <b>Активы = Капитал + Обязательства</b>.','Неизвестен капитал — из активов вычитаем долги. Неизвестны обязательства — из активов вычитаем капитал. Неизвестны активы — складываем капитал и долги.'],
  gen(){
@@ -373,7 +987,7 @@ const TASKS=[
   {q:'1) Капитал',a:K,rows:['1) Активы / Обязательства / Капитал'],h:'Капитал — это то, что останется владельцам, если раздать все долги. Значит, из активов вычитаем обязательства.',why:`Капитал = активы ${fm(A)} − обязательства ${fm(O)} = ${fm(K)}`},
   {q:'2) Обязательства',a:O2,rows:['2) Активы / Обязательства / Капитал'],h:'Из всего имущества (активов) вычитаем ту часть, что принадлежит владельцам (капитал). Остальное куплено в долг.',why:`Обязательства = активы ${fm(A2)} − капитал ${fm(K2)} = ${fm(O2)}`},
   {q:'3) Активы',a:O3+K3,rows:['3) Активы / Обязательства / Капитал'],h:'Активы куплены на свои и на чужие деньги. Складываем оба источника.',why:`Активы = обязательства ${fm(O3)} + капитал ${fm(K3)} = ${fm(O3+K3)}`}]}}},
-{id:'k2',name:'ОФР и НП',sub:'от выручки до НП',hit:1,
+{id:'k2',name:'ОФР и НП',sub:'от выручки до НП',
  logic:['Отчет о финансовых результатах — лестница. Сверху выручка, на каждой ступеньке вычитаем следующий вид расходов.','1) Выручка − себестоимость = <b>валовая прибыль</b>: сколько заработали на самих продажах.','2) − коммерческие − управленческие = <b>прибыль от продаж</b>.','3) Все «не основное» — аренда, проценты, штрафы — прочие: доходы плюсуем, расходы вычитаем. Получаем <b>прибыль до налога</b>.','4) − налог 25% = <b>чистая прибыль</b>. 5) <b>НП на конец</b> = НП на начало + чистая прибыль − дивиденды.'],
  gen(){
  let V,S,KR,UR,PP,PD,PR,Dn,Dv,G,P,B;
@@ -390,13 +1004,15 @@ const TASKS=[
   {q:'Налог на прибыль',a:N,rows:[],h:'Налог — 25% от прибыли до налогообложения (прошлый шаг). Умножь на 0,25.',why:`до налога ${B} × 25% = ${fm(N)}. В ОФР — в скобках`},
   {q:'Чистая прибыль',a:C,rows:[],h:'Последняя ступенька: прибыль до налога минус налог.',why:`${B} − налог ${fm(N)} = ${fm(C)}`},
   {q:'НП на конец года',a:NP,rows:['НП на начало года','Дивиденды за год'],h:'Нераспределенная прибыль — копилка за все годы. Было на начало, добавили чистую прибыль года, забрали дивиденды.',why:`НП на начало ${Dn} + чистая прибыль ${fm(C)} − дивиденды ${Dv} = ${fm(NP)}`}]}}},
-{id:'k3',name:'Амортизация',sub:'ПС, год, остаток, продажа',hit:1,
+{id:'k3',name:'Амортизация',sub:'ПС, год, остаток, продажа',
  logic:['Станок служит годами, поэтому его стоимость списывают в расходы по частям — это амортизация.','1) Сначала <b>первоначальная стоимость (ПС)</b>: цена без НДС + все, без чего станок не заработает (доставка, монтаж). Обучение людей — не про станок, не входит.','2) ПС делим на срок — амортизация в год, еще на 12 — в месяц.','3) Начисляем <b>со следующего месяца</b> после ввода до конца года.','4) Остаточная = ПС − начисленная амортизация. Продали — цена продажи − остаточная = прочий доход или расход.'],
  gen(){
- const price=R(600,1800,10)*1000,del=R(10,60)*1000,mon=R(10,80)*1000,trn=R(5,30)*1000,spi=pick([4,5,8,10]),m=R(1,11);
- const net=price/1.22,PS=Math.round(net+del+mon),yr=PS/spi,mo=yr/12,months=12-m,am=mo*months,rest=PS-am;
+ const kVat=R(5,15),price=kVat*122*1000,P2=kVat*100000,del=R(10,55)*1000,trn=R(5,30)*1000,spi=pick([4,5,8,10]),m=R(1,11);
+ const div=spi*12,unitStep=div*500,minPs=P2+del+10000;
+ const PS=Math.ceil(minPs/unitStep)*unitStep+R(0,1)*unitStep;
+ const mon=PS-P2-del,yr=PS/spi,mo=PS/div,months=12-m,am=mo*months,rest=PS-am;
  const sp=Math.round((rest*(0.9+Math.random()*0.25))/1000)*1000,res=sp-rest;
- const kr=2/spi,y1=PS*kr,y2=(PS-y1)*kr,P2=Math.round(price/1.22);
+ const kr=2/spi,y1=PS*kr,y2=(PS-y1)*kr;
  return {cond:`<b>Станок</b><table>${row('Цена, в т. ч. НДС 22%',fm(price))}${row('Доставка',fm(del))}${row('Монтаж',fm(mon))}${row('Обучение рабочих',fm(trn))}${row('Введен в эксплуатацию','15 '+MONTHS[m-1])}${row('Срок, лет',spi)}${row('Продан 31 декабря за',fm(sp))}</table>Линейный способ, ЛС = 0. Рубли, округляй до целых.`,
  steps:[
   {q:'Цена без НДС',a:P2,rows:['Цена, в т. ч. НДС 22%'],h:'НДС — не наша стоимость, его вернет бюджет. В цене он уже сидит: цена = 122% от цены без НДС. Поэтому делим на 1,22.',why:`цена с НДС ${fm(price)} / 1,22 = ${fm(P2)}`},
@@ -407,7 +1023,7 @@ const TASKS=[
   {q:'Результат продажи (минус — если убыток)',a:res,tol:5,rows:['Продан 31 декабря за'],h:'Продали за одну сумму, а в учете станок стоил остаточную. Разница — наш выигрыш или потеря: цена продажи − остаточная.',why:`цена продажи ${fm(sp)} − остаточная ${fm(rest)} = ${fm(res)} → ${res>=0?'прочий доход':'прочий расход, в скобках'}`},
   {q:'Если бы уменьшаемый остаток (k = 2): амортизация первого полного года',a:y1,tol:5,rows:['Срок, лет'],h:'Ускоренный способ: каждый год берем то, что осталось от стоимости, и умножаем на 2 / срок. В первый год остаток = вся ПС.',why:`ПС ${fm(PS)} × 2 / ${spi} = ${fm(y1)}`},
   {q:'…и второго года',a:y2,tol:5,rows:[],h:'Во второй год остаток меньше: ПС минус амортизация первого года. Его снова × 2 / срок.',why:`остаток ${fm(PS)} − ${fm(y1)} = ${fm(PS-y1)}; × 2 / ${spi} = ${fm(y2)}`}]}}},
-{id:'k4',name:'ФИФО и средняя',sub:'себестоимость и остаток',hit:1,
+{id:'k4',name:'ФИФО и средняя',sub:'себестоимость и остаток',
  logic:['Одинаковый товар покупали по разным ценам. Вопрос: по какой цене считать проданное?','<b>ФИФО</b> — «первым пришел, первым ушел»: продаем сначала старые штуки. Берем весь старый остаток, недостающее — из новой партии. На складе остаются новые.','<b>Средняя</b> — смешиваем все штуки в один котел: цена одной = вся стоимость / все штуки. Ее умножаем на проданное и на оставшееся.','Проверка: списано + остаток = стоимость всего, что было.'],
  gen(){
  const a=R(20,80,5),p1=R(80,200),b=R(40,120,5),p2=p1+R(5,30),c=R(a+5,a+b-10,5);
@@ -419,7 +1035,7 @@ const TASKS=[
   {q:'Средняя цена за штуку',a:av,tol:0.02,rows:['Остаток на начало','Поступило'],h:'Считаем стоимость всего, что было: старый остаток (штуки × цена) + новая партия (штуки × цена). Делим на общее количество штук.',why:`(${a} × ${p1} = ${fm(a*p1)} + ${b} × ${p2} = ${fm(b*p2)}) / (${a} + ${b} шт.) = ${fm(av)}`},
   {q:'Средняя: себестоимость отпущенного',a:as,tol:1,rows:['Отпущено (продано)'],h:'Каждая проданная штука стоит по средней цене (прошлый шаг). Умножаем на проданное количество.',why:`${c} шт. × ${fm(av)} = ${fm(as)}`},
   {q:'Средняя: остаток',a:ar,tol:1,rows:[],h:'Остаток = стоимость всего, что было, минус то, что списали.',why:`всего ${fm(tot)} − отпущено ${fm(as)} = ${fm(ar)}. В обоих методах списано + остаток = ${fm(tot)}`}]}}},
-{id:'k5',name:'Зарплата',sub:'НДФЛ, взносы, долги',hit:1,
+{id:'k5',name:'Зарплата',sub:'НДФЛ, взносы, долги',
  logic:['Из начисленной зарплаты удерживаем <b>НДФЛ 13%</b>. Это деньги работника — компания только передает их государству. Работник получает на руки остальное.','Сверху компания платит <b>взносы 30% + 0,2%</b> из своих денег — это ее дополнительный расход.','Расход компании = зарплата + взносы. НДФЛ не прибавляем: он уже внутри зарплаты.','Пока зарплату не выплатили, компания должна работникам всю начисленную сумму.'],
  gen(){
  const z=R(80,600,5)*1000,n=z*.13,h=z-n,v=z*.302,e=z+v;
@@ -463,101 +1079,130 @@ const TASKS=[
   {q:'Капитал на начало',a:Kn,rows:['Выплачены дивиденды'],h:'Идем назад от конца года: убираем прибыль, которая добавилась за год, и возвращаем дивиденды, которые забрали. Кн = Кк − ЧП + Див.',why:`${fm(Kk)} − (${fm(P)}) + ${fm(Dv)} = ${fm(Kn)}`}]}}},
 ];
 
-/* ===================== СОСТОЯНИЕ ===================== */
-
-/* ===================== МОДУЛЬ 2: ТЕМЫ 3–7 ===================== */
+/* ===================== МОДУЛЬ 2: ТЕМЫ 3–7 (РАСШИРЕННЫЕ) ===================== */
 THEORY.push(
-{id:'t3',name:'Анализ и кейс',sub:'коэффициенты, ликвидность, керамика',ex:[
- {t:'s',q:'Группы активов для анализа ликвидности баланса (А1–А4)',g:['А1 (абсолютно ликвидные)','А2 (быстрореализуемые)','А3 (медленнореализуемые)','А4 (труднореализуемые)'],it:[['Деньги в кассе и на счетах',0],['Краткосрочные финвложения',0],['Краткосрочная дебиторка',1],['Запасы и НДС',2],['Основные средства и НМА',3]],why:'Баланс абсолютно ликвиден, если А1 ≥ П1, А2 ≥ П2, А3 ≥ П3 и А4 ≤ П4 (постоянные пассивы — капитал покрывает внеоборотные активы).'},
- {t:'f',q:'Формулы рентабельности',text:'ROS = Чистая прибыль / {0}. ROE = Чистая прибыль / {1}. ROA = Чистая прибыль / {2}.',a:['Выручка','Собственный капитал','Активы'],bank:['Выручка','Собственный капитал','Активы','Себестоимость','Заемный капитал'],why:'ROS показывает долю прибыли в выручке, ROE — отдачу на капитал собственников, ROA — отдачу всех активов.'},
- {t:'c',q:'Что означает коэффициент текущей ликвидности (Ктл = ОА / КО) ниже 1,0?',o:['У компании избыток денег','Оборотных активов не хватает для покрытия краткосрочных долгов','Собственный капитал больше активов'],a:1,why:'Норматив Ктл обычно 1,5–2,0 (минимум > 1). При Ктл < 1,0 чистый оборотный капитал отрицателен — высокий риск кассового разрыва.'},
- {t:'c',q:'Коэффициент автономии = Собственный капитал / Валюта баланса. Если он равен 0,25:',o:['Компания на 75% финансируется за счет долгов','Компания полностью независима от кредиторов','Выручка выросла на 25%'],a:0,why:'Норма автономии обычно ≥ 0,5. Значение 0,25 говорит о высокой финансовой зависимости от заемных средств.'},
- {t:'c',q:'Кейс «Академия Керамики»: почему компания вынесла образовательные курсы в отдельное юрлицо (АНО)?',o:['Чтобы не платить амортизацию','Чтобы пользоваться налоговой льготой для образования (0% / УСН) и не смешивать с ОСНО-торговлей','Чтобы скрыть выручку от инвесторов'],a:1,why:'Разделение потоков позволяет применять профильный налоговый режим для образования и не терять вычет НДС в оптовом юрлице на ОСНО.'}
+{id:'m2_t3',name:'Анализ БФО, ОДДС и ESG',sub:'ликвидность, косвенный ОДДС, ИО/ESG',m:2,ex:[
+ {t:'s',q:'Группы активов для анализа ликвидности баланса (А1–А4)',g:['А1 (абсолютно ликвидные)','А2 (быстрореализуемые)','А3 (медленнореализуемые)','А4 (труднореализуемые)'],it:[['Деньги в кассе и на счетах',0],['Краткосрочные финвложения',0],['Краткосрочная дебиторка',1],['Запасы и НДС',2],['Основные средства и НМА',3]],why:'Баланс абсолютно ликвиден, если А1 ≥ П1, А2 ≥ П2, А3 ≥ П3 и А4 ≤ П4 (постоянные пассивы покрывают внеоборотные активы).'},
+ {t:'c',q:'Как в методике ВШЭ (Smart LMS) уточняют оценку А2, А3 и П4 при анализе ликвидности?',o:['Включают в А2 просроченную и сомнительную ДЗ без коррекции','В А2 берут реальную краткосрочную ДЗ; просроченную ДЗ и неликвидные запасы переносят в А3/А4; П4 корректируют на доходы будущих периодов','Все запасы включают в А1'],a:1,why:'В аналитическом балансе просроченная дебиторка и долгосрочные вложения не являются быстрореализуемыми (их опускают ниже по ликвидности), а доходы будущих периодов относят к П4.'},
+ {t:'f',q:'Формула косвенного ОДДС от чистой прибыли',text:'CFO = Чистая прибыль + {0} − Δ{1} − ΔЗапасы + Δ{2}.',a:['Амортизация','Дебиторская задолженность','Кредиторская задолженность'],bank:['Амортизация','Дебиторская задолженность','Кредиторская задолженность','Выручка','Уставный капитал'],why:'Неденежные расходы (амортизация) возвращаем плюсом. Рост оборотных активов (ДЗ, запасы) замораживает деньги (минус), рост кредиторки — экономит деньги (плюс).'},
+ {t:'f',q:'Формулы рентабельности и автономии',text:'ROS = ЧП / {0}. ROE = ЧП / {1}. Автономия = {1} / {2}.',a:['Выручка','Собственный капитал','Активы'],bank:['Выручка','Собственный капитал','Активы','Себестоимость','Заемный капитал'],why:'ROS — отдача с рубля выручки, ROE — доходность на капитал владельцев, автономия (норма ≥ 0,5) — доля своих средств в активах.'},
+ {t:'c',q:'ОФР по характеру затрат (by nature) отличается от классификации по функциям тем, что:',o:['Не показывает чистую прибыль','Группирует расходы по элементам (материалы, зарплата, амортизация), а не по цехам/функциям (себестоимость, коммерческие, управленческие)','Запрещен в ФСБУ 4/2023'],a:1,why:'При группировке по характеру видны экономические элементы (сырье, оплата труда, амортизация), а при функциональной — целевое назначение (себестоимость, сбыт, управление).'},
+ {t:'c',q:'Когда допускается сворачивание (неттинг) доходов и расходов в ОФР?',o:['Всегда, чтобы отчет был короче','Только если это прямо предусмотрено стандартами или статьи незначительны и относятся к однородным событиям (например, курсовые разницы, продажа ОС)','Никогда: выручку нельзя уменьшать даже на НДС'],a:1,why:'По общему правилу доходы и расходы показывают развернуто; неттинг разрешен для результата выбытия активов (ОС, материалы) и курсовых разниц.'},
+ {t:'c',q:'Какой вид анализа сравнивает долю каждой статьи отчетности в итоге (валюте баланса или выручке)?',o:['Горизонтальный (динамика по годам)','Вертикальный (структурный)','Факторный'],a:1,why:'Горизонтальный показывает темп изменения к прошлому году, вертикальный — структуру в процентах к итогу, трендовый — динамику за ряд периодов к базовому году.'},
+ {t:'s',q:'Интегрированная отчетность (ИО / IIRC) и ESG-стандарты',g:['6 капиталов IIRC','Стандарты нефинансовой отчетности'],it:[['Финансовый и производственный капитал',0],['Интеллектуальный и человеческий капитал',0],['Социально-репутационный и природный капитал',0],['GRI (воздействие на общество и природу)',1],['IFRS S1 и S2 / ISSB (финансовые ESG-риски)',1],['SASB (отраслевые метрики для инвесторов)',1]],why:'Модель ИО (IIRC) описывает создание ценности через 6 капиталов; ключевые стандарты раскрытия ESG — GRI, SASB и глобальные IFRS S1/S2 (ISSB), как в отчете «Норникеля».'},
+ {t:'c',q:'Зачем на практике (кейс «Академия Керамики» / «Клэйтрэйд») выносят обучение в АНО при наличии торгового ООО на ОСНО?',o:['Чтобы скрыть амортизацию','Чтобы применять льготу по налогам для образования и не терять вычет НДС в оптовой торговле на ОСНО','Чтобы не вести кадровый учет'],a:1,why:'Разделение позволяет оптовому ООО работать с НДС и госконтрактами на ОСНО, а образовательному АНО — пользоваться профильными налоговыми льготами.'}
 ]},
-{id:'t4',name:'Проводки и счета',sub:'План счетов № 94н, Т-счета, ОСВ',hit:1,ex:[
- {t:'s',q:'Тип счета по Плану счетов № 94н',g:['Активный (А)','Пассивный (П)','Активно-пассивный (АП)'],it:[['01 Основные средства',0],['10 Материалы',0],['51 Расчетный счет',0],['02 Амортизация ОС',1],['80 Уставный капитал',1],['70 Расчеты с персоналом',1],['60 Расчеты с поставщиками',2],['62 Расчеты с покупателями',2],['99 Прибыли и убытки',2]],why:'Активные увеличиваются по Дт. Пассивные (включая контрактивный 02 и 70) — по Кт. Расчетные 60, 62, 76 и финансовый 99 — активно-пассивные.'},
- {t:'c',q:'Какой проводкой отражается продажа продукции покупателю (выручка с НДС)?',o:['Дт 51 Кт 90','Дт 62 Кт 90.01 (выручка), затем Дт 90.03 Кт 68 (НДС)','Дт 90 Кт 62'],a:1,why:'Метод начисления: при отгрузке признается долг покупателя (Дт 62) и выручка (Кт 90.01), а НДС начисляется в бюджет по Кт 68 (Дт 90.03 Кт 68).'},
- {t:'c',q:'Начислена зарплата рабочим основного производства. Какая проводка верна?',o:['Дт 20 Кт 70','Дт 70 Кт 51','Дт 26 Кт 70'],a:0,why:'Зарплата производственных рабочих формирует затраты основного производства (сч. 20) и увеличивает долг перед персоналом (Кт 70).'},
- {t:'f',q:'Три пары равенств в ОСВ',text:'В оборотно-сальдовой ведомости: 1) Сальдо начальное {0} = Кт; 2) Оборот Дт = {1}; 3) Сальдо конечное Дт = {2}.',a:['Дт','Оборот Кт','Сальдо конечное Кт'],bank:['Дт','Оборот Кт','Сальдо конечное Кт','Чистая прибыль','Выручка'],why:'Двойная запись гарантирует 3 равенства ОСВ. Но ОСВ не видит пропуск операции, ошибку суммы в обеих частях или неверный счет.'},
- {t:'c',q:'Куда закрывается сальдо счета 90 «Продажи» в конце месяца?',o:['На счет 80 «Уставный капитал»','На счет 99 «Прибыли и убытки»','На счет 51 «Расчетный счет»'],a:1,why:'Ежемесячно финансовый результат от продаж списывается со сч. 90.09 на сч. 99, а 31 декабря реформацией баланса сч. 99 закрывается на сч. 84.'}
+{id:'t4',name:'Проводки, НДС и ОСВ',sub:'План счетов № 94н, вычет 19→68, закрытие',m:2,ex:[
+ {t:'s',q:'Тип счета по Плану счетов № 94н',g:['Активный (А)','Пассивный (П)','Активно-пассивный (АП)'],it:[['01 Основные средства',0],['10 Материалы и 19 Входной НДС',0],['51 Расчетный счет',0],['02 Амортизация ОС',1],['80 Уставный капитал и 84 НП',1],['70 Расчеты с персоналом',1],['60 Расчеты с поставщиками',2],['62 Расчеты с покупателями',2],['68 Налоги и 99 Прибыли и убытки',2]],why:'Активные растут по Дт; пассивные (вкл. контрактивный сч. 02 и сч. 70) — по Кт; расчетные 60, 62, 68, 76 и 99 — активно-пассивные.'},
+ {t:'o',q:'Цикл проводок при покупке материалов с НДС и их отпуске в цех',it:['Дт 10 Кт 60 (материалы без НДС) и Дт 19 Кт 60 (входной НДС)','Дт 68 Кт 19 (принят к вычету входной НДС 22%)','Дт 60 Кт 51 (оплачено поставщику)','Дт 20 Кт 10 (отпущены материалы в основное производство)'],why:'Входной НДС отделяют на сч. 19 и принимают к вычету проводкой Дт 68 Кт 19; на сч. 10 попадает стоимость без НДС.'},
+ {t:'c',q:'Какой парой проводок отражается продажа продукции покупателю с НДС 22%?',o:['Дт 51 Кт 90.01','Дт 62 Кт 90.01 (выручка с НДС) и Дт 90.03 Кт 68 (начислен исходящий НДС к уплате)','Дт 90.03 Кт 19'],a:1,why:'При отгрузке признается долг покупателя и оборот на 90.01, а исходящий НДС начисляется в бюджет записью Дт 90.03 Кт 68. В ОФР выручка идет за вычетом 90.03.'},
+ {t:'c',q:'Начислена зарплата производственным рабочим и удержан НДФЛ 13%. Какие проводки верны?',o:['Дт 20 Кт 70 (начисление), Дт 70 Кт 68 (удержание НДФЛ)','Дт 26 Кт 70 и Дт 68 Кт 70','Дт 70 Кт 51 на всю начисленную сумму без НДФЛ'],a:0,why:'Зарплата рабочих идет в затраты сч. 20 (Дт 20 Кт 70), НДФЛ 13% удерживается из начисленного долга работнику (Дт 70 Кт 68), а страховые взносы 30,2% — Дт 20 Кт 69.'},
+ {t:'f',q:'Три пары равенств в ОСВ',text:'В ОСВ: 1) Сальдо начальное {0} = Кт; 2) Оборот Дт = {1}; 3) Сальдо конечное Дт = {2}.',a:['Дт','Оборот Кт','Сальдо конечное Кт'],bank:['Дт','Оборот Кт','Сальдо конечное Кт','Чистая прибыль','Выручка'],why:'Двойная запись гарантирует 3 равенства ОСВ, но ОСВ не ловит пропуск операции, ошибку суммы сразу по Дт и Кт или неверный счет.'},
+ {t:'c',q:'Какие ошибки НЕ выявляет проверка равенств в ОСВ?',o:['Записали только дебет без кредита','Пропустили операцию целиком, указали одинаковую неверную сумму в Дт и Кт или перепутали счет (например, 26 вместо 20)','Перепутали местами дебет и кредит только в одной части проводки'],a:1,why:'Если сумма по Дт равна сумме по Кт (пусть даже на неверном счете или в неверной сумме), три равенства ОСВ все равно сойдутся.'},
+ {t:'o',q:'Закрытие счетов в конце месяца и года (реформация баланса)',it:['Накопление выручки и расходов на сч. 90 и 91','Ежемесячное закрытие сч. 90.09 и 91.09 на сч. 99','Начисление налога на прибыль Дт 99 Кт 68','Реформация 31 декабря: закрытие сч. 99 на сч. 84'],why:'Каждый месяц результат уходит на сч. 99 «Прибыли и убытки», а 31 декабря реформацией сальдо сч. 99 полностью переносится на сч. 84.'},
+ {t:'c',q:'На счете 62 по итогам месяца кредитовое сальдо по одному покупателю и дебетовое по другому. Как показать в балансе?',o:['Свернуть и показать разницу в активе','Развернуто: дебетовый остаток — в дебиторке (актив), кредитовый — в авансах полученных (кредиторка в пассиве)','Все списать на сч. 99'],a:1,why:'Сворачивать дебиторскую и кредиторскую задолженность разных контрагентов в балансе запрещено — активно-пассивные счета показывают развернуто.'}
 ]},
-{id:'t5',name:'Затраты и с/с',sub:'классификация, ОПР, стандарт-кост',hit:1,ex:[
- {t:'s',q:'Классификация затрат по поведению и отнесению',g:['Прямые переменные','Косвенные / постоянные (ОПР и ОХР)','Невозвратные (Sunk)'],it:[['Сырье на единицу изделия',0],['Сдельная оплата сборщика',0],['Амортизация цеха и зарплата мастера (ОПР)',1],['Зарплата директора и аренда офиса (сч. 26)',1],['Прошлые затраты на несостоявшийся проект',2]],why:'Релевантны для управленческих решений только будущие различающиеся затраты; невозвратные (sunk costs) в расчет не берут.'},
- {t:'f',q:'Нормативная ставка ОПР и стандарт-кост',text:'Ставка ОПР = {0} / {1}. Отклонение по цене = Qф × ({2} − Pф).',a:['ОПР','База распределения','Pн'],bank:['ОПР','База распределения','Pн','Выручка','Qн'],why:'При ставке ОПР делим общие накладные расходы на базу (машино-часы или труд). Положительное отклонение (Pн > Pф) — экономия.'},
- {t:'c',q:'Что происходит с общехозяйственными расходами (сч. 26) при традиционном учете в ОФР?',o:['Списываются в управленческие расходы периода целиком','Всегда остаются в незавершенном производстве','Идут в раздел I баланса'],a:0,why:'По ФСБУ 5/2019 управленческие расходы (сч. 26) не включаются в себестоимость запасов и списываются в ОФР в периоде возникновения.'},
- {t:'c',q:'При передельной (попроцессной) калькуляции полуфабрикат переходит из передела 1 в передел 2. Что с его себестоимостью?',o:['Обнуляется','Переходит на вход передела 2 как стоимость полуфабриката + добавленные затраты передела 2','Списывается в коммерческие расходы'],a:1,why:'В попередельном методе затраты накапливаются по переделам; если часть полуфабрикатов продается на сторону, их себестоимость списывается пропорционально доле.'}
+{id:'t5',name:'Затраты, ОПР и ЦО',sub:'ОПР, ФСБУ 5/2019, центры ответственности, узкое место',m:2,ex:[
+ {t:'s',q:'Классификация затрат для управленческих решений',g:['Прямые переменные','Косвенные / постоянные (ОПР и ОХР)','Невозвратные (Sunk costs)'],it:[['Сырье на единицу изделия',0],['Сдельная оплата сборщика',0],['Амортизация цеха и зарплата мастера (ОПР)',1],['Зарплата директора и аренда офиса (сч. 26)',1],['Прошлые затраты на несостоявшийся проект',2]],why:'Для выбора альтернатив релевантны только будущие различающиеся затраты; невозвратные прошлые затраты (sunk costs) игнорируют.'},
+ {t:'f',q:'Нормативная ставка ОПР и недо-/перераспределение',text:'Плановая ставка ОПР = {0} / {1}. Распределено ОПР = Ставка × {2}.',a:['Плановые ОПР','Плановая база','Фактическая база'],bank:['Плановые ОПР','Плановая база','Фактическая база','Выручка','Запас ГП'],why:'Ставку рассчитывают до начала периода по плану; затем умножают на фактические машино-часы, а разницу с фактическими ОПР относят на себестоимость.'},
+ {t:'c',q:'Что происходит с общехозяйственными расходами (сч. 26) по ФСБУ 5/2019?',o:['Списываются в управленческие расходы периода в ОФР, не попадая в стоимость запасов','Всегда капитализируются в незавершенном производстве','Идут в раздел I баланса'],a:0,why:'По ФСБУ 5/2019 управленческие расходы (сч. 26) не включаются в себестоимость запасов и списываются в периоде возникновения.'},
+ {t:'c',q:'При попроцессной (попередельной) калькуляции полуфабрикат переходит из передела 1 в передел 2. Что с его себестоимостью?',o:['Обнуляется','Переходит на вход передела 2 и суммируется с добавленными затратами передела 2','Списывается на сч. 44'],a:1,why:'В попередельном учете затраты накапливаются ступенчато по каждому переделу.'},
+ {t:'s',q:'Четыре центра ответственности (ЦО) и их ключевой KPI',g:['Центр затрат / Центр доходов','Центр прибыли / Центр инвестиций'],it:[['Цех сборки (оценивают по смете и нормам)',0],['Отдел продаж (оценивают по выручке)',0],['Филиал (выручка минус контролируемые затраты)',1],['Дивизион с правом CapEx (оценивают по ROI и остаточной прибыли RI)',1]],why:'Полномочия руководителя определяют KPI: от бюджета затрат (ЦЗ) до окупаемости вложенного капитала (ROI и RI в ЦИ).'},
+ {t:'c',q:'Почему критерий остаточной прибыли (RI = Прибыль − Капитал × Ставка) лучше % ROI для оценки ЦИ?',o:['Он не требует знать прибыль','ROI может заставить менеджера отвергнуть выгодный проект с доходностью 18%, если его текущая база ROI равна 22% (выше ставки капитала 12%), а RI поощряет любой проект выше 12%','RI всегда равен чистой прибыли'],a:1,why:'Процентный ROI стимулирует «защищать высокий средний %» и отказываться от проектов, которые увеличивают абсолютную ценность компании выше стоимости капитала.'},
+ {t:'c',q:'На станке дефицит времени (узкое место). Как выбрать приоритетный продукт?',o:['По максимальной цене продажи','По максимальной маржинальной прибыли на 1 машино-час узкого места (MPуд / часы станка)','По минимальной постоянной части ОПР'],a:1,why:'При лимитирующем ресурсе прибыль максимизирует продукт, дающий наибольшую маржу на единицу дефицитного ограничения (Throughput per bottleneck hour).'},
+ {t:'f',q:'Отклонения по прямому труду (Факт − План)',text:'Отклонение по ставке = Чф × ({0} − Ст_пл). Отклонение по производительности = Ст_пл × ({1} − Чф_норм).',a:['Ст_ф','Чф'],bank:['Ст_ф','Чф','Qп','Цена продажи'],why:'При конвенции (Факт − План): если фактическая ставка или фактические часы выше плана, знак (+) означает перерасход, (−) — экономию.'}
 ]},
-{id:'t6',name:'ТБУ и костинг',sub:'CVP, Директ vs Абсорпшен, ABC',hit:1,ex:[
- {t:'f',q:'Точка безубыточности и запас прочности',text:'MPуд = P − {0}. Q_ТБ = FC / {1}. Запас прочности (%) = (Q − Q_ТБ) / {2}.',a:['VCуд','MPуд','Q'],bank:['VCуд','MPуд','Q','FC','OP'],why:'Каждая проданная штука сначала покрывает постоянные затраты (FC) своей маржой MPуд; все сверх Q_ТБ приносит операционную прибыль.'},
- {t:'c',q:'Объем производства превысил объем продаж (запасы готовой продукции выросли). Какой метод покажет большую прибыль?',o:['Директ-костинг','Абсорпшен-костинг (полная себестоимость)','Прибыль одинакова'],a:1,why:'При Абсорпшен-костинге часть постоянных ОПР «застревает» в непроданных запасах на складе (в балансе), поэтому расходы в ОФР меньше, а прибыль выше.'},
- {t:'c',q:'В чем главное отличие ABC-костинга (по видам деятельности) от традиционного позаказного метода?',o:['ABC не учитывает прямые материалы','ABC распределяет накладные расходы через драйверы операций (наладки, заказы, проверки), а не одну общую базу','ABC запрещен в управленческом учете'],a:1,why:'Традиционная база (трудо-часы) занижает себестоимость мелкосерийных сложных продуктов и завышает ее для массовых. ABC устраняет перекрестное субсидирование.'},
- {t:'f',q:'Таргет-костинг',text:'Целевая себестоимость = {0} − {1}.',a:['Целевая цена','Целевая прибыль'],bank:['Целевая цена','Целевая прибыль','Постоянные затраты','Налог на прибыль'],why:'В таргет-костинге идут от рынка: сначала определяют цену, которую готов платить клиент, вычитают желаемую прибыль и проектируют продукт под целевую себестоимость.'}
+{id:'t6',name:'ТБУ, костинг и решения',sub:'CVP, Директ vs Абсорпшен, ABC, Таргет',m:2,ex:[
+ {t:'f',q:'Точка безубыточности и запас прочности',text:'MPуд = P − {0}. Q_ТБ = FC / {1}. Запас прочности (%) = (Q − Q_ТБ) / {2}.',a:['VCуд','MPуд','Q'],bank:['VCуд','MPуд','Q','FC','OP'],why:'Каждая единица маржой MPуд покрывает постоянные затраты FC; запас прочности показывает допустимое падение продаж до нуля прибыли.'},
+ {t:'c',q:'Выпуск (1 000 шт.) превысил продажи (800 шт.), запасы ГП выросли. Какой метод покажет большую прибыль?',o:['Директ-костинг','Абсорпшен-костинг (полная с/с)','Прибыль одинакова'],a:1,why:'При Абсорпшен часть постоянных ОПР остается на складе в стоимости 200 непроданных штук, поэтому расходы в ОФР меньше, а прибыль выше.'},
+ {t:'c',q:'Запасы ГП за период сократились (продали 1 100 шт., выпустили 900 шт.). Где прибыль будет выше?',o:['В Директ-костинге','В Абсорпшен-костинге','Прибыль совпадет'],a:0,why:'Когда запасы сокращаются, в ОФР при Абсорпшен-костинге «выходит» ранее капитализированный постоянный ОПР прошлых периодов, поэтому прибыль по Директ-костингу выше.'},
+ {t:'c',q:'В чем ключевое отличие ABC-костинга от традиционного распределения ОПР по часам труда?',o:['ABC не учитывает материалы','ABC распределяет накладные расходы через драйверы операций (наладки, заказы, отгрузки), убирая перекрестное субсидирование','ABC применяется только в торговле'],a:1,why:'Мелкосерийные сложные изделия потребляют непропорционально много наладок и проверок; ABC переносит на них справедливую долю накладных расходов.'},
+ {t:'f',q:'Таргет-костинг (Target Costing)',text:'Целевая себестоимость = {0} − {1}.',a:['Целевая цена','Целевая прибыль'],bank:['Целевая цена','Целевая прибыль','Постоянные затраты','Налог на прибыль'],why:'Целевой костинг идет от рыночной цены, которую готов платить покупатель, к допустимой себестоимости на этапе проектирования.'},
+ {t:'c',q:'Что такое кайдзен-костинг (Kaizen Costing) на этапе серийного производства?',o:['Резкое повышение цены продажи','Непрерывное постепенное снижение затрат действующего производства без потери качества','Переоценка основных средств'],a:1,why:'Если таргет-костинг работает на стадии разработки продукта, то кайдзен-костинг снижает текущие производственные затраты каждый месяц.'},
+ {t:'c',q:'Решение Make-or-Buy (делать самим или купить на стороне при недозагруженном цехе): что сравнивать?',o:['Полную с/с (включая постоянную аренду цеха) с ценой поставщика','Релевантные переменные затраты + устранимые постоянные (и упущенную выгоду, если цех занят) с ценой закупки','Только стоимость сырья'],a:1,why:'Неустранимые постоянные ОПР никуда не исчезнут при передаче заказа на аутсорсинг, поэтому сравнивают только релевантные (изменяющиеся) затраты.'},
+ {t:'c',q:'Какой маржинальный доход нужен в производственной задаче (P=2200, VC=1340, FC=75000, OP=100000), чтобы найти плановый объем?',o:['(75 000 + 100 000) / (2 200 − 1 340)','75 000 / 2 200','100 000 / 1 340'],a:0,why:'Целевой объем Q = (FC + OP) / MPуд = 175 000 / 860 ≈ 204 шт. При текущем Q = 150 прибыль равна 150 × 860 − 75 000 = 54 000 ₽.'}
 ]},
-{id:'t7',name:'Бюджеты и анализ',sub:'мастер-бюджет, гибкий бюджет, отклонения',hit:1,ex:[
- {t:'o',q:'Последовательность составления операционных бюджетов',it:['Бюджет продаж','Бюджет производства','Бюджет закупок материалов','Бюджет ОПР и коммерческих/упр. расходов','Бюджетный ОФР и БДДС'],why:'Сначала всегда прогнозируют продажи (ограничивающий фактор), затем производство (с учетом остатков ГП), затем закупки и денежные потоки.'},
- {t:'f',q:'Бюджет производства и закупок в натуральных единицах',text:'Производство = Продажи + {0} − Запас на начало. Закупки = Потребность + {1} − Запас мат. на начало.',a:['Запас ГП на конец','Запас мат. на конец'],bank:['Запас ГП на конец','Запас мат. на конец','Брак','Амортизация'],why:'Логика одна: сколько нужно на выход + сколько должно остаться на складе на конец − то, что уже лежало на начало.'},
- {t:'c',q:'Как строится гибкий бюджет (Flexible Budget) при анализе отклонений?',o:['Оставляют плановые суммы без изменений','Переменные затраты пересчитывают на фактический объем Qф, а постоянные оставляют плановыми','Все затраты делят на 12'],a:1,why:'Сравнивать факт при другом объеме со статичным бюджетом некорректно: гибкий бюджет отделяет влияние объема (ΔQ) от эффективности затрат.'},
- {t:'c',q:'Закупили дешевое сырье (благоприятное отклонение по цене +40), но вырос расход и брак (отклонение по нормам −65). Итог?',o:['Отличная работа снабженцев','Ложная экономия: совокупное отклонение −25 (перерасход)','Нужно снизить цену продажи'],a:1,why:'Контекстный анализ в Теме 7: экономия на цене закупки часто оборачивается перерасходом материала, простоями и браком в производстве.'}
+{id:'t7',name:'Бюджеты, БДДС и отклонения',sub:'мастер-бюджет, инкассация, гибкий бюджет, Факт−План',m:2,ex:[
+ {t:'o',q:'Последовательность составления мастер-бюджета',it:['Бюджет продаж','Бюджет производства','Бюджет закупок материалов','Бюджет ОПР и операционных расходов','БДДС и бюджетные ОФР/Баланс'],why:'Мастер-бюджет стартует с ограничивающего фактора — продаж, далее переходит к выпуску, закупкам и сводится в денежные и финансовые планы.'},
+ {t:'f',q:'Бюджет производства и закупок в натуральных единицах',text:'Производство = Продажи + {0} − Запас на начало. Закупки = Потребность + {1} − Запас мат. на начало.',a:['Запас ГП на конец','Запас мат. на конец'],bank:['Запас ГП на конец','Запас мат. на конец','Брак','Амортизация'],why:'Единая формула товарного баланса: нужно на период + желаемый остаток на конец − имеющийся остаток на начало.'},
+ {t:'c',q:'По графику инкассации 60% выручки поступает в месяце отгрузки, 35% — в следующем, 5% — безнадежные долги. Сколько денег придет в феврале (продажи: январь 200, февраль 300)?',o:['250 (60%×300 + 35%×200)','300','180'],a:0,why:'БДДС считает кассовые поступления по графику инкассации: 0,60 × 300 + 0,35 × 200 = 180 + 70 = 250; 5% безнадежных денег не приносят.'},
+ {t:'c',q:'Как строится гибкий бюджет (Flexible Budget) при факторном анализе?',o:['Оставляют статичный план без пересчета','Переменные затраты пересчитывают на фактический объем Qф, а постоянные оставляют плановыми','Все статьи умножают на инфляцию'],a:1,why:'Гибкий бюджет отвечает, сколько должно было уйти затрат именно на фактически выпущенный объем Qф.'},
+ {t:'f',q:'Единая конвенция знаков в цепных подстановках (Факт − План)',text:'При конвенции (Факт − План): Δц = Qф × ({0} − Цпл). Если итог со знаком (+), это {1}; если (−) — {2}.',a:['Цф','перерасход (неблагоприятное)','экономия (благоприятное)'],bank:['Цф','перерасход (неблагоприятное)','экономия (благоприятное)','Цпл','прибыль'],why:'Во всем портале ФиУУ (Курс, Симулятор и Прокачка) для затрат принята единая формула (Факт − План): плюс (+) = перерасход, минус (−) = экономия.'},
+ {t:'c',q:'Чем плановое отклонение цены закупки отличается от операционного?',o:['Ничем','Плановое вызвано рыночным сдвигом эталона (пересмотр бюджета: Пересмотренный − Статический), а операционное — действиями отдела снабжения (Факт − Пересмотренный)','Плановое всегда равно нулю'],a:1,why:'Разделение на planning и operational variances не наказывает менеджера за общеотраслевой скачок цен и оценивает управляемый эффект.'},
+ {t:'c',q:'Закупили дешевое сырье (экономия по цене −40 тыс. ₽ по Факт−План), но вырос брак и расход (+65 тыс. ₽ перерасход по нормам). Совокупное отклонение?',o:['−40 (экономия)','+25 тыс. ₽ (перерасход — ложная экономия)','−105 тыс. ₽'],a:1,why:'−40 + 65 = +25 тыс. ₽ (перерасход): дешевое сырье ухудшило нормы расхода, и итоговые затраты выросли.'},
+ {t:'c',q:'Зачем составлять БДДС отдельно от бюджетного ОФР?',o:['Чтобы проверить, не возникнет ли кассовый разрыв из-за отсрочек, закупки ОС или погашения кредита даже при высокой прибыли в ОФР','ОФР и БДДС всегда совпадают по итогу','БДДС нужен только для расчета НДС'],a:0,why:'Прибыльная компания может обанкротиться из-за кассового разрыва, если дебиторка растет быстрее поступлений.'}
 ]}
 );
 
 const LEARN_M2={
- t3:['<b>Ликвидность баланса</b>: А1 ≥ П1 (деньги ≥ срочные долги), А2 ≥ П2 (ДЗ ≥ краткосрочные кредиты), А3 ≥ П3 (запасы ≥ долгосрочные долги), А4 ≤ П4 (ВНА ≤ собственный капитал).',
-     '<b>Рентабельность</b>: ROS = ЧП/Выручка, ROE = ЧП/Капитал, ROA = ЧП/Активы. Автономия = Капитал/Активы (норма ≥ 0,5).',
-     '<b>Кейс «Клэйтрэйд»</b>: разделение группы на ОСНО-торговлю (для работы с НДС и госконтрактами) и льготную АНО (образование).'],
- t4:['<b>План счетов № 94н</b>: Активные (01, 10, 41, 50, 51) — рост по Дт; Пассивные (02, 70, 80, 82, 84) — рост по Кт; Активно-пассивные (60, 62, 68, 76, 99).',
-     '<b>ОСВ</b> проверяет 3 пары равенств Дт=Кт, но НЕ ловит пропуск операции, ошибку в сумме или перепутанный счет.',
-     '<b>Закрытие периода</b>: 90/91 → 99 каждый месяц; реформация 31.12: 99 → 84 (нераспределенная прибыль).'],
- t5:['<b>Релевантные затраты</b> — будущие и различающиеся между альтернативами. <b>Невозвратные (sunk)</b> в решения не включаются.',
-     '<b>Ставка ОПР</b> = Бюджет ОПР / База (машино-часы или часы труда).',
-     '<b>Стандарт-кост</b>: Δцена = Qф×(Pн−Pф), Δкол = Pн×(Qн−Qф). Плюс (+) — экономия, минус (−) — перерасход.'],
- t6:['<b>CVP</b>: MPуд = P − VCуд; Q_ТБ = FC / MPуд; Q_цел = (FC + OP) / MPуд; Запас прочности % = (Q − Q_ТБ) / Q.',
-     '<b>Директ vs Абсорпшен</b>: при росте запасов ГП прибыль по Абсорпшен выше (часть FC уходит в запасы баланса).',
-     '<b>ABC-костинг</b> распределяет накладные расходы по драйверам операций (наладки, заказы, отгрузки), убирая перекрестное искажение.'],
- t7:['<b>Каскад мастер-бюджета</b>: Продажи → Производство (+Зап_к − Зап_н) → Потребность в материалах → Закупки (+ЗапМ_к − ЗапМ_н) → БДДС → ОФР/Баланс.',
-     '<b>Гибкий бюджет</b>: переменные затраты масштабируются на Qф, постоянные неизменны.',
-     '<b>Цепные подстановки</b>: MC = Q × um × cm → последовательно меняем Q, затем um (норму расхода), затем cm (цену).']
+ m2_t3:['<b>Ликвидность баланса</b>: А1 ≥ П1, А2 ≥ П2, А3 ≥ П3, А4 ≤ П4. В аналитике просроченную ДЗ и неликвиды опускают из А2 в А3/А4, доходы будущих периодов — в П4.',
+     '<b>Косвенный ОДДС</b>: ЧП + Амортизация − ΔДЗ − ΔЗапасы + ΔКЗ = операционный денежный поток (CFO).',
+     '<b>ОФР и ESG</b>: по характеру (материалы, труд, амортизация) vs по функциям; неттинг только для однородных/выбытия. ИО = 6 капиталов IIRC, стандарты GRI / SASB / ISSB S1–S2.'],
+ t4:['<b>План счетов № 94н</b>: Активные (01, 10, 19, 41, 50, 51); Пассивные (02, 70, 80, 82, 84); АП (60, 62, 68, 76, 99). В балансе 60/62 показывают развернуто.',
+     '<b>НДС 22%</b>: входящий НДС Дт 19 Кт 60, вычет Дт 68 Кт 19; при продаже Дт 62 Кт 90.01 и исходящий Дт 90.03 Кт 68.',
+     '<b>ОСВ и закрытие</b>: ОСВ не ловит пропуск операции и перепутанный счет. Закрытие: 90/91 → 99 ежемесячно, реформация 31.12: 99 → 84.'],
+ t5:['<b>Релевантные затраты</b> — будущие и различающиеся. Невозвратные (sunk) не учитывают. По ФСБУ 5/2019 сч. 26 списывается в ОФР.',
+     '<b>Центры ответственности</b>: ЦЗ, ЦД, ЦП, ЦИ (ROI и Остаточная прибыль RI = Прибыль − Капитал×Ставка).',
+     '<b>Узкое место и труд</b>: ранжируем по MPуд / час дефицитного станка. В отклонениях по труду (Факт − План): (+) перерасход, (−) экономия.'],
+ t6:['<b>CVP</b>: MPуд = P − VCуд; Q_ТБ = FC / MPуд; Q_цел = (FC + OP) / MPуд; Запас % = (Q − Q_ТБ) / Q.',
+     '<b>Директ vs Абсорпшен</b>: ΔПрибыли = Ставка_пост_ОПР × (Выпуск − Продажи). При росте запасов прибыль выше в Абсорпшен, при падении — в Директ.',
+     '<b>ABC, Таргет и Кайдзен</b>: ABC через драйверы операций; Таргет = Целевая цена − Целевая прибыль; Make-or-Buy по релевантным затратам.'],
+ t7:['<b>Мастер-бюджет</b>: Продажи → Производство → Потребность → Закупки → ОПР/OPEX → БДДС (по графику инкассации) → ОФР/Баланс.',
+     '<b>Гибкий бюджет</b> пересчитывает переменные затраты на фактический объем Qф при неизменных FC.',
+     '<b>Конвенция Факт − План</b>: ΔQ = (Qф − Qп)·umп·cmп; Δum = Qф·(umф − umп)·cmп; Δcm = Qф·umф·(cmф − cmп). (+) перерасход, (−) экономия.']
 };
 THEORY.forEach(function(l){ if(!l.learn && LEARN_M2[l.id]) l.learn = LEARN_M2[l.id]; });
 
 JUDGE.push(
-{id:'j11',name:'Ложная экономия на сырье',q:'Отдел закупок нашел сырье на 15% дешевле, дав экономию по цене +120 тыс. руб., но расход сырья вырос на 25% и отклонение по использованию составило −190 тыс. руб. Оцените решение.',hit:1,
- o:['Отдел закупок сработал отлично — цену снизили на 15%.','Это ложная экономия: совокупное отклонение −70 тыс. руб. (перерасход). Дешевое сырье увеличило норму расхода и брак; нужно оценивать закупку и производство совместно и вернуться к качественному поставщику.','Увеличить норму расхода в бюджете, чтобы не было отклонений.'],a:1,
- st:['Факт: благоприятное отклонение по цене (+120) перекрыто перерасходом по нормам (−190)','Причина: более дешевое сырье привело к росту отходов и брака (ложная экономия)','Решение: оценивать совокупный эффект (Δцена + Δкол = −70) и вернуть качественного поставщика']},
-{id:'j12',name:'Абсорпшен ради прибыли',q:'Продажи упали, но завод загрузили «на склад», увеличив остатки готовой продукции. Директор рад, что по полной себестоимости (Абсорпшен) прибыль выросла. Что важно объяснить?',
- o:['Загрузка на склад действительно создает дополнительный денежный поток.','При Абсорпшен-костинге часть постоянных ОПР ушла в запасы в балансе вместо расходов ОФР — это «бумажная» прибыль, а деньги заморожены в неликвидном складе. По Директ-костингу прибыль не выросла бы.','Нужно еще увеличить выпуск, чтобы прибыль стала еще больше.'],a:1,
- st:['Правило: Абсорпшен капитализирует часть постоянных ОПР в запасах при росте остатков','Риск: «бумажная» прибыль маскирует падение спроса, замораживает деньги и грозит обесценением запасов','Рекомендация: для внутренних решений смотреть Директ-костинг и ограничивать выпуск спросом']},
-{id:'j13',name:'Одна база ОПР vs ABC',q:'Компания выпускает массовый товар А и сложный мелкосерийный товар Б (много переналадок). ОПР распределяют по прямым часам труда, и Б кажется сверхприбыльным. В чем ошибка?',
- o:['Переналадки не влияют на себестоимость Б.','Традиционная база (часы труда) завышает долю ОПР у массового товара А и занижает у сложного Б, который потребляет больше наладок и заказов. По ABC-костингу Б может оказаться убыточным.','ОПР вообще не нужно распределять на продукцию.'],a:1,
- st:['Искажение: одна объемная база переносит расходы на наладки с мелкосерийного Б на массовый А','Последствие: компания недооценивает цену Б и теряет конкурентоспособность на массовом А','Решение: перейти на ABC-костинг с драйверами операций (число наладок, заказов, проверок)']}
+{id:'j11',name:'Ложная экономия на сырье',m:2,q:'Отдел закупок нашел сырье на 15% дешевле, дав экономию по цене −120 тыс. ₽ (Факт − План), но вырос брак и перерасход по нормам составил +190 тыс. ₽. Оцените решение.',
+ o:['Отдел закупок сработал отлично — цену снизили на 15%.','Это ложная экономия: совокупное отклонение по (Факт − План) равно +70 тыс. ₽ (перерасход). Дешевое сырье ухудшило нормы; нужно оценивать закупку и цех совместно и вернуть качественного поставщика.','Увеличить норму расхода в бюджете, чтобы не было отклонений.'],a:1,
+ st:['Правило: отклонения закупки и производства оценивают в связке (Δцена + Δкол = −120 + 190 = +70 тыс. ₽)','Почему нельзя: дешевое сырье дало перерасход норм и брак — итоговые затраты выросли','Как правильно: вернуться к качественному поставщику и ввести совместный KPI закупок и цеха']},
+{id:'j12',name:'Абсорпшен ради прибыли',m:2,q:'Продажи упали, но завод загрузили «на склад», увеличив остатки готовой продукции. Директор рад, что по полной себестоимости (Абсорпшен) прибыль выросла. Что важно объяснить?',
+ o:['Загрузка на склад действительно создает дополнительный денежный поток.','При Абсорпшен-костинге часть постоянных ОПР ушла в запасы в балансе вместо расходов ОФР — это «бумажная» прибыль, а деньги заморожены в складе. По Директ-костингу прибыль не выросла бы.','Нужно еще увеличить выпуск, чтобы прибыль стала еще больше.'],a:1,
+ st:['Правило: Абсорпшен капитализирует часть постоянных ОПР в запасах при росте остатков','Почему нельзя: «бумажная» прибыль маскирует падение спроса и замораживает деньги в неликвиде','Как правильно: для управленческих решений смотреть Директ-костинг и ограничивать выпуск спросом']},
+{id:'j13',name:'Одна база ОПР vs ABC',m:2,q:'Компания выпускает массовый товар А и сложный мелкосерийный Б (много переналадок). ОПР распределяют по прямым часам труда, и Б кажется сверхприбыльным. В чем ошибка?',
+ o:['Переналадки не влияют на себестоимость Б.','Традиционная база завышает долю ОПР у массового А и занижает у сложного Б, который требует больше переналадок и проверок. По ABC-костингу Б может быть убыточным.','ОПР вообще не нужно учитывать.'],a:1,
+ st:['Правило: накладные расходы распределяют по драйверам их возникновения (ABC-костинг)','Почему нельзя: объемная база создает перекрестное субсидирование с Б на массовый А','Как правильно: выделить пулы (наладки, заказы, контроль) и пересчитать цены по ABC']},
+{id:'j14',name:'Неттинг выручки и расходов',m:2,q:'Чтобы ОФР выглядел компактнее, руководитель просит зачесть штраф от поставщика и сумму выручки, а также свернуть процентные доходы и расходы до одного сальдо. Ваша позиция?',
+ o:['Правильно: меньше строк — проще читать отчетность.','По ФСБУ доходы и расходы отражаются развернуто. Сворачивание (неттинг) искажает масштаб выручки и скрывает долговую нагрузку; зачет допустим лишь для результата выбытия активов или курсовых разниц.','Сворачивать можно только выручку, а проценты нельзя.'],a:1,
+ st:['Правило: принцип развернутого отражения доходов и расходов в ОФР (запрет произвольного неттинга)','Почему нельзя: искажается валовая выручка, рентабельность ROS и покрытие процентов','Как правильно: показать выручку и прочие доходы/расходы раздельно (сворачивать только однородные выбытия/курсовые разницы)']},
+{id:'j15',name:'Невозвратные затраты (Sunk costs)',m:2,q:'На НИОКР старого проекта уже потратили 4 млн ₽, но новый продукт даст меньше маржи, чем конкурент без НИОКР. Директор требует отбить 4 млн ₽ и продолжать старый проект. Как оценить?',
+ o:['Раз потратили 4 млн ₽, проект нужно продолжать любой ценой.','Прошлые 4 млн ₽ — невозвратные затраты (sunk costs): их уже не вернуть ни при каком выборе. Сравнивать нужно только будущие денежные потоки и релевантные затраты обоих вариантов.','Включить 4 млн ₽ в себестоимость конкурента.'],a:1,
+ st:['Правило: для решений релевантны только будущие различающиеся затраты; sunk costs не учитываются','Почему нельзя: учет прошлых невозвратных сумм толкает к продолжению менее выгодного проекта','Как правильно: сравнить будущий чистый денежный поток (NPV / маржу) обеих альтернатив от сегодняшней точки']},
+{id:'j16',name:'Спецзаказ при недозагрузке цеха',m:2,q:'Цех загружен на 70%. Пришел разовый заказ по цене 900 ₽ при переменных затратах 650 ₽ и полной себестоимости (с постоянными ОПР) 1 050 ₽. Менеджер отказывается от заказа. Верно ли он поступает?',
+ o:['Верно: продавать ниже полной себестоимости 1 050 ₽ всегда убыточно.','Ошибочно: постоянные ОПР цеха уже оплачены в любом случае. Спецзаказ дает +250 ₽ маржинальной прибыли с каждой штуки и увеличивает общую прибыль компании.','Нужно поднять постоянные ОПР в учете.'],a:1,
+ st:['Правило: при наличии свободных мощностей ориентир для разового заказа — релевантные переменные затраты (Директ-костинг)','Почему нельзя: отказ от цены 900 ₽ (> 650 ₽ VCуд) лишает компанию дополнительной маржи 250 ₽/шт.','Как правильно: принять спецзаказ, убедившись, что он не каннибализирует основной рынок по обычной цене']},
+{id:'j17',name:'Искажение ROI в центре инвестиций',m:2,q:'У подразделения дивизионный ROI равен 24%, а требуемая ставка капитала компании — 15%. Руководитель отверг надежный проект с доходностью 20%, чтобы не портить свой ROI. В чем проблема?',
+ o:['Руководитель прав: 20% ниже текущих 24%.','Проблема метрики: проект с доходностью 20% выше стоимости капитала 15% создает ценность (+5% сверху), но снижает средний ROI подразделения. Нужно переходить на остаточную прибыль (RI).','Отменить для дивизиона вообще все KPI.'],a:1,
+ st:['Правило: остаточная прибыль RI = Прибыль − (Капитал × Ставка капитала) согласует цели менеджера и компании','Почему нельзя: оценка только по % ROI отсекает выгодные проекты с доходностью между ставкой капитала (15%) и текущим ROI (24%)','Как правильно: оценивать центр инвестиций по RI или EVA, где проект под 20% дает положительный прирост']}
 );
 
 TASKS.push(
-{id:'k9',name:'Проводки и НДС 22%',sub:'покупка, НДС, отпуск в цех',hit:1,
- logic:['При покупке с НДС 22% выделяем налог из суммы: <b>НДС = Сумма × 22 / 122</b>.','На счет 10 «Материалы» поступает стоимость <b>без НДС</b> (Дт 10 Кт 60), а НДС идет на счет 19 (Дт 19 Кт 60) и к вычету в бюджет (Дт 68 Кт 19).','При отпуске в основное производство: Дт 20 Кт 10 на долю списанной партии.'],
+{id:'k9',name:'Проводки и НДС 22%',sub:'покупка, вычет 19→68, цех',m:2,
+ logic:['При покупке с НДС 22% выделяем налог: <b>НДС = Сумма × 22 / 122</b>.','На сч. 10 «Материалы» поступает стоимость <b>без НДС</b> (Дт 10 Кт 60), НДС идет на сч. 19 (Дт 19 Кт 60) и к вычету в бюджет (Дт 68 Кт 19).','При отпуске в цех: Дт 20 Кт 10 на долю списанной партии.'],
  gen(){
   const gross=R(122,610,122)*1000;
   const vat=Math.round(gross*22/122), net=gross-vat, pct=pick([25,40,50,60,75]), used=Math.round(net*pct/100), rest=net-used;
-  return {cond:`<b>Операции с материалами</b><table>${row('Куплено у поставщика (с НДС 22%)',fm(gross))}${row('Принят к вычету входной НДС','100%')}${row('Отпущено в основное производство',pct+'% партии')}</table>`,
+  return {cond:`<b>Операции с материалами</b><table>${row('Куплено у поставщика (с НДС 22%)',fm(gross))}${row('Принят к вычету входной НДС (Дт 68 Кт 19)','100%')}${row('Отпущено в основное производство',pct+'% партии')}</table>`,
   steps:[
    {q:'Сумма входного НДС (сч. 19)',a:vat,rows:['Куплено у поставщика (с НДС 22%)'],h:'Выделяем НДС 22% из суммы с налогом: Сумма × 22 / 122.',why:`${fm(gross)} × 22 / 122 = ${fm(vat)}`},
    {q:'Стоимость материалов на сч. 10 (без НДС)',a:net,rows:['Куплено у поставщика (с НДС 22%)'],h:'Из общей суммы с НДС вычитаем выделенный НДС.',why:`${fm(gross)} − ${fm(vat)} = ${fm(net)} (Дт 10 Кт 60)`},
    {q:'Списано в производство (Дт 20 Кт 10)',a:used,rows:['Отпущено в основное производство'],h:`Берем ${pct}% от стоимости без НДС (со счета 10).`,why:`${fm(net)} × ${pct}% = ${fm(used)}`},
    {q:'Конечное сальдо на счете 10 «Материалы»',a:rest,rows:[],h:'На складе осталась неиспользованная часть партии: Дт поступление − Кт отпуск.',why:`${fm(net)} − ${fm(used)} = ${fm(rest)}`}]}}},
-{id:'k10',name:'Себестоимость и ОПР',sub:'распределение базы и единица',
- logic:['Находим общую базу распределения ОПР по всем заказам (например, сумма машино-часов).','<b>Ставка ОПР</b> = Общие ОПР / Общая база.','К прямым затратам каждого заказа добавляем ОПР = Ставка × база заказа, затем делим на число единиц.'],
+{id:'k10',name:'Себестоимость и ОПР',sub:'ставка, заказ, единица (без округления)',m:2,
+ logic:['Находим общую базу распределения ОПР по всем заказам (сумма машино-часов).','<b>Ставка ОПР</b> = Общие ОПР / Общая база (держим точность без раннего округления).','К прямым затратам заказа прибавляем ОПР = Ставка × база заказа, затем делим на число единиц.'],
  gen(){
-  const op=R(120,360,12)*1000, h1=R(100,300,20), h2=R(100,300,20);
-  const rate=Math.round((op/(h1+h2))*100)/100;
-  const dir1=R(200,500,10)*1000, q1=pick([50,100,200]);
-  const opr1=Math.round(rate*h1), tot1=dir1+opr1, unit1=Math.round((tot1/q1)*100)/100;
+  const h1=R(100,280,20), h2=R(100,280,20), base=h1+h2;
+  const rate=R(240,760,20), op=rate*base;
+  const q1=pick([50,100,200]), dir1=R(20,50,2)*q1*100;
+  const opr1=rate*h1, tot1=dir1+opr1, unit1=Math.round((tot1/q1)*100)/100;
   return {cond:`<b>Цех: два заказа за месяц</b><table>${row('Общие ОПР цеха',fm(op))}${row('Машино-часы: Заказ А / Заказ Б',h1+' / '+h2+' м-ч')}${row('Прямые затраты Заказа А',fm(dir1))}${row('Выпуск Заказа А',q1+' шт.')}</table>ОПР распределяются пропорционально машино-часам.`,
   steps:[
-   {q:'Ставка распределения ОПР (руб./м-ч)',a:rate,tol:0.05,rows:['Общие ОПР цеха','Машино-часы: Заказ А / Заказ Б'],h:'Делим общие ОПР на сумму машино-часов обоих заказов.',why:`${fm(op)} / (${h1} + ${h2}) = ${fm(rate)} руб./м-ч`},
-   {q:'ОПР, отнесенные на Заказ А',a:opr1,tol:5,rows:['Машино-часы: Заказ А / Заказ Б'],h:'Умножаем ставку ОПР (прошлый шаг) на машино-часы Заказа А.',why:`${fm(rate)} × ${h1} = ${fm(opr1)}`},
-   {q:'Полная производственная с/с Заказа А',a:tot1,tol:5,rows:['Прямые затраты Заказа А'],h:'Прямые затраты Заказа А + распределенные ОПР Заказа А.',why:`${fm(dir1)} + ${fm(opr1)} = ${fm(tot1)}`},
-   {q:'Себестоимость 1 единицы Заказа А',a:unit1,tol:1,rows:['Выпуск Заказа А'],h:'Полную себестоимость Заказа А делим на выпуск в штуках.',why:`${fm(tot1)} / ${q1} = ${fm(unit1)}`}]}}},
-{id:'k11',name:'CVP и безубыточность',sub:'ТБУ, запас прочности, цель',hit:1,
+   {q:'Ставка распределения ОПР (₽/м-ч)',a:rate,tol:0.05,rows:['Общие ОПР цеха','Машино-часы: Заказ А / Заказ Б'],h:'Делим общие ОПР на сумму машино-часов обоих заказов.',why:`${fm(op)} / (${h1} + ${h2}) = ${fm(rate)} ₽/м-ч`},
+   {q:'ОПР, отнесенные на Заказ А (₽)',a:opr1,tol:1,rows:['Машино-часы: Заказ А / Заказ Б'],h:'Умножаем точную ставку ОПР (прошлый шаг) на машино-часы Заказа А.',why:`${fm(rate)} × ${h1} = ${fm(opr1)} ₽`},
+   {q:'Полная производственная с/с Заказа А (₽)',a:tot1,tol:1,rows:['Прямые затраты Заказа А'],h:'Прямые затраты Заказа А + распределенные ОПР Заказа А.',why:`${fm(dir1)} + ${fm(opr1)} = ${fm(tot1)} ₽`},
+   {q:'Себестоимость 1 единицы Заказа А (₽)',a:unit1,tol:0.5,rows:['Выпуск Заказа А'],h:'Полную себестоимость Заказа А делим на выпуск в штуках.',why:`${fm(tot1)} / ${q1} = ${fm(unit1)} ₽`}]}}},
+{id:'k11',name:'CVP и безубыточность',sub:'ТБУ, запас прочности, цель',m:2,
  logic:['<b>Маржинальная прибыль на ед. (MPуд)</b> = Цена − Переменные затраты на ед.',
         '<b>Точка безубыточности (Q_ТБ)</b> = Постоянные затраты (FC) / MPуд. Выручка ТБ = Q_ТБ × Цена.',
         '<b>Запас прочности (%)</b> = (План Q − Q_ТБ) / План Q × 100%.',
@@ -569,34 +1214,78 @@ TASKS.push(
   const op=mp*R(15,60,5), qTarget=(fc+op)/mp;
   return {cond:`<b>Продукт компании</b><table>${row('Цена реализации (P)',fm(p)+' ₽')}${row('Переменные затраты на ед. (VCуд)',fm(vc)+' ₽')}${row('Постоянные затраты (FC)',fm(fc)+' ₽')}${row('Плановый объем продаж (Q)',q+' шт.')}${row('Целевая прибыль (OP)',fm(op)+' ₽')}</table>`,
   steps:[
-   {q:'Маржинальная прибыль на 1 шт. (MPуд)',a:mp,rows:['Цена реализации (P)','Переменные затраты на ед. (VCуд)'],h:'Сколько каждая проданная штука приносит на покрытие постоянных затрат и прибыли: Цена − VCуд.',why:`${fm(p)} − ${fm(vc)} = ${fm(mp)} ₽`},
+   {q:'Маржинальная прибыль на 1 шт. (MPуд)',a:mp,rows:['Цена реализации (P)','Переменные затраты на ед. (VCуд)'],h:'Цена − VCуд: сколько каждая штука приносит на покрытие FC и прибыли.',why:`${fm(p)} − ${fm(vc)} = ${fm(mp)} ₽`},
    {q:'Точка безубыточности (шт.)',a:qtb,rows:['Постоянные затраты (FC)'],h:'Постоянные затраты делим на маржинальную прибыль на единицу.',why:`${fm(fc)} / ${fm(mp)} = ${qtb} шт.`},
    {q:'Выручка в точке безубыточности (₽)',a:srTb,rows:['Цена реализации (P)'],h:'Количество в точке безубыточности умножаем на цену реализации.',why:`${qtb} × ${fm(p)} = ${fm(srTb)} ₽`},
-   {q:'Запас прочности (%)',a:mosPct,tol:0.2,rows:['Плановый объем продаж (Q)'],h:'На сколько процентов могут упасть продажи до нуля прибыли: (Q − Q_ТБ) / Q × 100.',why:`(${q} − ${qtb}) / ${q} × 100% = ${fm(mosPct)}%`},
-   {q:'Объем для целевой прибыли (шт.)',a:qTarget,rows:['Постоянные затраты (FC)','Целевая прибыль (OP)'],h:'К постоянным затратам прибавляем целевую прибыль и делим на MPуд.',why:`(${fm(fc)} + ${fm(op)}) / ${fm(mp)} = ${qTarget} шт.`}]}}},
-{id:'k12',name:'Бюджет и отклонения',sub:'производство, закупки, цепные',hit:1,
+   {q:'Запас прочности (%)',a:mosPct,tol:0.2,rows:['Плановый объем продаж (Q)'],h:'Допустимое снижение объема продаж: (Q − Q_ТБ) / Q × 100.',why:`(${q} − ${qtb}) / ${q} × 100% = ${fm(mosPct)}%`},
+   {q:'Объем для целевой прибыли (шт.)',a:qTarget,rows:['Постоянные затраты (FC)','Целевая прибыль (OP)'],h:'(FC + Целевая прибыль) / MPуд.',why:`(${fm(fc)} + ${fm(op)}) / ${fm(mp)} = ${qTarget} шт.`}]}}},
+{id:'k12',name:'Бюджет и отклонения (Факт−План)',sub:'производство, закупки, цепные',m:2,
  logic:['<b>Бюджет производства</b> = Продажи + Запас ГП на конец − Запас ГП на начало.',
         '<b>Потребность в сырье</b> = Производство × Норма расхода на ед.',
-        '<b>Цепные подстановки</b> для материальных затрат MC = Q × um × cm: ΔQ = (Qф − Qп)·umп·cmп; Δum = Qф·(umф − umп)·cmп; Δcm = Qф·umф·(cmф − cmп) (если итог с минусом в «экономии» — смотри формулу: План − Факт).'],
+        '<b>Единая конвенция (Факт − План)</b> для затрат MC = Q × um × cm: ΔQ = (Qф − Qп)·umп·cmп; Δum = Qф·(umф − umп)·cmп; Δcm = Qф·umф·(cmф − cmп). Плюс (+) = перерасход, минус (−) = экономия.'],
  gen(){
   const s=R(400,1000,20), gEnd=R(60,180,10), gBeg=R(40,120,10);
   const prod=s+gEnd-gBeg, um0=pick([2,3,4]), need=prod*um0, mEnd=R(100,400,20), mBeg=R(80,250,20), buy=need+mEnd-mBeg;
-  const q1=prod+R(-40,60,10), um1=um0+(pick([-0.5,0.5])), cm0=pick([100,120,150,200]), cm1=cm0+pick([-20,-10,10,20]);
+  const q1=prod+pick([-40,-20,20,40,60]), um1=um0+pick([-0.5,0.5]), cm0=pick([100,120,150,200]), cm1=cm0+pick([-20,-10,10,20]);
   const mc0=prod*um0*cm0, mc1=q1*um1*cm1;
-  const dQ=(prod-q1)*um0*cm0, dUm=q1*(um0-um1)*cm0, dCm=q1*um1*(cm0-cm1), dTot=mc0-mc1;
-  return {cond:`<b>Бюджет квартала и факт по материалам</b><table>${row('План продаж ГП',s+' шт.')}${row('Запас ГП на начало / конец',gBeg+' / '+gEnd+' шт.')}${row('Норма материала: план / факт',um0+' / '+String(um1).replace('.',',')+' кг/шт.')}${row('Запас мат.: начало / конец',mBeg+' / '+mEnd+' кг')}${row('Цена материала: план / факт',cm0+' / '+cm1+' ₽/кг')}${row('Фактический выпуск',q1+' шт.')}</table>Знак отклонений: (+) экономия, (−) перерасход (План − Факт).`,
+  const dQ=(q1-prod)*um0*cm0, dUm=q1*(um1-um0)*cm0, dCm=q1*um1*(cm1-cm0), dTot=mc1-mc0;
+  return {cond:`<b>Бюджет квартала и факт по материалам</b><table>${row('План продаж ГП',s+' шт.')}${row('Запас ГП на начало / конец',gBeg+' / '+gEnd+' шт.')}${row('Норма материала: план / факт',um0+' / '+String(um1).replace('.',',')+' кг/шт.')}${row('Запас мат.: начало / конец',mBeg+' / '+mEnd+' кг')}${row('Цена материала: план / факт',cm0+' / '+cm1+' ₽/кг')}${row('Фактический выпуск',q1+' шт.')}</table>Знак отклонений (<b>Факт − План</b>): (+) перерасход, (−) экономия.`,
   steps:[
    {q:'План производства ГП (шт.)',a:prod,rows:['План продаж ГП','Запас ГП на начало / конец'],h:'Продажи + желаемый запас на конец − имеющийся запас на начало.',why:`${s} + ${gEnd} − ${gBeg} = ${prod} шт.`},
    {q:'Закупка материалов по плану (кг)',a:buy,rows:['Норма материала: план / факт','Запас мат.: начало / конец'],h:'Сначала потребность = Производство × плановая норма. Затем + Запас мат. на конец − Запас мат. на начало.',why:`потребность ${prod}×${um0}=${fm(need)} кг; закупка = ${fm(need)} + ${mEnd} − ${mBeg} = ${fm(buy)} кг`},
-   {q:'Отклонение за счет объема ΔQ (₽)',a:dQ,tol:5,rows:['Фактический выпуск'],h:'Метод цепных подстановок (экономия = План − Факт): (Qп − Qф) × umп × cmп.',why:`(${prod} − ${q1}) × ${um0} × ${cm0} = ${fm(dQ)} ₽`},
-   {q:'Отклонение за счет норм расхода Δum (₽)',a:dUm,tol:5,rows:['Норма материала: план / факт'],h:'Фиксируем фактический выпуск Qф и плановую цену cmп: Qф × (umп − umф) × cmп.',why:`${q1} × (${um0} − ${um1}) × ${cm0} = ${fm(dUm)} ₽`},
-   {q:'Отклонение за счет цены Δcm (₽)',a:dCm,tol:5,rows:['Цена материала: план / факт'],h:'Фиксируем фактические Qф и umф: Qф × umф × (cmп − cmф).',why:`${q1} × ${um1} × (${cm0} − ${cm1}) = ${fm(dCm)} ₽`},
-   {q:'Совокупное отклонение (План − Факт)',a:dTot,tol:5,rows:[],h:'Сумма ΔQ + Δum + Δcm, либо План_MC − Факт_MC.',why:`${fm(mc0)} − ${fm(mc1)} = ${fm(dTot)} ₽`}]}}}
+   {q:'Отклонение за счет объема ΔQ (₽, Факт − План)',a:dQ,tol:5,rows:['Фактический выпуск'],h:'Формула (Факт − План): (Qф − Qп) × umп × cmп. Плюс — перерасход, минус — экономия.',why:`(${q1} − ${prod}) × ${um0} × ${cm0} = ${fm(dQ)} ₽`},
+   {q:'Отклонение за счет норм расхода Δum (₽, Факт − План)',a:dUm,tol:5,rows:['Норма материала: план / факт'],h:'Фиксируем фактический выпуск Qф и плановую цену cmп: Qф × (umф − umп) × cmп.',why:`${q1} × (${um1} − ${um0}) × ${cm0} = ${fm(dUm)} ₽`},
+   {q:'Отклонение за счет цены Δcm (₽, Факт − План)',a:dCm,tol:5,rows:['Цена материала: план / факт'],h:'Фиксируем фактические Qф и umф: Qф × umф × (cmф − cmп).',why:`${q1} × ${um1} × (${cm1} − ${cm0}) = ${fm(dCm)} ₽`},
+   {q:'Совокупное отклонение (Факт − План)',a:dTot,tol:5,rows:[],h:'Сумма ΔQ + Δum + Δcm, либо Факт_MC − План_MC.',why:`${fm(mc1)} − ${fm(mc0)} = ${fm(dTot)} ₽`}]}}},
+{id:'k13',name:'Косвенный ОДДС (Cash Bridge)',sub:'корректировка ЧП, WC, FCF',m:2,
+ logic:['В косвенном методе начинаем с <b>чистой прибыли (ЧП)</b> и возвращаем неденежную <b>амортизацию</b> (+).','Изменения оборотного капитала (WC): рост ДЗ и запасов <b>отнимает</b> деньги (−ΔДЗ, −ΔЗап), рост кредиторки <b>прибавляет</b> деньги (+ΔКЗ).','<b>CFO</b> = ЧП + Амортизация − ΔДЗ − ΔЗапасы + ΔКЗ. <b>FCF</b> = CFO − CapEx.'],
+ gen(){
+  const np=R(400,1200,20), dep=R(80,260,10), dAr=R(-80,180,10), dInv=R(-60,150,10), dAp=R(-50,140,10), capex=R(120,450,10);
+  const preWc=np+dep, wcAdj=-dAr-dInv+dAp, cfo=preWc+wcAdj, fcf=cfo-capex;
+  return {cond:`<b>Переход от чистой прибыли к ОДДС, тыс. ₽</b><table>${row('Чистая прибыль (ОФР)',fm(np))}${row('Начисленная амортизация',fm(dep))}${row('Изменение дебиторской задолженности (ΔДЗ)',(dAr>=0?'+':'')+fm(dAr))}${row('Изменение запасов (ΔЗапасы)',(dInv>=0?'+':'')+fm(dInv))}${row('Изменение кредиторской задолженности (ΔКЗ)',(dAp>=0?'+':'')+fm(dAp))}${row('Покупка оборудования (CapEx)',fm(capex))}</table>Знаки Δ указаны как (Конец − Начало).`,
+  steps:[
+   {q:'Денежный поток до изменения оборотного капитала',a:preWc,rows:['Чистая прибыль (ОФР)','Начисленная амортизация'],h:'Чистая прибыль + неденежная амортизация.',why:`${fm(np)} + ${fm(dep)} = ${fm(preWc)}`},
+   {q:'Суммарная корректировка на оборотный капитал (ΔWC)',a:wcAdj,rows:['Изменение дебиторской задолженности (ΔДЗ)','Изменение запасов (ΔЗапасы)','Изменение кредиторской задолженности (ΔКЗ)'],h:'Рост ДЗ и запасов — со знаком (−), рост кредиторки — со знаком (+): −ΔДЗ − ΔЗапасы + ΔКЗ.',why:`−(${dAr}) − (${dInv}) + (${dAp}) = ${fm(wcAdj)}`},
+   {q:'Сальдо текущей деятельности (CFO)',a:cfo,rows:[],h:'Поток до оборотного капитала + корректировка на оборотный капитал.',why:`${fm(preWc)} + (${fm(wcAdj)}) = ${fm(cfo)}`},
+   {q:'Свободный денежный поток после CapEx (FCF)',a:fcf,rows:['Покупка оборудования (CapEx)'],h:'Из операционного потока CFO вычитаем инвестиции в ОС (CapEx).',why:`${fm(cfo)} − ${fm(capex)} = ${fm(fcf)}`}]}}},
+{id:'k14',name:'Коэффициенты БФО',sub:'ликвидность и автономия',m:2,
+ logic:['<b>Оборотные активы (ОА)</b> = А1 + А2 + А3. <b>Краткосрочные обязательства (КО)</b> = П1 + П2.','<b>Абсолютная ликвидность</b> = А1 / КО. <b>Быстрая (срочная)</b> = (А1 + А2) / КО. <b>Текущая</b> = (А1 + А2 + А3) / КО.','<b>Автономия</b> = П4 (Собственный капитал) / Валюта баланса (все активы).'],
+ gen(){
+  const p1=R(120,300,20), p2=R(80,220,20), ko=p1+p2;
+  const kAbs=pick([0.2,0.25,0.3,0.4,0.5]), a1=Math.round(ko*kAbs);
+  const kFast=kAbs+pick([0.5,0.6,0.7,0.8]), a2=Math.round(ko*kFast)-a1;
+  const kCur=kFast+pick([0.4,0.5,0.6,0.8]), a3=Math.round(ko*kCur)-a1-a2;
+  const oa=a1+a2+a3, a4=R(400,1200,50), total=oa+a4;
+  const p3=R(100,400,50), p4=total-ko-p3;
+  const auto=Math.round((p4/total)*1000)/1000;
+  return {cond:`<b>Аналитический баланс, тыс. ₽</b><table>${row('А1 (Деньги и краткосрочные ФВ)',fm(a1))}${row('А2 (Краткосрочная ДЗ)',fm(a2))}${row('А3 (Запасы)',fm(a3))}${row('А4 (Внеоборотные активы)',fm(a4))}${row('П1 + П2 (Краткосрочные обязательства)',fm(ko))}${row('П3 (Долгосрочные обязательства)',fm(p3))}${row('П4 (Собственный капитал)',fm(p4))}</table>Округляй коэффициенты до 2 знаков.`,
+  steps:[
+   {q:'Оборотные активы (ОА = А1 + А2 + А3)',a:oa,rows:['А1 (Деньги и краткосрочные ФВ)','А2 (Краткосрочная ДЗ)','А3 (Запасы)'],h:'Сумма первых трех групп ликвидности активов.',why:`${fm(a1)} + ${fm(a2)} + ${fm(a3)} = ${fm(oa)}`},
+   {q:'Коэффициент абсолютной ликвидности (А1 / КО)',a:Math.round((a1/ko)*100)/100,tol:0.02,rows:['А1 (Деньги и краткосрочные ФВ)','П1 + П2 (Краткосрочные обязательства)'],h:'Делим абсолютно ликвидные активы А1 на П1 + П2.',why:`${fm(a1)} / ${fm(ko)} = ${Math.round((a1/ko)*100)/100}`},
+   {q:'Коэффициент быстрой ликвидности ((А1 + А2) / КО)',a:Math.round(((a1+a2)/ko)*100)/100,tol:0.02,rows:['А2 (Краткосрочная ДЗ)'],h:'К А1 прибавляем дебиторку А2 и делим на КО.',why:`(${fm(a1)} + ${fm(a2)}) / ${fm(ko)} = ${Math.round(((a1+a2)/ko)*100)/100}`},
+   {q:'Коэффициент текущей ликвидности (ОА / КО)',a:Math.round((oa/ko)*100)/100,tol:0.02,rows:[],h:'Все оборотные активы ОА делим на КО (П1 + П2).',why:`${fm(oa)} / ${fm(ko)} = ${Math.round((oa/ko)*100)/100}`},
+   {q:'Коэффициент автономии (П4 / Валюта баланса)',a:Math.round(auto*100)/100,tol:0.02,rows:['А4 (Внеоборотные активы)','П4 (Собственный капитал)'],h:'Собственный капитал П4 делим на сумму всех активов (А1 + А2 + А3 + А4).',why:`${fm(p4)} / ${fm(total)} = ${Math.round(auto*100)/100}`}]}}},
+{id:'k15',name:'Директ vs Абсорпшен-костинг',sub:'себестоимость, запасы, Δприбыли',m:2,
+ logic:['В <b>Директ-костинге</b> в себестоимость ед. идут только переменные затраты (VCуд), а все постоянные ОПР сразу уходят в ОФР.','В <b>Абсорпшен-костинге</b> постоянные ОПР распределяются на выпуск (Ставка_ОПР = Пост.ОПР / Выпуск) и «застревают» в непроданных запасах.','<b>Разница прибыли</b> (Прибыль_Абс − Прибыль_Дир) = Ставка_пост_ОПР × (Выпуск − Продажи).'],
+ gen(){
+  const p=R(1200,2400,100), vc=R(400,900,50), qProd=pick([400,500,600,800,1000]);
+  const fRate=pick([100,150,200,250,300]), fcOpr=qProd*fRate, fcOpex=R(40,120,10)*1000;
+  const qSold=qProd-pick([50,100,150,200]), invQty=qProd-qSold;
+  const unitAbs=vc+fRate, invAbs=invQty*unitAbs, profDir=qSold*(p-vc)-fcOpr-fcOpex, delta=fRate*invQty, profAbs=profDir+delta;
+  return {cond:`<b>Первый год работы цеха (остаток ГП на начало = 0)</b><table>${row('Цена продажи (P)',fm(p)+' ₽')}${row('Переменные производственные на ед. (VCуд)',fm(vc)+' ₽')}${row('Постоянные ОПР цеха за период',fm(fcOpr)+' ₽')}${row('Постоянные коммерческие и упр. расходы',fm(fcOpex)+' ₽')}${row('Выпуск / Продажи за период',qProd+' / '+qSold+' шт.')}</table>`,
+  steps:[
+   {q:'Ставка постоянных ОПР на 1 шт. (₽)',a:fRate,rows:['Постоянные ОПР цеха за период','Выпуск / Продажи за период'],h:'Постоянные ОПР цеха делим на фактический выпуск.',why:`${fm(fcOpr)} / ${qProd} = ${fm(fRate)} ₽/шт.`},
+   {q:'Производственная с/с 1 шт. по Абсорпшен-костингу (₽)',a:unitAbs,rows:['Переменные производственные на ед. (VCуд)'],h:'Переменные затраты VCуд + ставка постоянных ОПР на штуку.',why:`${fm(vc)} + ${fm(fRate)} = ${fm(unitAbs)} ₽/шт.`},
+   {q:'Стоимость остатка ГП по Абсорпшен-костингу (₽)',a:invAbs,rows:['Выпуск / Продажи за период'],h:'Непроданные штуки (Выпуск − Продажи) умножаем на полную производственную с/с 1 шт.',why:`(${qProd} − ${qSold} = ${invQty} шт.) × ${fm(unitAbs)} = ${fm(invAbs)} ₽`},
+   {q:'Операционная прибыль по Директ-костингу (₽)',a:profDir,rows:['Цена продажи (P)','Постоянные коммерческие и упр. расходы'],h:'Выручка − переменные на проданное − все постоянные ОПР − коммерч./упр. расходы.',why:`${qSold} × (${fm(p)} − ${fm(vc)}) − ${fm(fcOpr)} − ${fm(fcOpex)} = ${fm(profDir)} ₽`},
+   {q:'На сколько прибыль по Абсорпшен выше (ΔПрибыли, ₽)?',a:delta,rows:[],h:'Ставка постоянных ОПР × прирост запасов (Выпуск − Продажи). Вся эта сумма ушла в активы баланса.',why:`${fm(fRate)} × ${invQty} = ${fm(delta)} ₽ (Прибыль_Абс = ${fm(profAbs)} ₽)`}]}}}
 );
 
+
+/* ===================== СОСТОЯНИЕ И ДВИЖОК ===================== */
 const ICON={
  theory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>',
- tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/></svg>',
+ tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/></svg>',
  judge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 20h14M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0zM6 8h12"/></svg>',
  hit:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
  star:c=>`<svg viewBox="0 0 24 24" fill="${c}"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>`,
@@ -604,76 +1293,201 @@ const ICON={
  bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  fire:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.8 2-5 0 2 1 3 2 3 0-3 1-6 1-8z"/></svg>'
 };
+
+const MAX_STARS=(THEORY.length+TASKS.length+JUDGE.length)*3;
+window.FINUCH_PROKACHKA_META={maxStars:MAX_STARS,theoryCount:THEORY.length,tasksCount:TASKS.length,judgeCount:JUDGE.length};
+
 let S={xp:0,best:{},path:'theory'};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('fp-v1')||'{}'))}catch(e){}
+if(S.best && S.best['theory:hit']!=null && S.best['theory:core12']==null){
+ S.best['theory:core12']=S.best['theory:hit'];
+ delete S.best['theory:hit'];
+ try{localStorage.setItem('fp-v1',JSON.stringify(S))}catch(e){}
+}
+if(S.best && S.best['theory:t3']!=null && S.best['theory:m2_t3']==null && !S._m2t3){
+ S.best['theory:m2_t3']=S.best['theory:t3']; S._m2t3=1;
+ try{localStorage.setItem('fp-v1',JSON.stringify(S))}catch(e){}
+}
 const save=()=>{try{localStorage.setItem('fp-v1',JSON.stringify(S));window.dispatchEvent(new Event('finuch:progress'))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9%]+/g,' ').trim();
+const norm=s=>String(s).toLowerCase().replace(/\u0451/g,'е').replace(/[^a-zа-я0-9%]+/g,' ').trim();
+
+let focusTopicId='';
+let pendingTopicScroll=false;
+const TOPIC_ALIAS={'hit':'core12','1':'t1','2.1':'t21','2.2':'t22','2.3':'t23a','3':'m2_t3','4':'t4','5':'t5','6':'t6','7':'t7','m2-t3':'m2_t3','m2-t4':'t4','m2-t5':'t5','m2-t6':'t6','m2-t7':'t7'};
+function resolveTopicId(raw){
+ const v=String(raw||'').trim().toLowerCase();
+ return TOPIC_ALIAS[v]||v;
+}
+function findNodePath(id){
+ if(!id)return null;
+ if(THEORY.some(x=>x.id===id))return 'theory';
+ if(TASKS.some(x=>x.id===id))return 'tasks';
+ if(JUDGE.some(x=>x.id===id))return 'judge';
+ return null;
+}
+function applyRoute(shouldScroll){
+ const h=String(location.hash||'').replace(/^#/,'').toLowerCase();
+ const explicitTab=(h==='theory'||h==='tasks'||h==='judge')?h:'';
+ if(explicitTab)S.path=explicitTab;
+ let rawTopic='';
+ try{rawTopic=new URLSearchParams(location.search||'').get('topic')||'';}catch(e){}
+ const tId=resolveTopicId(rawTopic||(!explicitTab?h:''));
+ focusTopicId='';
+ if(tId){
+  const curHas=levels(S.path).some(x=>x.id===tId);
+  const owner=curHas?S.path:findNodePath(tId);
+  if(owner){
+   if(!explicitTab)S.path=owner;
+   if(S.path===owner){focusTopicId=tId;pendingTopicScroll=Boolean(shouldScroll);}
+  }
+ }
+ if(['theory','tasks','judge'].indexOf(S.path)<0)S.path='theory';
+}
+applyRoute(true);
 
 function levels(p){return p==='theory'?THEORY:p==='tasks'?TASKS:JUDGE}
+function nextTargetIdx(p){
+ const L=levels(p);
+ for(let i=0;i<L.length;i++){if((S.best[p+':'+L[i].id]||0)<3)return i}
+ return 0;
+}
+window.FinuchProkachka={
+ startNext:function(){
+  const p=S.path||'theory';
+  start(p,nextTargetIdx(p));
+ }
+};
+
 function renderHome(){
- $('#xp').textContent=S.xp; $('#stars').textContent=Object.values(S.best).reduce((a,b)=>a+b,0);
+ const totalStars=Object.values(S.best).reduce((a,b)=>a+Number(b||0),0);
+ const pct=MAX_STARS?Math.min(100,Math.round(totalStars/MAX_STARS*100)):0;
+ $('#xp').textContent=S.xp;
+ $('#stars').textContent=totalStars+' / '+MAX_STARS;
+ const fill=$('#pk-prog-fill');
+ if(fill)fill.style.width=pct+'%';
+ $('#tab-theory-sub').textContent=THEORY.length+' тем · '+(THEORY.length*3)+' зв.';
+ $('#tab-tasks-sub').textContent=TASKS.length+' задач · '+(TASKS.length*3)+' зв.';
+ $('#tab-judge-sub').textContent=JUDGE.length+' кейсов · '+(JUDGE.length*3)+' зв.';
+
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===S.path));
  const p=S.path,L=levels(p);
- const head={theory:['Теория','Контрольные вопросы, формулы и проводки по всем 7 темам курса ФиУУ.','Темы 1–7'],
-  tasks:['Задачи','Процедурные генераторы тем 1–7: ОФР, амортизация, проводки, ОПР, CVP и бюджеты.','Темы 1–7'],
-  judge:['Суждения','К каждой задаче. Схема: правило → почему нельзя → как правильно.','13 кейсов']}[p];
- const xs=[0,54,82,54,0,-54,-82,-54];
- let h=`<div class="unit"><div><b>${head[0]}</b><span>${head[1]}</span></div><span class="pts">${head[2]}</span></div><div class="path">`;
- L.forEach((l,i)=>{const st=S.best[p+':'+l.id]||0;
-  h+=`<button class="node ${st?'done':''} ${l.hit?'hit':''}" style="transform:translateX(${xs[i%8]}px);margin-inline:auto" data-l="${i}">
-   <span class="bt">${l.hit?ICON.hit:ICON[p]}</span>
-   <span class="st">${[1,2,3].map(k=>ICON.star(k<=st?'#e0a24b':'var(--lock)')).join('')}</span>
-   <span class="lb">${esc(l.name)}<br><small style="font-weight:600;color:var(--muted)">${esc(l.sub|| (l.ex?l.ex.length+' заданий':''))}</small></span></button>`});
- h+=`</div><p class="nodes-hint">Золотые узлы — темы повышенного внимания для КР и итогового экзамена.</p><button class="reset" id="reset">Сбросить прогресс</button>`;
+ const unitStars=L.reduce((acc,l)=>acc+(S.best[p+':'+l.id]||0),0), unitMax=L.length*3;
+ const head={
+  theory:['Теория · Темы 1–7','Определения, ФСБУ, БФО/ОДДС, ESG, затраты, CVP и бюджеты.','unit-theory'],
+  tasks:['Задачи · 15 генераторов','Свежие числа на каждый запуск: от баланса и НДС 22% до косвенного ОДДС и Директ-костинга.','unit-tasks'],
+  judge:['Суждения · 17 кейсов','Разбор ситуаций по схеме: правило → искажение отчетности → как правильно.','unit-judge']
+ }[p];
+ const nextIdx=nextTargetIdx(p);
+ const crowHtml=(window.FinuchCrow)?window.FinuchCrow.svg('neutral',60,{facing:'right'}):'';
+ const xs=[0,48,74,48,0,-48,-74,-48];
+ let h=`<div class="unit ${head[2]}"><div class="unit-crow">${crowHtml}</div><div class="unit-txt"><b>${head[0]}</b><span>${head[1]}</span></div><div class="unit-actions"><span class="pts">${unitStars} / ${unitMax} зв.</span></div></div><div class="path">`;
+ let m2Shown=false;
+ L.forEach((l,i)=>{
+  if(l.m===2 && !m2Shown){
+   m2Shown=true;
+   h+=`<div class="path-sep"><span>Модуль 2 · Анализ БФО, ОПР, CVP и бюджеты</span></div>`;
+  }else if(i===0 && p==='theory'){
+   h+=`<div class="path-sep"><span>Модуль 1 · Базовый учет и КР</span></div>`;
+  }
+  const st=S.best[p+':'+l.id]||0;
+  const isNext=(i===nextIdx && st<3);
+  const isTopic=(focusTopicId && l.id===focusTopicId);
+  h+=`<button type="button" class="node ${st?'done':''} ${l.m===2?'m2':''} ${isNext?'next-target':''} ${isTopic?'topic-focus':''}" style="transform:translateX(${xs[i%8]}px);margin-inline:auto" data-l="${i}" data-id="${esc(l.id)}">
+   <span class="bt">${ICON[p]}</span>
+   <span class="st">${[1,2,3].map(k=>ICON.star(k<=st?'#FFC800':'var(--lock)')).join('')}</span>
+   <span class="lb">${esc(l.name)}<small>${esc(l.sub||(l.ex?l.ex.length+' заданий':''))}</small></span></button>`;
+ });
+ h+=`</div><div class="pk-foot-actions"><p class="nodes-hint">Пройди каждый узел на 3 звезды: синие — Модуль 1, фиолетовые — Модуль 2, зеленые — пройденные.</p><button type="button" class="reset" id="reset">Сбросить прогресс</button></div>`;
  $('#home').innerHTML=h;
  $('#home').querySelectorAll('.node').forEach(n=>n.onclick=()=>start(p,+n.dataset.l));
- $('#reset').onclick=()=>{if($('#reset').dataset.c){S={xp:0,best:{},path:S.path};save();renderHome()}else{$('#reset').dataset.c=1;$('#reset').textContent='Нажми еще раз, чтобы сбросить'}};
+ $('#continue-btn').onclick=()=>start(p,nextIdx);
+ $('#reset').onclick=()=>{if($('#reset').dataset.c){S={xp:0,best:{},path:S.path,_m2t3:1};save();renderHome()}else{$('#reset').dataset.c=1;$('#reset').textContent='Нажми еще раз, чтобы сбросить'}};
+ if(pendingTopicScroll && focusTopicId){
+  pendingTopicScroll=false;
+  const targetBtn=$('#home').querySelector('.node.topic-focus');
+  if(targetBtn){
+   const redMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   setTimeout(()=>targetBtn.scrollIntoView({behavior:redMotion?'auto':'smooth',block:'center'}),40);
+  }
+ }
 }
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.path=b.dataset.p;save();renderHome();scrollTo(0,0)});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+ S.path=b.dataset.p;
+ focusTopicId='';
+ save();
+ try{
+  if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#'+S.path);
+  else location.hash='#'+S.path;
+ }catch(e){}
+ renderHome();
+ scrollTo(0,0);
+});
+window.addEventListener('hashchange',()=>{applyRoute(true);save();renderHome();});
 
 /* ===================== УРОК ===================== */
 let Q=[],qi=0,L=null,LP='',combo=0,right=0,total=0,wrongs=[],retried=new Set(),checked=false,cur=null,cond='',gained=0;
 function start(p,i){
  LP=p;L=levels(p)[i];combo=0;right=0;total=0;wrongs=[];retried=new Set();gained=0;cond='';
- if(p==='theory'){Q=[{t:'i',q:'Сначала коротко: что нужно знать',logic:L.learn}].concat(shuffle(L.ex).map(e=>({...e})))}
- else if(p==='tasks'){const g=L.gen();cond=g.cond;Q=[{t:'i',q:'Как думать в этой задаче',logic:L.logic}].concat(g.steps.map(s=>({t:'n',...s})))}
- else{Q=[{t:'i',q:'Как отвечать на суждение',logic:JUDGE_LOGIC},{t:'c',q:L.q,o:L.o,a:L.a,why:'Сильный ответ называет правило, объясняет вред и предлагает, как правильно. Эмоции и «так не принято» баллов не дают.',kind:'Выбери лучший ответ'},{t:'o',q:'Собери ответ по схеме',it:L.st,why:'Правило → почему нельзя → как правильно. 3–5 предложений.',kind:'Собери ответ'}]}
- qi=0;$('#go').onclick=()=>checked?next():check();$('#lesson').hidden=false;document.body.style.overflow='hidden';show();
+ if(p==='theory'){Q=[{t:'i',q:'Короткая опора перед вопросами',logic:L.learn}].concat(shuffle(L.ex).map(e=>({...e})))}
+ else if(p==='tasks'){const g=L.gen();cond=g.cond;Q=[{t:'i',q:'Алгоритм решения',logic:L.logic}].concat(g.steps.map(s=>({t:'n',...s})))}
+ else{Q=[{t:'i',q:'Схема сильного ответа на суждение',logic:JUDGE_LOGIC},{t:'c',q:L.q,o:L.o,a:L.a,why:'Сильный ответ называет правило, объясняет искажение и предлагает верную запись.',kind:'Выбери лучший ответ'},{t:'o',q:'Собери ответ по схеме',it:L.st,why:'Правило → почему нельзя → как правильно.',kind:'Собери ответ'}]}
+ qi=0;$('#go').onclick=()=>checked?next():check();
+ $('#lesson').hidden=false;
+ document.body.style.overflow='hidden';
+ document.body.classList.add('focus');
+ if(window.FinuchShell&&window.FinuchShell.setFocus)window.FinuchShell.setFocus(true);
+ show();
 }
-function close(){$('#lesson').hidden=true;document.body.style.overflow='';renderHome()}
+function close(){
+ $('#lesson').hidden=true;
+ document.body.style.overflow='';
+ document.body.classList.remove('focus');
+ if(window.FinuchShell&&window.FinuchShell.setFocus)window.FinuchShell.setFocus(false);
+ renderHome();
+}
 $('#close').onclick=close;
 function setBar(){$('#prog').style.width=(qi/Q.length*100)+'%';$('#combo').innerHTML=combo>=2?ICON.fire+combo:''}
 const KIND={i:'Сначала разберись',c:'Выбери верное',w:'Впиши ответ',s:'Разложи по группам',o:'Расставь по порядку',f:'Заполни пропуски',n:'Посчитай'};
+
+function crowTalk(mood,text){
+ return window.FinuchCrow?window.FinuchCrow.bubble(mood,text,58):'';
+}
+
 function show(){
  checked=false;cur=Q[qi];setBar();
  const f=$('#foot');f.className='foot';$('#go').textContent='Проверить';$('#go').disabled=true;
  const st=$('#stage');let h='';
  if(cond)h+=`<div class="cond"><span class="new">новые цифры</span><br>${cond}</div>`;
  $('#idk').hidden=cur.t==='i';
+ const crowMood=retried.has(cur)?'oops':'neutral';
+ const crowMsg=cur.t==='i'?'Пробегись по опорной схеме — дальше будет легче.':(retried.has(cur)?'Попробуем этот шаг еще раз спокойно!':'Сфокусируйся на норме 2026 года и проверь единицы.');
+ h+=crowTalk(crowMood,crowMsg);
  h+=`<p class="kind">${cur.kind||KIND[cur.t]}${retried.has(cur)?' · повтор':''}</p><h2 class="q">${esc(cur.q)}</h2>`;
  if(cur.t==='c'){const ord=shuffle(cur.o.map((o,i)=>i));cur._ord=ord;
-  h+=`<div class="opts">${ord.map(i=>`<button class="opt" data-i="${i}" aria-pressed="false">${esc(cur.o[i])}</button>`).join('')}</div>`}
+  h+=`<div class="opts">${ord.map((i,idx)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="false"><span class="opt-k">${idx+1}</span><span>${esc(cur.o[i])}</span></button>`).join('')}</div>`}
  else if(cur.t==='i'){h+=`<ol class="logic">${cur.logic.map(x=>`<li>${x}</li>`).join('')}</ol>`}
- else if(cur.t==='w'||cur.t==='n'){h+=`<input class="inp" id="inp" autocomplete="off" ${cur.t==='n'?'inputmode="decimal" placeholder="Число"':'placeholder="Ответ"'}>`+(cur.t==='n'?'<p class="unitlbl">Пробелы можно не ставить, дробь — через запятую.</p>':'')}
+ else if(cur.t==='w'||cur.t==='n'){h+=`<input class="inp" id="inp" autocomplete="off" ${cur.t==='n'?'inputmode="decimal" placeholder="Введи число"':'placeholder="Впиши ответ"'}>`+(cur.t==='n'?'<p class="unitlbl">Пробелы можно не ставить, дробь — через запятую или точку.</p>':'')}
  else if(cur.t==='s'){cur._pl={};const it=shuffle(cur.it.map((x,i)=>i));
-  h+=`<div class="pool chips" id="pool">${it.map(i=>`<button class="chip" data-i="${i}">${esc(cur.it[i][0])}</button>`).join('')}</div><div class="buckets">${cur.g.map((g,k)=>`<button class="bk" data-g="${k}"><h4>${esc(g)}<span id="c${k}"></span></h4><div class="chips" id="b${k}"></div></button>`).join('')}</div>`}
+  h+=`<div class="pool chips" id="pool">${it.map(i=>`<button type="button" class="chip" data-i="${i}">${esc(cur.it[i][0])}</button>`).join('')}</div><div class="buckets">${cur.g.map((g,k)=>`<button type="button" class="bk" data-g="${k}"><h4>${esc(g)}<span id="c${k}"></span></h4><div class="chips" id="b${k}"></div></button>`).join('')}</div>`}
  else if(cur.t==='o'){cur._seq=[];const it=shuffle(cur.it.map((x,i)=>i));
-  h+=`<div class="seq" id="seq"></div><div class="pool col" id="pool">${it.map(i=>`<button class="chip" data-i="${i}">${esc(cur.it[i])}</button>`).join('')}</div>`}
- else if(cur.t==='f'){cur._v=cur.a.map(()=>null);let k=0;
-  h+=`<div class="fill">${esc(cur.text).replace(/\{(\d)\}/g,(m,n)=>`<button class="blank" data-b="${n}">&nbsp;</button>`)}</div><p class="unitlbl" style="margin:-8px 0 14px">Нажми слово — оно встанет в выделенный пропуск. Нажми на пропуск, чтобы выбрать его или убрать слово.</p><div class="chips" id="pool">${shuffle(cur.bank.map((b,i)=>i)).map(i=>`<button class="chip" data-i="${i}">${esc(cur.bank[i])}</button>`).join('')}</div>`}
- if(cur.t!=='i'&&cur.h)h=h.replace('</h2>','</h2>'+`<button class="hintb" id="hint" style="margin:-6px 0 14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Подсказка</button><div class="hintbox" id="hintbox" hidden style="margin:-4px 0 16px">${cur.h}</div>`);
+  h+=`<div class="seq" id="seq"></div><div class="pool col" id="pool">${it.map(i=>`<button type="button" class="chip" data-i="${i}">${esc(cur.it[i])}</button>`).join('')}</div>`}
+ else if(cur.t==='f'){cur._v=cur.a.map(()=>null);
+  h+=`<div class="fill">${esc(cur.text).replace(/\{(\d)\}/g,(m,n)=>`<button type="button" class="blank" data-b="${n}">&nbsp;</button>`)}</div><p class="unitlbl" style="margin:-8px 0 14px">Нажми фишку — она встанет в выделенный пропуск. Нажми на пропуск, чтобы убрать.</p><div class="chips" id="pool">${shuffle(cur.bank.map((b,i)=>i)).map(i=>`<button type="button" class="chip" data-i="${i}">${esc(cur.bank[i])}</button>`).join('')}</div>`}
+ if(cur.t!=='i'&&cur.h){
+  h=h.replace('</h2>','</h2>'+`<button type="button" class="hintb" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Подсказка</button><div class="hintbox" id="hintbox" hidden>${cur.h}</div>`);
+ }
  st.innerHTML='<div>'+h+'</div>';st.scrollTop=0;scrollTo(0,0);$('#lesson').scrollTop=0;bind();
 }
 function ready(v){$('#go').disabled=!v}
 function hl(){if(!cur.rows)return;document.querySelectorAll('.cond tr').forEach(r=>r.classList.toggle('hl',cur.rows.includes(r.dataset.k)))}
 function bind(){
- const st=$('#stage').firstElementChild; // новый контейнер на каждое задание: обработчики не копятся
+ const st=$('#stage').firstElementChild;
  if(cur.t==='c'){st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;st.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cur._sel=+b.dataset.i;ready(true)})}
  if(cur.t==='i'){ready(true);$('#go').textContent=LP==='tasks'?'Понятно, считаем':'Понятно, поехали'}
- if(cur.t==='w'||cur.t==='n'){const i=$('#inp');i.oninput=()=>ready(i.value.trim()!=='');if(cur.t==='w')setTimeout(()=>i.focus({preventScroll:true}),60)}
+ if(cur.t==='w'||cur.t==='n'){const i=$('#inp');i.oninput=()=>ready(i.value.trim()!=='');if(cur.t==='w'||cur.t==='n')setTimeout(()=>i.focus({preventScroll:true}),60)}
  if(st.querySelector('#hint')){st.querySelector('#hint').onclick=()=>{cur._hint=true;st.querySelector('#hintbox').hidden=false;st.querySelector('#hint').hidden=true;hl()}}
  if(cur.t==='s'){let sel=null;
   const arm=on=>st.querySelectorAll('.bk').forEach(b=>b.classList.toggle('armed',on));
@@ -694,7 +1508,7 @@ function bind(){
    if(b){const n=+b.dataset.b;tg=n;if(cur._v[n]!==null){st.querySelector(`#pool .chip[data-i="${cur._v[n]}"]`).classList.remove('ghost');cur._v[n]=null;b.innerHTML='&nbsp;'}mark()}
   })}
 }
-function num(s){s=String(s).replace(/\s| /g,'').replace(',','.').replace(/руб\.?|₽/g,'');let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1)}s=s.replace('−','-');const v=parseFloat(s);return isNaN(v)?null:(neg?-v:v)}
+function num(s){s=String(s).replace(/\s|\u00a0/g,'').replace(',','.').replace(/руб\.?|₽/g,'');let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1)}s=s.replace('−','-');const v=parseFloat(s);return isNaN(v)?null:(neg?-v:v)}
 function check(){
  if(cur.t==='i'){next();return}
  checked=true;$('#idk').hidden=true;hl();const st=$('#stage');let ok=false,ans='';
@@ -705,33 +1519,58 @@ function check(){
  if(cur.t==='o'){const chips=[...st.querySelectorAll('#seq .chip')];let k=0;chips.forEach((c,j)=>{const r=+c.dataset.i===j;c.classList.add(r?'good':'wrong');if(r)k++});ok=k===cur.it.length;if(!ok)ans='Верно: '+cur.it.map((x,i)=>(i+1)+') '+x).join('  ')}
  if(cur.t==='f'){const bl=[...st.querySelectorAll('.blank')];let all=true;cur._v.forEach((v,n)=>{const r=norm(cur.bank[v])===norm(cur.a[n]);all=all&&r;bl.find(b=>+b.dataset.b===n).classList.add(r?'good':'wrong')});ok=all;if(!ok)ans='Верно: '+cur.a.join(' · ')}
  if(cur._idk){ok=false;ans='Верно: '+fullAns(cur);delete cur._idk}
- total++;
- if(ok){right++;combo++;const add=(cur._hint?5:10)+(combo>=3?5:0);gained+=add;S.xp+=add}else{combo=0;if(!retried.has(cur)){retried.add(cur);Q.push(cur);wrongs.push({q:cur.q,a:ans})}}
+  total++;
+  if(ok){right++;combo++;const add=(cur._hint?5:10)+(combo>=3?5:0);gained+=add;S.xp+=add;if(window.FinuchFX){window.FinuchFX.burst(st,12);window.FinuchFX.floatBadge($('#go'),'+'+add+' XP','ok');}}else{combo=0;if(!retried.has(cur)){retried.add(cur);Q.push(cur);wrongs.push({q:cur.q,a:ans})}}
+
+  const crowSlot=st.querySelector('.crow-speech');
+  if(crowSlot&&window.FinuchCrow){
+   crowSlot.outerHTML=window.FinuchCrow.bubble(ok?'happy':'oops',ok?'Точно по нормам! Двигаемся дальше.':'Не беда — разберем ошибку, и вернемся к шагу чуть позже.',60);
+  }
+
  const f=$('#foot');f.className='foot '+(ok?'ok':'bad');
- $('#fbt').innerHTML=(ok?ICON.ok:ICON.bad)+(ok?pick(['Верно!','Точно','Так держать','Есть!']):'Не так');
- $('#fba').textContent=ok&&cur.t!=='n'?'':ans;$('#fbw').textContent=(cur.t==='n'&&!ok&&cur.h?cur.h+' Решение: ':'')+(cur.why||'');
+ $('#fbt').innerHTML=(ok?ICON.ok:ICON.bad)+(ok?pick(['Верно!','Точно!','Так держать!','Отлично!']):'Разберем ошибку');
+ $('#fba').textContent=ok&&cur.t!=='n'?'':ans;
+ $('#fbw').textContent=(cur.t==='n'&&!ok&&cur.h?cur.h+' Решение: ':'')+(cur.why||'');
  $('#go').textContent='Дальше';$('#go').disabled=false;setBar();save();
 }
 function next(){qi++;if(qi>=Q.length)finish();else show()}
 $('#go').onclick=()=>checked?next():check();
 $('#idk').onclick=()=>{if(checked)return;if($('#inp'))$('#inp').value='';cur._idk=true;check()};
 function fullAns(c){if(c.t==='c')return c.o[c.a];if(c.t==='w')return c.a[0];if(c.t==='n')return fm(c.a);if(c.t==='s')return c.g.map((g,k)=>g+': '+c.it.filter(x=>x[1]===k).map(x=>x[0]).join(', ')).join('; ');if(c.t==='o')return c.it.map((x,i)=>(i+1)+') '+x).join('  ');if(c.t==='f')return c.a.join(' · ');return ''}
-document.addEventListener('keydown',e=>{if($('#lesson').hidden)return;if(e.key==='Enter'&&!$('#go').disabled){e.preventDefault();$('#go').click()}if(e.key==='Escape')close()});
+
+document.addEventListener('keydown',e=>{
+ if($('#lesson').hidden)return;
+ if(cur&&cur.t==='c'&&!checked&&/^[1-9]$/.test(e.key)){
+  const idx=Number(e.key)-1;
+  const opts=[...document.querySelectorAll('#stage .opt')];
+  if(opts[idx]){e.preventDefault();opts[idx].click()}
+ }
+ if(e.key==='Enter'&&!$('#go').disabled){e.preventDefault();$('#go').click()}
+ if(e.key==='Escape')close();
+});
+
 function finish(){
  $('#prog').style.width='100%';
- const U=Q.filter(x=>x.t!=='i').length-wrongs.length; // заданий без повторов и без экрана логики
+ const U=Q.filter(x=>x.t!=='i').length-wrongs.length;
  const stars=wrongs.length===0?3:wrongs.length<=Math.max(1,Math.round(U*0.2))?2:1;
  const key=LP+':'+L.id;S.best[key]=Math.max(S.best[key]||0,stars);save();
  $('#foot').className='foot';$('#fb').style.display='';
- $('#stage').innerHTML=`<div class="fin"><div class="dstars">${[1,2,3].map(k=>ICON.star(k<=stars?'#e0a24b':'var(--lock)')).join('')}</div>
-  <h2>${stars===3?'Чисто!':stars===2?'Почти!':'Есть над чем поработать'}</h2>
-  <div class="dgrid"><div><b>+${gained}</b><span>опыт</span></div><div><b>${U-wrongs.length}/${U}</b><span>с первого раза</span></div><div><b>${wrongs.length}</b><span>ошибок</span></div></div>
+ const crowFin=window.FinuchCrow
+  ?(stars>=2&&window.FinuchCrow.pair
+    ?window.FinuchCrow.pair('happy','exam',78,stars===3?'Берешь и делаешь! Все 3 звезды!':'Берешь и делаешь! Почти идеально')
+    :window.FinuchCrow.bubble(stars>=2?'happy':'oops',stars===3?'Идеальное прохождение узла — три звезды!':stars===2?'Хороший результат! Еще один заход — и будут все 3 звезды.':'Повтори логику и забери все 3 звезды!',64))
+  :'';
+ $('#stage').innerHTML=`<div class="fin">${crowFin}<div class="dstars">${[1,2,3].map(k=>ICON.star(k<=stars?'#FFC800':'var(--lock)')).join('')}</div>
+  <h2>${stars===3?'Чисто!':stars===2?'Почти идеально!':'Есть над чем поработать'}</h2>
+  <div class="dgrid"><div><b>+${gained}</b><span>опыт XP</span></div><div><b>${U-wrongs.length}/${U}</b><span>с 1-го раза</span></div><div><b>${wrongs.length}</b><span>ошибок</span></div></div>
   ${wrongs.length?`<div class="wlist">${wrongs.map(w=>`<div><b>${esc(w.q)}</b>${esc(w.a)}</div>`).join('')}</div>`:''}
-  ${LP==='tasks'?'<p style="color:var(--muted);font-weight:600;margin:0">Запусти еще раз — цифры будут другие.</p>':''}</div>`;
- $('#go').textContent=LP==='tasks'?'Еще раз с новыми цифрами':'К уровням';$('#go').disabled=false;
+  ${LP==='tasks'?'<p style="color:var(--muted);font-weight:700;margin:0">Запусти еще раз — генератор даст новые числа.</p>':''}</div>`;
+ if(window.FinuchFX && stars>=2){ const stEl=document.querySelector('#stage .dstars'); if(stEl) window.FinuchFX.burst(stEl, 18); }
+ $('#go').textContent=LP==='tasks'?'Еще раз с новыми цифрами':'К карте пути';$('#go').disabled=false;
  $('#go').onclick=()=>{if(LP==='tasks')start(LP,levels(LP).indexOf(L));else close()};
 }
 renderHome();
-</script>
+
+  </script>
 </body>
 </html>

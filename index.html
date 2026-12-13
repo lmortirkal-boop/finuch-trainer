@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <title>ФиУУ: курс 1–7, задачи и экзамен</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23203878'/%3E%3Cpath d='M5 9h14M10 9v10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>ФиУУ · ВШЭ — Курс 1–7 и экзамен</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230F2D69'/%3E%3Cpath fill='%23FFF' d='M27.3 15.6c0 2.6-1.9 3.6-2.9 3.8v.1c1 .1 3.7 1.3 3.7 4.7 0 2.9-2.2 5.4-5.9 5.4h-8.5V10.4h7.9c3.7 0 5.7 2.2 5.7 5.2ZM16 12.1v15.8h5.7c2.4 0 3.7-1.6 3.7-3.9 0-2.5-1.5-3.7-3.6-3.7h-2.9v-1.8h2.6c1.9 0 3.1-1.2 3.1-3.2 0-1.9-1.2-3.2-3.4-3.2H16Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,700&family=JetBrains+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="assets/theme.css">
   <style>
 /* Визуальная система унаследована из презентации консультации (кофейня «Утро»): темно-синий + сине-лавандовый,
@@ -40,13 +40,13 @@ nav.bar .in{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-wi
 @media (min-width:700px){nav.bar .in{flex-wrap:wrap;overflow:visible;max-width:1120px;justify-content:center}}
 @media (max-width:699px){nav.bar .in{scrollbar-width:thin;scroll-snap-type:x proximity}nav.bar .in::-webkit-scrollbar{display:block;height:3px}nav.bar .in::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}}
 nav.bar .in::-webkit-scrollbar{display:none}
-nav.bar a{flex:none;text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
+nav.bar a{flex:none;text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:11px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
 nav.bar a:hover{border-color:var(--accent-2)}
 nav.bar a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 main{padding-block:12px 80px}
 section.theme{padding-top:48px;scroll-margin-top:var(--navh,64px);display:grid;gap:22px}
-.theme-head{display:grid;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.theme-head{display:grid;gap:6px;padding-bottom:12px;border-bottom:3px solid var(--accent)}
 .theme-head p{margin:0;color:var(--muted)}
 
 /* «что нужно знать» — набор блоков со схемами */
@@ -111,7 +111,7 @@ section.theme{padding-top:48px;scroll-margin-top:var(--navh,64px);display:grid;g
 .tl-row span{display:block;font-weight:500;color:var(--muted)}
 .tl-cell{display:grid;gap:5px;align-content:start;padding:6px;border-radius:8px}
 .tl-cell.on{background:var(--accent-soft)}
-.chip{font-size:.76rem;font-weight:600;padding:4px 8px;border-radius:8px;background:var(--paper);border:1.5px solid var(--line);line-height:1.25}
+.chip{font-size:.76rem;font-weight:600;padding:4px 8px;border-radius:11px;background:var(--paper);border:1.5px solid var(--line);line-height:1.25}
 .chip.p{border-color:var(--pos)} .chip.m{border-color:var(--neg)}
 .tl-res{font-size:.8rem;font-weight:800;padding:4px 8px}
 
@@ -153,7 +153,7 @@ code.inl{font-family:var(--f-mono);font-size:.88em;background:var(--calc);border
 .note{font-size:.88rem;color:var(--muted);margin:0}
 .back{font-size:.84rem;justify-self:start}
 
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:.88rem}
 th,td{padding:7px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--calc)}
@@ -208,7 +208,7 @@ svg .tai{fill:var(--accent-ink)} svg .fa2{fill:var(--accent-2)}
 footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-/* КР 19–20.10, теория, суждение (добавлено 21.10) */
+/* Теория и управленческое суждение */
 .kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
 .kr-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
 .kr-card b{display:block;color:var(--accent);margin-bottom:6px}
@@ -229,150 +229,226 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
 .j-tbl td{font-size:.86rem;vertical-align:top}
 
 .qa-index{display:flex;flex-wrap:wrap;gap:8px}
-.qa-index a{display:inline-flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600}
+.qa-index a{display:inline-flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:6px 12px;font-size:.84rem;font-weight:600}
 .qa-index a small{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 .qa-index a.hitl{border-color:var(--rule);color:var(--rule)}
 .qa-topic{scroll-margin-top:calc(var(--navh,64px) + 8px)}
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--accent);display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--accent);display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(27,36,64,.35);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.on{opacity:1;pointer-events:auto}
 .totop svg{width:18px;height:18px}
 
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rule,:root:not([data-theme="light"]) .method{color:#f5f7ff}}:root[data-theme="dark"] .rule,:root[data-theme="dark"] .method{color:#f5f7ff}
+
+/* Guidebook Overrides */
+.col { max-width: 800px; margin: 0 auto; min-width: 0; }
+.gutter { padding-left: clamp(14px, 3vw, 24px); padding-right: clamp(14px, 3vw, 24px); }
+header.top { padding-block: 18px 10px; }
+h1 {
+  font-family: var(--f-display);
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--ink-h);
+}
+h1 span { color: var(--hse); }
+h2 {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.8vw, 25px);
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: var(--ink-h);
+}
+.lead { color: var(--muted); max-width: 72ch; font-size: 15.5px; margin: 8px 0 0; }
+
+/* 2026 Grading & Norms inside collapsed .fsh-norm-strip */
+.hcard {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  align-content: start;
+}
+.hcard-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hcard-head b { font-size: 14.5px; font-weight: 800; color: var(--hse); }
+.hcard-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.hcard-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: var(--paper);
+  font-weight: 700;
+}
+.hcard-list li.is-block { background: var(--bad-s); border: 1px solid var(--bad-d); color: var(--cardinal-text); }
+.hcard-list em { font-style: normal; font-family: var(--f-mono); font-weight: 700; white-space: nowrap; }
+.hcard-note { font-size: 12px; color: var(--muted); line-height: 1.4; margin: 0; }
+.fsh-continue-btn { width: 100%; justify-content: center; }
+.howto { margin-top: 0; }
+.howto li {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.howto li > span { min-width: 0; }
+.howto li::before { background: var(--humpback); color: #FFFFFF; }
+@media (max-width: 1099px) { .fsh-chap-bar { top: 0; } }
+
+/* Guidebook Cards, Method, Answer, Trap */
+section.theme { padding-top: 28px; gap: 18px; }
+.theme-head { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.kblock, article.task, .kr-card, .day {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.day.kr {
+  background: var(--hero-bg, var(--humpback));
+  color: #FFFFFF;
+  border-color: var(--narwhal);
+}
+.day.kr a { color: #FFFFFF; text-decoration: underline; }
+.task-head .no {
+  background: var(--hero-bg, var(--humpback));
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.method {
+  background: var(--amb-s);
+  border: 1px solid var(--line-2, var(--border));
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--ink);
+}
+.method h4 {
+  color: var(--fox-text);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.answer {
+  background: var(--ok-s);
+  color: var(--ink-h);
+  border: 1px solid var(--owl-lip);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.answer b:first-child { color: var(--owl-text); }
+.answer > div, .answer > span { min-width: 0; }
+.trap {
+  background: var(--bad-s);
+  border: 1px solid var(--cardinal-lip);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.trap::before { background: var(--paper); color: var(--cardinal-text); }
+.trap > div { min-width: 0; }
+.trap > div > b:first-child { color: var(--cardinal-text); }
+.rule {
+  background: var(--iguana);
+  border: 1px solid var(--blue-jay);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.rule::before { background: var(--paper); color: var(--macaw-text); }
+.rule > span, .rule > div { min-width: 0; }
+.tasks-index a {
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.tasks-index a > span, .qa-index a > span, .topic-link > span { min-width: 0; }
+.tasks-index a:hover { border-color: var(--macaw); background: var(--surface-alt); }
+.qa-index a {
+  border-radius: 11px;
+  border: 2px solid var(--border);
+  font-weight: 700;
+}
+.qa-index a.hitl { border-color: var(--cardinal-lip); color: var(--cardinal-text); background: var(--bad-s); }
+.qa-how { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.qa-how div > span { min-width: 0; flex: 1; }
+.kblock ul.m2-formula-list { padding-left: 0; }
+.chip.hit { border-radius: 8px; border-color: var(--cardinal-lip); color: var(--cardinal-text); background: var(--bad-s); font-weight: 800; }
+.m2-diagram {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.m2-diagram svg { max-width: 100%; height: auto; display: block; color: var(--ink); }
+.topic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topic-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 11px;
+  border: 2px solid var(--border);
+  border-bottom-width: 3px;
+  background: var(--paper);
+  color: var(--macaw-text);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.topic-link:hover { background: var(--surface-alt); border-color: var(--macaw); }
+.archive-banner {
+  background: var(--amb-s);
+  border: 1px solid var(--fox-lip);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.totop {
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  background: var(--paper);
+  color: var(--hse);
+  box-shadow: none;
+}
+@media (min-width: 1100px) {
+  .totop.fsh-totop-safe { right: 316px; bottom: 20px; }
+}
+@media (min-width: 1100px) and (max-width: 1259px) {
+  .totop.fsh-totop-safe { right: 288px; }
+}
+@media (max-width: 560px) {
+  .tbl { padding: 4px 6px; }
+  th, td { padding: 6px 8px; font-size: 13px; }
+  .bar > div { min-width: 54px; padding: 6px; font-size: 12px; }
+}
   </style>
 </head>
 <body>
   <div id="finuch-shell"></div>
-<header class="top gutter"><div class="col">
-  <h1>ФиУУ: <span>курс 1–7 и экзамен</span></h1>
-  <p class="lead">Полный конспект курса «Финансовый и управленческий учет» (Темы 1–7, План счетов № 94н, Кейс «Клэйтрэйд» и Экзамен 80 баллов). Внутри — 44 разобранные задачи тем 1–2.3, задачи тем 3–7, 250+ контрольных вопросов, 63 слайда и шпаргалка ФСБУ 4/2023.</p>
-  <ol class="howto">
-    <li>Посмотри схемы в «Что нужно знать»: там только то, что понадобится в задачах.</li>
-    <li>Прочитай условие и алгоритм. Попробуй решить сам, затем открой скрытое решение под задачей.</li>
-    <li>Сверься с шагами. Ошибся — смотри розовую плашку «Где ошибаются».</li>
-  </ol>
-</div></header>
+<div id="lms-root"></div>
 
-<nav class="bar gutter" aria-label="Разделы курса"><div class="in col">
-  <a href="#plan">План</a>
-  <a href="#kr">Ловушки КР1</a>
-  <a href="#th1">Тема 1</a>
-  <a href="#th21">2.1 ВНА</a>
-  <a href="#th22">2.2 ОА</a>
-  <a href="#th23">2.3 Обязат.</a>
-  <a href="#m2-t3">Тема 3 · Кейс</a>
-  <a href="#m2-t4">Тема 4 · Проводки</a>
-  <a href="#m2-t5">Тема 5 · Затраты</a>
-  <a href="#m2-t6">Тема 6 · ТБУ</a>
-  <a href="#m2-t7">Тема 7 · Бюджеты</a>
-  <a href="#theory">Теория</a>
-  <a href="#judge">Суждение</a>
-  <a href="#m2-exam">Экзамен</a>
-  <a href="#cheat">Шпаргалка</a>
-</div></nav>
-
-<main class="gutter"><div class="col">
-
-<section class="theme" id="plan">
-<div class="theme-head"><h2>План подготовки по курсу (Темы 1–7 + Экзамен)</h2><p>Отмечай пройденные этапы Модуля 1 и Модуля 2 — прогресс сохраняется в этом браузере и отображается в шапке.</p></div>
-<ol class="plan">
-  <li class="day"><div class="date">Этап 1<span>основы</span></div><ul>
-    <li><label><input type="checkbox" id="d1a"><span>Выучить формы трех отчетов — <a href="#cheat">шпаргалка</a> внизу страницы. На КР таблицу не дадут.</span></label></li>
-    <li><label><input type="checkbox" id="d1b"><span>Тема 1: прочитать <a href="#th1">«Что нужно знать»</a>.</span></label></li>
-    <li><label><input type="checkbox" id="d1c"><span>Решить задачи <a href="#t1-1">1.1</a>–<a href="#t1-5">1.5</a>.</span></label></li>
-  </ul></li>
-  <li class="day"><div class="date">Этап 2<span>тема 1</span></div><ul>
-    <li><label><input type="checkbox" id="d2a"><span>Решить <a href="#t1-6">1.6</a>–<a href="#t1-10">1.10</a>. Главные — 1.3, 1.6 (ОФР и баланс) и 1.8 (двойная запись).</span></label></li>
-    <li><label><input type="checkbox" id="d2b"><span>Ответить письменно на контрольные вопросы к теме 1 (файл «1.2 Тема 1 — вопросы» в папке «Материалы»).</span></label></li>
-  </ul></li>
-  <li class="day"><div class="date">Этап 3<span>ВНА</span></div><ul>
-    <li><label><input type="checkbox" id="d3a"><span>Тема 2.1: <a href="#th21">«Что нужно знать»</a> и все 6 задач. Формулы амортизации — наизусть.</span></label></li>
-    <li><label><input type="checkbox" id="d3b"><span>Вопросы к теме 2.1: ОС, амортизация, НМА, финансовые вложения.</span></label></li>
-    <li><label><input type="checkbox" id="d3c"><span>Перерешать 1.3 по памяти, не подглядывая.</span></label></li>
-  </ul></li>
-  <li class="day"><div class="date">Этап 4<span>ОА и КР1</span></div><ul>
-    <li><label><input type="checkbox" id="d4a"><span>Тема 2.2: <a href="#th22">«Что нужно знать»</a> и задачи <a href="#t22-11">1.1</a>–<a href="#t22-24">2.4</a> (запасы и деньги).</span></label></li>
-    <li><label><input type="checkbox" id="d4b"><span>Задачи <a href="#t22-31">3.1</a>–<a href="#t22-35">3.5</a> (покупатели, дебиторка).</span></label></li>
-    <li><label><input type="checkbox" id="d4c"><span>Вопросы к теме 2.2 — <a href="#theory">ответы в разделе «Теория»</a>.</span></label></li>
-    <li><label><input type="checkbox" id="d4d"><span>Прочитать <a href="#kr">что было на КР 19–20 октября</a>: темы теории и ловушки.</span></label></li>
-  </ul></li>
-  <li class="day"><div class="date">Этап 5<span>обязат.</span></div><ul>
-    <li><label><input type="checkbox" id="d5a"><span>Тема 2.3: <a href="#th23">«Что нужно знать»</a> и задачи <a href="#t23-1">1</a>–<a href="#t23-7">7</a> (кредиты, зарплата, резервы).</span></label></li>
-    <li><label><input type="checkbox" id="d5b"><span>Задачи <a href="#t23-8">8</a>–<a href="#t23-13">13</a> (признание доходов, капитал).</span></label></li>
-    <li><label><input type="checkbox" id="d5c"><span>Вопросы к теме 2.3 — <a href="#theory">ответы</a>. Вечером — <a href="#traps">главные ловушки</a>.</span></label></li>
-    <li><label><input type="checkbox" id="d5d"><span><a href="#judge">Суждение</a>: метод из 5 шагов, <a href="#v1-1">задание 1 варианта 1</a>, дискуссионные вопросы.</span></label></li>
-    <li><label><input type="checkbox" id="d5e"><span><a href="#drill">7 задач с прошлых КР</a>: решить сам, потом сверить.</span></label></li>
-  </ul></li>
-  <li class="day"><div class="date">Этап 6<span>итог М1</span></div><ul>
-    <li><label><input type="checkbox" id="d6a"><span>Пробежать шпаргалку и ловушки. Нарисовать по памяти три формы отчетов.</span></label></li>
-    <li><label><input type="checkbox" id="d6c"><span>Перечитать в «Теории» вопросы с меткой «было» и формулу НП на конец.</span></label></li>
-    <li><label><input type="checkbox" id="d6b"><span>С собой: калькулятор, ручка, цветная ручка. Больше ничего нельзя.</span></label></li>
-  </ul></li>
-  <li class="day kr"><div class="date">Модуль 2<span>Темы 3–7</span></div><ul>
-    <li><label><input type="checkbox" id="m2_t3"><span><a href="#m2-t3">Тема 3</a>: анализ БФО, ликвидность/рентабельность и кейс «Академия Керамики».</span></label></li>
-    <li><label><input type="checkbox" id="m2_t4"><span><a href="#m2-t4">Тема 4</a>: План счетов № 94н, Т-счета, ОСВ и проводки в <a href="simulator.html">Симуляторе</a>.</span></label></li>
-    <li><label><input type="checkbox" id="m2_t5"><span><a href="#m2-t5">Тема 5</a> и <a href="#m2-t6">Тема 6</a>: распределение ОПР, переделы, CVP (ТБУ), Директ vs Абсорпшен, ABC.</span></label></li>
-    <li><label><input type="checkbox" id="m2_t7"><span><a href="#m2-t7">Тема 7</a> и <a href="#m2-exam">Экзамен</a>: мастер-бюджет, цепные подстановки, вариант 80 баллов в <a href="trainer.html#mock">Тренажере</a>.</span></label></li>
-  </ul></li>
-</ol>
-<p class="progress" id="progress"></p>
-</section>
-
-<section class="theme" id="kr">
-<div class="theme-head"><h2>Разбор КР1 и главные ловушки</h2><p>Структура КР1 (часть 1 курса, Темы 1–2.3) и разбор типичных ошибок с «Работы над ошибками КР1».</p></div>
-
-<div class="kr-grid">
-  <div class="kr-card"><b>Часть 1. Теория</b><p>6 открытых вопросов, ответы пишутся от руки. Вопросы берут из списков контрольных вопросов к темам: все ответы ниже, в разделе <a href="#theory">«Теория»</a>.</p></div>
-  <div class="kr-card"><b>Часть 2. Задачи</b><p>6 задач по темам: методологические основы, внеоборотные активы, оборотные активы, капитал, обязательства, доходы и расходы. Задачи «как из файлов, только с другими цифрами».</p></div>
-  <div class="kr-card"><b>К задачам — суждение</b><p>Вопрос на размышление: «как решение повлияет на прибыль и баланс». Нужен для оценки «превосходит ожидания». Метод — в разделе <a href="#judge">«Суждение»</a>.</p></div>
-</div>
-
-<p class="note">Баллы, со слов писавших: теория — 30, задача — 10, управленческое решение — 5, всего 90. На фото варианта 1 каждое задание — 15 баллов из трех частей. Сумма в обоих случаях 90, а разбивка неизвестна точно. Время — 80 минут, писавшие говорят: «времени очень мало».</p>
-
-<h3 class="kr-h">Из чего состояла КР 20 октября</h3>
-<div class="tbl"><table>
-  <tr><th>Блок</th><th>Что было</th></tr>
-  <tr><td>Теория</td><td>6 вопросов на первой странице, ответы от руки. Вопросы из банка контрольных вопросов (около 180–200), «идентичны» вопросам в Smart LMS</td></tr>
-  <tr><td>Задача</td><td>Баланс вместе с ОФР — НП на начало из таблицы</td></tr>
-  <tr><td>Задача</td><td>Амортизация: что входит в первоначальную стоимость (кредит, курсы для работников)</td></tr>
-  <tr><td>Задача</td><td>ФИФО или средняя — в зависимости от варианта</td></tr>
-  <tr><td>Задача</td><td>Отдельная задача на ОФР</td></tr>
-  <tr><td>Задача</td><td>НДФЛ и взносы: обязательства перед работниками, бюджетом и по взносам на дату — как задание 1 варианта 1</td></tr>
-  <tr><td>Не было</td><td>ОДДС, кредиты, проводки («проводок в КР не будет!!» — Панькова)</td></tr>
-  <tr><td>Суждения</td><td>Пример: руководитель предлагает запрещенный метод ЛИФО или брать деньги из кассы на премии и не отражать. Сначала советовали не тратить на них время, потом Панькова: «в итоге они весят половину баллов». Пиши коротко, по 5 шагам</td></tr>
-</table></div>
-<h3 class="kr-h">Правила оформления от Дурасовой и ассистентов</h3>
-<p class="rule">Баланс и ОФР — всеми строками формы (шпаргалка внизу). Пустые строки — с прочерком.</p>
-<p class="rule">Расходы, убытки и все, что вычитается, — в скобках: (37). Без скобок Дурасова считает ошибкой.</p>
-<p class="rule">Амортизация — с 1-го числа следующего месяца после ввода, всегда. «Ускоренный» способ — уменьшаемый остаток, коэффициент 2, не подбирать. «За первый год» — год использования, а не календарный.</p>
-<p class="rule">Пересмотр срока: новый общий СПИ минус прошедшие годы (общий 5 лет, год прошел — осталось 4).</p>
-<p class="rule">ОДДС: просят «изменение» — можно без таблицы, по пунктам; просят «построить ОДДС» — таблица.</p>
-<p class="note">Оценивание, со слов АА: полный балл — только за полностью верную задачу, за частично верную баллы тоже ставят. Вес КР в курсе — 0,3.</p>
-<h3 class="kr-h">Какие вопросы по теории попадались</h3>
-<ul class="kr-list">
-  <li>Что такое финансовый учет. Первый вопрос, многие на нем застряли.</li>
-  <li>Принципы и требования к финансовой отчетности.</li>
-  <li>Чем внеоборотные активы отличаются от оборотных, с примерами.</li>
-  <li>Порядок начисления зарплаты работникам.</li>
-  <li>Принципы признания выручки.</li>
-  <li>Метод ФИФО.</li>
-</ul>
-<p class="note">Вопросы есть в учебнике «Финансовый учет для менеджеров» и в контрольных вопросах из Smart LMS — по словам писавших, они идентичны. В разделе «Теория» эти вопросы помечены меткой <span class="chip hit">было</span>.</p>
-
-<h3 class="kr-h">На чем ошибались</h3>
-<div class="trap"><div><b>Баланс не сошелся у половины.</b> Нераспределенную прибыль на конец считают от начала: НП на конец = НП на начало (из таблицы) + чистая прибыль − дивиденды. Брали только прибыль за год и теряли НП на начало. У тех, кто сошелся, вышло 506 = 506.</div></div>
-<div class="trap"><div><b>Задача 3, первоначальная стоимость ОС.</b> Спорили, что в нее входит. Проценты по кредиту входят, только если объект — инвестиционный актив, то есть его долго создают, например строят здание. Если в кредит купили готовое оборудование, проценты идут в прочие расходы. Курсы для работников по работе с оборудованием в стоимость не входят: это расход периода.</div></div>
-<div class="trap"><div><b>Страховка груза</b> входит в фактическую себестоимость запасов. Ассистент подтвердила 21.10.</div></div>
-<div class="trap"><div><b>Проценты по кредиту.</b> Проценты к уплате идут в ОФР. В баланс они попадают отдельной кредиторкой только если сказано, что не уплачены. Погашение тела кредита — не расход ни в кассовом методе, ни в методе начисления.</div></div>
-<div class="trap"><div><b>Регистрация общества с уставным капиталом.</b> По новой форме баланса (ФСБУ 4/2023) неоплаченные вклады показываются в разделе III в скобках, строкой «Собственные акции, принадлежащие обществу; задолженность акционеров по оплате акций». Тогда при регистрации капитал и валюта баланса не меняются, а растут при оплате. По старой форме и на счетах учета — дебиторская задолженность (75): при регистрации УК ↑ и дебиторка ↑. На КР напиши, по какой форме считаешь.</div></div>
-
-<h3 class="kr-h">Правила на самой КР</h3>
-<p class="rule">Промежуточные вычисления не округлять, округлять только ответ. Это совет Дурасовой.</p>
-<p class="rule">С собой только калькулятор, ручка, карандаш, цветная ручка. Таблиц не дают: формы баланса и ОФР знать наизусть, коды строк (2110 и т. п.) писать не нужно.</p>
-<div id="m2-kr1-traps"></div>
-</section>
-
-<section class="theme" id="th1">
+<div id="lms-content-pool" hidden>
+<section class="theme" id="th1" data-lms-topic="1">
 <div class="theme-head"><h2>Тема 1. Основы учета</h2><p>Баланс, ОФР, ОДДС, кассовый метод и метод начисления.</p></div>
+<ol class="howto">
+  <li><span>Посмотри схемы в «Что нужно знать»: там только то, что понадобится в задачах.</span></li>
+  <li><span>Прочитай условие и блок «Как решать». Реши сам на бумаге, затем открой скрытое решение.</span></li>
+  <li><span>Сверься с шагами. Ошибся — смотри красную плашку «Где ошибаются».</span></li>
+</ol>
 
 <div class="know">
   <div class="kblock">
@@ -390,13 +466,13 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
       <dt>Кредиторская</dt><dd>мы должны: поставщикам, работникам, бюджету, покупателям по предоплате — обязательство</dd>
       <dt>Капитал</dt><dd>уставный капитал + нераспределенная прибыль</dd>
     </dl>
-    <p class="rule">Капитал — то, что останется собственнику, если раздать все долги.</p>
+    <p class="rule"><span>Капитал — то, что останется собственнику, если раздать все долги.</span></p>
   </div>
 
   <div class="kblock">
     <h3>Как операции меняют баланс</h3>
     <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k07.jpg" target="_blank" rel="noopener"><img src="img/k07.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Как операции меняют баланс"></a><figcaption>Консультация: Как операции меняют баланс</figcaption></figure><figure class="shot"><a href="img/l1_19.jpg" target="_blank" rel="noopener"><img src="img/l1_19.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 19"></a><figcaption>Лекция, тема 1, слайд 19</figcaption></figure><figure class="shot"><a href="img/l1_20.jpg" target="_blank" rel="noopener"><img src="img/l1_20.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 20"></a><figcaption>Лекция, тема 1, слайд 20</figcaption></figure><figure class="shot"><a href="img/l1_21.jpg" target="_blank" rel="noopener"><img src="img/l1_21.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 21"></a><figcaption>Лекция, тема 1, слайд 21</figcaption></figure><figure class="shot"><a href="img/l1_22.jpg" target="_blank" rel="noopener"><img src="img/l1_22.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 22"></a><figcaption>Лекция, тема 1, слайд 22</figcaption></figure></div></div>
-    <p class="rule">Операция может изменить итог баланса, но не может нарушить равенство А = К + О.</p>
+    <p class="rule"><span>Операция может изменить итог баланса, но не может нарушить равенство А = К + О.</span></p>
   </div>
 
   <div class="kblock">
@@ -411,7 +487,7 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
 <rect x="49" y="41.4" width="36" height="178.6" rx="3" class="fink"><title>Выручка: 94</title></rect><text x="67" y="35.4" text-anchor="middle" class="ts tb">94</text><text x="67" y="240" text-anchor="middle" class="ts">Выручка</text><rect x="103" y="41.4" width="36" height="110.2" rx="3" class="fneg"><title>Себест.: −58</title></rect><text x="121" y="35.4" text-anchor="middle" class="ts tb">−58</text><text x="121" y="240" text-anchor="middle" class="ts">Себест.</text><rect x="157" y="151.6" width="36" height="68.4" rx="3" class="fink"><title>Валовая: 36</title></rect><text x="175" y="145.6" text-anchor="middle" class="ts tb">36</text><text x="175" y="240" text-anchor="middle" class="ts">Валовая</text><rect x="211" y="151.6" width="36" height="9.5" rx="3" class="fneg"><title>Коммерч.: −5</title></rect><text x="229" y="145.6" text-anchor="middle" class="ts tb">−5</text><text x="229" y="240" text-anchor="middle" class="ts">Коммерч.</text><rect x="265" y="161.1" width="36" height="17.1" rx="3" class="fneg"><title>Управл.: −9</title></rect><text x="283" y="155.1" text-anchor="middle" class="ts tb">−9</text><text x="283" y="240" text-anchor="middle" class="ts">Управл.</text><rect x="319" y="178.2" width="36" height="41.8" rx="3" class="fink"><title>От продаж: 22</title></rect><text x="337" y="172.2" text-anchor="middle" class="ts tb">22</text><text x="337" y="240" text-anchor="middle" class="ts">От</text><text x="337" y="254" text-anchor="middle" class="ts">продаж</text><rect x="373" y="178.2" width="36" height="7.6" rx="3" class="fneg"><title>Проценты к уплате: −4</title></rect><text x="391" y="172.2" text-anchor="middle" class="ts tb">−4</text><text x="391" y="240" text-anchor="middle" class="ts">Проценты</text><text x="391" y="254" text-anchor="middle" class="ts">к уплате</text><rect x="427" y="174.4" width="36" height="11.4" rx="3" class="fpos"><title>Прочие доходы: +6</title></rect><text x="445" y="168.4" text-anchor="middle" class="ts tb">+6</text><text x="445" y="240" text-anchor="middle" class="ts">Прочие</text><text x="445" y="254" text-anchor="middle" class="ts">доходы</text><rect x="481" y="174.4" width="36" height="5.7" rx="3" class="fneg"><title>Прочие расходы: −3</title></rect><text x="499" y="168.4" text-anchor="middle" class="ts tb">−3</text><text x="499" y="240" text-anchor="middle" class="ts">Прочие</text><text x="499" y="254" text-anchor="middle" class="ts">расходы</text><rect x="535" y="180.1" width="36" height="39.9" rx="3" class="fink"><title>До налога: 21</title></rect><text x="553" y="174.1" text-anchor="middle" class="ts tb">21</text><text x="553" y="240" text-anchor="middle" class="ts">До</text><text x="553" y="254" text-anchor="middle" class="ts">налога</text><rect x="589" y="180.1" width="36" height="9.5" rx="3" class="fneg"><title>Налог: −5</title></rect><text x="607" y="174.1" text-anchor="middle" class="ts tb">−5</text><text x="607" y="240" text-anchor="middle" class="ts">Налог</text><rect x="643" y="189.6" width="36" height="30.4" rx="3" class="fink"><title>Чистая прибыль: 16</title></rect><text x="661" y="183.6" text-anchor="middle" class="ts tb">16</text><text x="661" y="240" text-anchor="middle" class="ts">Чистая</text><text x="661" y="254" text-anchor="middle" class="ts">прибыль</text>
 </svg></div><figcaption>Лестница ОФР на цифрах задачи 1.3, млн руб. Темно-синие столбики — промежуточные итоги, розовые — вычитаем, зеленые — прибавляем.</figcaption></figure>
     <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k09.jpg" target="_blank" rel="noopener"><img src="img/k09.jpg" width="1100" height="619" loading="lazy" alt="Консультация: ОФР: как складывается прибыль"></a><figcaption>Консультация: ОФР: как складывается прибыль</figcaption></figure><figure class="shot"><a href="img/l1_24.jpg" target="_blank" rel="noopener"><img src="img/l1_24.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 24"></a><figcaption>Лекция, тема 1, слайд 24</figcaption></figure></div></div>
-<p class="rule">Прибыль = доходы − расходы. Взнос собственника и кредит в ОФР не попадают.</p>
+<p class="rule"><span>Прибыль = доходы − расходы. Взнос собственника и кредит в ОФР не попадают.</span></p>
   </div>
 
   <div class="kblock">
@@ -435,7 +511,7 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
 <rect x="438" y="126.7" width="64" height="13.3" rx="3" class="fink"><title>Итого: +60</title></rect><text x="470" y="118" text-anchor="middle" class="tb">+60</text><text x="470" y="158" text-anchor="middle" class="ts">Итого</text>
 </svg></div><figcaption>Три корзины ОДДС на цифрах задачи 1.4, тыс. руб. Основная работа приносит деньги, а инвестиции и выплаты собственникам и банку их забирают.</figcaption></figure>
     <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k10.jpg" target="_blank" rel="noopener"><img src="img/k10.jpg" width="1100" height="619" loading="lazy" alt="Консультация: ОДДС: три потока денег"></a><figcaption>Консультация: ОДДС: три потока денег</figcaption></figure><figure class="shot"><a href="img/k12.jpg" target="_blank" rel="noopener"><img src="img/k12.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Почему прибыль ≠ деньги"></a><figcaption>Консультация: Почему прибыль ≠ деньги</figcaption></figure><figure class="shot"><a href="img/l1_29.jpg" target="_blank" rel="noopener"><img src="img/l1_29.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 29"></a><figcaption>Лекция, тема 1, слайд 29</figcaption></figure><figure class="shot"><a href="img/l1_30.jpg" target="_blank" rel="noopener"><img src="img/l1_30.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 30"></a><figcaption>Лекция, тема 1, слайд 30</figcaption></figure><figure class="shot"><a href="img/l1_31.jpg" target="_blank" rel="noopener"><img src="img/l1_31.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 31"></a><figcaption>Лекция, тема 1, слайд 31</figcaption></figure></div></div>
-<p class="rule">ОДДС видит только движение денег: начисления без оплаты сюда не попадают.</p>
+<p class="rule"><span>ОДДС видит только движение денег: начисления без оплаты сюда не попадают.</span></p>
   </div>
 
   <div class="kblock">
@@ -453,28 +529,28 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
       <div class="tl-cell"><span class="chip p">Предоплата за октябрь +80</span></div>
     </div></div>
     <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k11.jpg" target="_blank" rel="noopener"><img src="img/k11.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Метод начисления: событие важнее оплаты"></a><figcaption>Консультация: Метод начисления: событие важнее оплаты</figcaption></figure><figure class="shot"><a href="img/l1_37.jpg" target="_blank" rel="noopener"><img src="img/l1_37.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 37"></a><figcaption>Лекция, тема 1, слайд 37</figcaption></figure><figure class="shot"><a href="img/l1_39.jpg" target="_blank" rel="noopener"><img src="img/l1_39.jpg" width="1100" height="778" loading="lazy" alt="Лекция, тема 1, слайд 39"></a><figcaption>Лекция, тема 1, слайд 39</figcaption></figure></div></div>
-<p class="rule">Начисление: доходы и расходы относят к месяцу, когда произошло событие, а не когда пришли или ушли деньги.</p>
+<p class="rule"><span>Начисление: доходы и расходы относят к месяцу, когда произошло событие, а не когда пришли или ушли деньги.</span></p>
   </div>
 </div>
 
 <div class="sol-toolbar" id="solToolbar">
-  <span>Решения всех задач свернуты — попробуй решить сам перед проверкой.</span>
+  <span>Решения всех задач скрыты для самопроверки — блок «Как решать» всегда открыт.</span>
   <div class="sol-btns">
     <button type="button" class="sol-btn" data-sol-all="open">Раскрыть все решения</button>
     <button type="button" class="sol-btn" data-sol-all="close">Свернуть все решения</button>
   </div>
 </div>
 <ul class="tasks-index">
-  <li><a href="#t1-1"><b>1.1</b>Балансовое уравнение</a></li>
-  <li><a href="#t1-2"><b>1.2</b>Ошибки в статьях</a></li>
-  <li><a href="#t1-3"><b>1.3</b>ОФР и баланс</a></li>
-  <li><a href="#t1-4"><b>1.4</b>ОДДС</a></li>
-  <li><a href="#t1-5"><b>1.5</b>ОДДС: найти неизвестное</a></li>
-  <li><a href="#t1-6"><b>1.6</b>ОФР и баланс</a></li>
-  <li><a href="#t1-7"><b>1.7</b>Три компании</a></li>
-  <li><a href="#t1-8"><b>1.8</b>Двойная запись</a></li>
-  <li><a href="#t1-9"><b>1.9</b>Метод начисления</a></li>
-  <li><a href="#t1-10"><b>1.10</b>Кассовый метод</a></li>
+  <li><a href="#t1-1"><b>1.1</b><span>Балансовое уравнение</span></a></li>
+  <li><a href="#t1-2"><b>1.2</b><span>Ошибки в статьях</span></a></li>
+  <li><a href="#t1-3"><b>1.3</b><span>ОФР и баланс</span></a></li>
+  <li><a href="#t1-4"><b>1.4</b><span>ОДДС</span></a></li>
+  <li><a href="#t1-5"><b>1.5</b><span>ОДДС: найти неизвестное</span></a></li>
+  <li><a href="#t1-6"><b>1.6</b><span>ОФР и баланс</span></a></li>
+  <li><a href="#t1-7"><b>1.7</b><span>Три компании</span></a></li>
+  <li><a href="#t1-8"><b>1.8</b><span>Двойная запись</span></a></li>
+  <li><a href="#t1-9"><b>1.9</b><span>Метод начисления</span></a></li>
+  <li><a href="#t1-10"><b>1.10</b><span>Кассовый метод</span></a></li>
 </ul>
 
 <!-- 1.1 -->
@@ -511,7 +587,7 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
       <div class="calc">5) обязательства 6 300 + капитал 19 200 = активы 25 500
 6) обязательства 11 650 + капитал 39 750 = активы 51 400</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> капитал 10 700 и 23 100; обязательства 4 300 и 3 150; активы 25 500 и 51 400.</div>
+  <div class="answer"><b>Ответ:</b><div> капитал 10 700 и 23 100; обязательства 4 300 и 3 150; активы 25 500 и 51 400.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
@@ -548,7 +624,7 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
       <p><b>Собственный капитал — ошибка.</b> Он в пассиве, но это не долг, а деньги собственников. В баланс он идет отдельным разделом «Капитал и резервы».</p>
       <p><b>Расходы будущих периодов — ошибка.</b> Мы заплатили вперед за то, что получим потом (например, лицензия на год). Это наше право — актив.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> 6 ошибок. В активах лишние кредит и долг по налогам. В обязательствах лишние дебиторка, товары, капитал и расходы будущих периодов.</div>
+  <div class="answer"><b>Ответ:</b><div> 6 ошибок. В активах лишние кредит и долг по налогам. В обязательствах лишние дебиторка, товары, капитал и расходы будущих периодов.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
@@ -627,8 +703,8 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
       </table></div>
       <p>Проверка: 112 + 31 + 33 + 16 = 192 и 60 + 9 + 35 + 88 = 192. Сошлось.</p></div></li>
   </ol>
-  <div class="shots-wrap"><p class="shots-lead">Так эту задачу оформила ассистент — примерно так и пиши на КР:</p><div class="shots"><figure class="shot"><a href="img/scan1.jpg" target="_blank" rel="noopener"><img src="img/scan1.jpg" width="900" height="1433" loading="lazy" alt="Решение Паньковой: ОФР"></a><figcaption>Решение Паньковой: ОФР</figcaption></figure><figure class="shot"><a href="img/scan2.jpg" target="_blank" rel="noopener"><img src="img/scan2.jpg" width="900" height="1304" loading="lazy" alt="Решение Паньковой: баланс"></a><figcaption>Решение Паньковой: баланс</figcaption></figure></div></div>
-<div class="answer"><b>Ответ:</b> чистая прибыль 16 млн, нераспределенная прибыль 9 млн, валюта баланса 192 млн. Совпадает с решением Паньковой.</div>
+  <div class="kblock"><h4>Образец стандартного оформления ОФР и Баланса (ФСБУ 4/2023)</h4><p class="note">Вычитаемые величины и расходы указываются в круглых скобках «(…)», пустые строки — с прочерком «—».</p><div class="tbl-wrap"><div class="tbl"><table><tr><th>ОФР (строка)</th><th class="n">млн руб.</th><th>Баланс (укрупненно)</th><th class="n">млн руб.</th></tr><tr><td>Выручка</td><td class="n">94</td><td>I. Внеоборотные активы (ОС)</td><td class="n">112</td></tr><tr><td>Себестоимость продаж</td><td class="n neg">(58)</td><td>II. Оборотные активы (Зап. 31 + ДЗ 33 + ДС 16)</td><td class="n">80</td></tr><tr><td><b>Валовая прибыль</b></td><td class="n"><b>36</b></td><td><b>БАЛАНС (Актив)</b></td><td class="n"><b>192</b></td></tr><tr><td>Коммерческие / Управленческие</td><td class="n neg">(5) / (9)</td><td>III. Капитал (УК 60 + НП 9)</td><td class="n">69</td></tr><tr><td><b>Прибыль от продаж</b></td><td class="n"><b>22</b></td><td>IV. Долгосрочные обязательства</td><td class="n">35</td></tr><tr><td>Проценты и прочие (6 − 4 − 3)</td><td class="n neg">(1)</td><td>V. Краткосрочные обязательства (КЗ)</td><td class="n">88</td></tr><tr class="sum"><td>Чистая прибыль (21 − 5)</td><td class="n">16</td><td>БАЛАНС (Пассив)</td><td class="n">192</td></tr></table></div></div></div>
+<div class="answer"><b>Ответ:</b><div> чистая прибыль 16 млн, нераспределенная прибыль 9 млн, валюта баланса 192 млн.</div></div>
   <div class="trap"><div><b>Где ошибаются.</b> Переносят выручку или расходы в баланс. В баланс попадает только итог ОФР — через нераспределенную прибыль. И забывают вычесть дивиденды.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
@@ -676,7 +752,7 @@ footer{padding-block:24px 48px;color:var(--muted);font-size:.88rem;border-top:1p
       <div class="calc">текущая 450 − инвестиционная 130 − финансовая 260 = +60
 (три сальдо из шагов выше)</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> текущая +450, инвестиционная (130), финансовая (260), всего +60 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> текущая +450, инвестиционная (130), финансовая (260), всего +60 тыс. руб.</div></div>
   <div class="trap"><div><b>Где ошибаются.</b> Кладут дивиденды в текущую (а это финансовая) и проценты в финансовую (а это текущая).</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
@@ -722,7 +798,7 @@ X = 870 − 490 = 380</div></div></li>
       <div class="calc">инвестиционная −390 (шаг 3) = продажа оборудования 50 − здание Y
 Y = 50 + 390 = 440</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> зарплата 380 тыс. руб., здание 440 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> зарплата 380 тыс. руб., здание 440 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
@@ -770,7 +846,7 @@ Y = 50 + 390 = 440</div></div></li>
         <tr class="sum"><td>БАЛАНС</td><td class="n">303</td><td>БАЛАНС</td><td class="n">303</td></tr>
       </table></div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> чистая прибыль 31, НП 22, валюта баланса 303 тыс. руб. Совпадает с решением Паньковой.</div>
+  <div class="answer"><b>Ответ:</b><div> чистая прибыль 31, НП 22, валюта баланса 303 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
@@ -814,7 +890,7 @@ Y = 50 + 390 = 440</div></div></li>
 НП конец 180 = НП начало 94 + ЧП 113 − дивиденды → дивиденды = 94 + 113 − 180 = 27
 (325, 40, 180, 113, 94 — столбец А3)</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> А1 — НП 130, ЧП 102. А2 — уставный 85, НП на начало 246. А3 — обязательства 105, дивиденды 27.</div>
+  <div class="answer"><b>Ответ:</b><div> А1 — НП 130, ЧП 102. А2 — уставный 85, НП на начало 246. А3 — обязательства 105, дивиденды 27.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
@@ -864,7 +940,7 @@ Y = 50 + 390 = 440</div></div></li>
         <tr class="sum"><td>Итого</td><td class="n">+545</td><td class="n">+950</td><td class="n neg">−405</td></tr>
       </table></div><p>Проверка: 545 = 950 + (−405). Уравнение держится.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> активы +545, обязательства +950, капитал −405 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> активы +545, обязательства +950, капитал −405 тыс. руб.</div></div>
   <div class="trap"><div><b>Где ошибаются.</b> Считают расходом выплату зарплаты, а не начисление. Расход — в момент, когда работник отработал (начисление). Выплата только гасит долг.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
@@ -909,7 +985,7 @@ Y = 50 + 390 = 440</div></div></li>
 Прибыль: 334 − 295 = 39
 (не берем: электроэнергию 32, зарплату 109 и проценты 45 — это август; тело кредита 53 — не расход; предоплату 327 — это доход октября)</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> прибыль за сентябрь методом начисления 39 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> прибыль за сентябрь методом начисления 39 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
@@ -933,14 +1009,14 @@ Y = 50 + 390 = 440</div></div></li>
       <div class="calc">электроэнергия 32 + материалы 148 + зарплата за август 109 + проценты за август 45 + вода 14 + проценты за сентябрь 34 + аренда 46 = 428</div></div></li>
     <li><div><div class="calc">Прибыль: деньги пришли 661 − деньги ушли 428 = 233</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> прибыль за сентябрь кассовым методом 233 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> прибыль за сентябрь кассовым методом 233 тыс. руб.</div></div>
   <div class="trap"><div><b>Сравни с 1.9.</b> Начислением 39, кассой 233. Разница — из-за предоплаты 327 (касса считает ее доходом), материалов (касса берет 148, а не 52) и зарплат (касса берет августовскую, начисление — сентябрьскую).</div></div>
 </div></details>
   <a class="back" href="#th1">К задачам темы 1</a>
 </article>
 </section>
 
-<section class="theme" id="th21">
+<section class="theme" id="th21" data-lms-topic="2.1">
 <div class="theme-head"><h2>2.1. Внеоборотные активы</h2><p>Основные средства, амортизация, нематериальные активы, финансовые вложения.</p></div>
 
 <div class="know"><div class="kblock">
@@ -974,7 +1050,7 @@ Y = 50 + 390 = 440</div></div></li>
 <line x1="370" y1="274" x2="394" y2="274" class="lnm" stroke-width="2" stroke-dasharray="6 4"/><text x="400" y="278" class="ts">сумма чисел лет</text>
 </svg></div><figcaption>Остаточная стоимость кофемашины (ПС 400, ЛС 40, срок 5 лет). Все способы приходят к одной точке, но ускоренные списывают больше в первые годы.</figcaption></figure>
   <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k19.jpg" target="_blank" rel="noopener"><img src="img/k19.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Линейный способ амортизации"></a><figcaption>Консультация: Линейный способ амортизации</figcaption></figure><figure class="shot"><a href="img/k20.jpg" target="_blank" rel="noopener"><img src="img/k20.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Четыре способа — один итог"></a><figcaption>Консультация: Четыре способа — один итог</figcaption></figure><figure class="shot"><a href="img/l2_11.jpg" target="_blank" rel="noopener"><img src="img/l2_11.jpg" width="1100" height="778" loading="lazy" alt="Лекция 2.1, слайд 11"></a><figcaption>Лекция 2.1, слайд 11</figcaption></figure><figure class="shot"><a href="img/l2_13.jpg" target="_blank" rel="noopener"><img src="img/l2_13.jpg" width="1100" height="778" loading="lazy" alt="Лекция 2.1, слайд 13"></a><figcaption>Лекция 2.1, слайд 13</figcaption></figure></div></div>
-<p class="rule">Покупка ОС — не расход: стоимость списывается через амортизацию.</p>
+<p class="rule"><span>Покупка ОС — не расход: стоимость списывается через амортизацию.</span></p>
   </div><div class="kblock"><p><b>Когда начинать.</b> В задачах этого курса — с 1-го числа месяца, следующего за вводом в эксплуатацию. Заканчивать — последним месяцем, когда объект был на балансе.</p>
   <p><b>Продажа ОС:</b> результат = цена продажи − остаточная стоимость. Плюс — прочий доход, минус — прочий расход.</p>
   </div><div class="kblock"><p><b>НМА</b> (нематериальные активы) — то же самое, но без физической формы: программа, патент, товарный знак. Амортизируются так же.</p>
@@ -984,12 +1060,12 @@ Y = 50 + 390 = 440</div></div></li>
 </div></div>
 
 <ul class="tasks-index">
-  <li><a href="#t21-1"><b>2.1.1</b>Смеситель: 3 способа</a></li>
-  <li><a href="#t21-2"><b>2.1.2</b>Автобус: какой способ</a></li>
-  <li><a href="#t21-3"><b>2.1.3</b>Пересмотр срока</a></li>
-  <li><a href="#t21-4"><b>2.1.4</b>Программа (НМА)</a></li>
-  <li><a href="#t21-5"><b>2.1.5</b>Резерв по акциям</a></li>
-  <li><a href="#t21-6"><b>2.1.6</b>Акции по рынку</a></li>
+  <li><a href="#t21-1"><b>2.1.1</b><span>Смеситель: 3 способа</span></a></li>
+  <li><a href="#t21-2"><b>2.1.2</b><span>Автобус: какой способ</span></a></li>
+  <li><a href="#t21-3"><b>2.1.3</b><span>Пересмотр срока</span></a></li>
+  <li><a href="#t21-4"><b>2.1.4</b><span>Программа (НМА)</span></a></li>
+  <li><a href="#t21-5"><b>2.1.5</b><span>Резерв по акциям</span></a></li>
+  <li><a href="#t21-6"><b>2.1.6</b><span>Акции по рынку</span></a></li>
 </ul>
 
 <!-- 2.1.1 -->
@@ -1045,7 +1121,7 @@ Y = 50 + 390 = 440</div></div></li>
 Остаточная: ПС 300 − 125 = 175
 Результат: цена продажи 182 − остаточная 175 = 7 → прочий доход</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> ПС 300, амортизация с 01.04.2015; за 2016 год 60; накоплено на 31.03.2017 — 120; производственный способ за 2015 — 105,72; продажа дала прибыль 7 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> ПС 300, амортизация с 01.04.2015; за 2016 год 60; накоплено на 31.03.2017 — 120; производственный способ за 2015 — 105,72; продажа дала прибыль 7 тыс. руб.</div></div>
   <p class="note">Если на семинаре прекращают амортизацию с даты продажи (по новому ФСБУ 6/2020), апрель не считают: накоплено 120, остаточная 180, результат +2.</p>
 </div></details>
   <a class="back" href="#th21">К задачам темы 2.1</a>
@@ -1085,7 +1161,7 @@ Y = 50 + 390 = 440</div></div></li>
 Сумма чисел лет: 800 × 10 / 55 ≈ 145 — не то (55 = 1 + 2 + … + 10)
 Уменьшаемый остаток: 800 × (1/10) × 2 = 160 — совпало</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> способ уменьшаемого остатка с коэффициентом 2, амортизация за первый год 160 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> способ уменьшаемого остатка с коэффициентом 2, амортизация за первый год 160 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th21">К задачам темы 2.1</a>
 </article>
@@ -1094,7 +1170,7 @@ Y = 50 + 390 = 440</div></div></li>
 <article class="task" id="t21-3">
   <div class="task-head"><span class="no">2.1.3</span><h3>Грузовик: пересмотр срока службы</h3></div>
   <div class="cond">
-    <p>ООО «ЛогистикПрофи» 15 марта 2022 года приняло к учету грузовой автомобиль: ПС 4 800 000 руб., ЛС 300 000 руб., СПИ 10 лет, линейный способ. 15 марта 2023 года из-за интенсивной эксплуатации утвердили новый СПИ — 5 лет и ЛС — 200 000 руб.</p>
+    <p>ООО «ТрансГруз» 15 марта 2022 года приняло к учету грузовой автомобиль: ПС 4 800 000 руб., ЛС 300 000 руб., СПИ 10 лет, линейный способ. 15 марта 2023 года из-за интенсивной эксплуатации утвердили новый СПИ — 5 лет и ЛС — 200 000 руб.</p>
     <p>1) Накопленная амортизация на 31.12.2023. 2) Остаточная стоимость на 01.07.2024. 3) Целесообразен ли линейный способ для логистики, какие способы лучше.</p>
   </div>
   <div class="method"><h4>Как решать такие задачи</h4>
@@ -1119,7 +1195,7 @@ Y = 50 + 390 = 440</div></div></li>
 Остаточная: ПС 4 800 000 − 1 746 875 = 3 053 125</div></div></li>
     <li><div><p><b>Обсуждение.</b> Грузовик изнашивается от пробега, а не от календаря. Логичнее <b>способ пропорционально объему</b> — по километрам. Подходит и <b>уменьшаемый остаток</b>: в первые годы машину гоняют сильнее, и она быстрее дешевеет; компания к тому же планирует обновлять парк. Линейный способ здесь занижает расходы первых лет.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> накоплено на 31.12.2023 — 1 228 125 руб.; остаточная на 01.07.2024 — 3 053 125 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> накоплено на 31.12.2023 — 1 228 125 руб.; остаточная на 01.07.2024 — 3 053 125 руб.</div></div>
   <p class="note">Если «5 лет» понимать как еще 5 лет после пересмотра: 830 000 в год, накоплено 1 072 500, остаточная 3 312 500.</p>
 </div></details>
   <a class="back" href="#th21">К задачам темы 2.1</a>
@@ -1154,7 +1230,7 @@ Y = 50 + 390 = 440</div></div></li>
         <tr><td>2020</td><td>последний год: весь остаток</td><td class="n">12,96</td><td class="n">100,00</td><td class="n">0</td></tr>
       </table></div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> линейно — 20 за 2016 год, 35 накоплено на 01.10.2017. Ускоренно — 40; 24; 14,4; 8,64; 12,96.</div>
+  <div class="answer"><b>Ответ:</b><div> линейно — 20 за 2016 год, 35 накоплено на 01.10.2017. Ускоренно — 40; 24; 14,4; 8,64; 12,96.</div></div>
 </div></details>
   <a class="back" href="#th21">К задачам темы 2.1</a>
 </article>
@@ -1185,7 +1261,7 @@ Y = 50 + 390 = 440</div></div></li>
         <tr><td>ОДДС</td><td>Не меняется: деньги не тратили</td></tr>
       </table></div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> резерв 158,4 тыс. руб.; вложения в балансе 561,6; прочие расходы в ОФР 158,4.</div>
+  <div class="answer"><b>Ответ:</b><div> резерв 158,4 тыс. руб.; вложения в балансе 561,6; прочие расходы в ОФР 158,4.</div></div>
 </div></details>
   <a class="back" href="#th21">К задачам темы 2.1</a>
 </article>
@@ -1224,13 +1300,13 @@ Y = 50 + 390 = 440</div></div></li>
 <text x="228" y="140" class="ts">+0,12 доход</text><text x="368" y="150" class="ts">−0,20 расход</text><text x="492" y="122" text-anchor="end" class="ts">+0,40 при продаже</text>
 <text x="80" y="218" text-anchor="middle" class="ts tm">покупка 18.04.16</text><text x="220" y="218" text-anchor="middle" class="ts tm">31.12.16</text><text x="360" y="218" text-anchor="middle" class="ts tm">31.12.17</text><text x="500" y="218" text-anchor="middle" class="ts tm">продажа 09.18</text>
 </svg></div><figcaption>Каждый 31 декабря стоимость подтягиваем к рынку: разница — прочий доход или расход. Результат продажи считаем от последней оценки.</figcaption></figure>
-  <div class="answer"><b>Ответ:</b> 2016 — в балансе 6,3 млн, прочий доход 120 тыс.; 2017 — 6,1 млн, прочий расход 200 тыс.; продажа — прибыль 400 тыс. руб. Совпадает с решением Паньковой.</div>
+  <div class="answer"><b>Ответ:</b><div> 2016 — в балансе 6,3 млн, прочий доход 120 тыс.; 2017 — 6,1 млн, прочий расход 200 тыс.; продажа — прибыль 400 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th21">К задачам темы 2.1</a>
 </article>
 </section>
 
-<section class="theme" id="th22">
+<section class="theme" id="th22" data-lms-topic="2.2">
 <div class="theme-head"><h2>2.2. Оборотные активы</h2><p>Запасы, денежные средства, расчеты с покупателями.</p></div>
 
 <div class="know"><div class="kblock">
@@ -1241,7 +1317,7 @@ Y = 50 + 390 = 440</div></div></li>
     <dt>Не включаем</dt><dd>управленческие расходы, хранение (если оно не часть технологии), потери от аварий, НДС к вычету, проценты по обычному кредиту</dd>
   </dl>
   <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k23.jpg" target="_blank" rel="noopener"><img src="img/k23.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Запасы: фактическая себестоимость"></a><figcaption>Консультация: Запасы: фактическая себестоимость</figcaption></figure><figure class="shot"><a href="img/l3_04.jpg" target="_blank" rel="noopener"><img src="img/l3_04.jpg" width="1100" height="778" loading="lazy" alt="Лекция 2.2, слайд 4"></a><figcaption>Лекция 2.2, слайд 4</figcaption></figure></div></div>
-<p class="rule">Закупка запасов — еще не расход: пока товар на складе, это актив.</p>
+<p class="rule"><span>Закупка запасов — еще не расход: пока товар на складе, это актив.</span></p>
   </div><div class="kblock"><p><b>Как списывать запасы, когда цены разные:</b></p>
   <ul>
     <li><b>ФИФО</b> — «первым пришел, первым ушел». Сначала списываем самую старую партию. На складе остаются последние, самые свежие цены.</li>
@@ -1260,20 +1336,20 @@ Y = 50 + 390 = 440</div></div></li>
 </div></div>
 
 <ul class="tasks-index">
-  <li><a href="#t22-11"><b>1.1</b>ФИФО</a></li>
-  <li><a href="#t22-12"><b>1.2</b>Средняя</a></li>
-  <li><a href="#t22-13"><b>1.3</b>Себестоимость запасов</a></li>
-  <li><a href="#t22-14"><b>1.4</b>Обесценение</a></li>
-  <li><a href="#t22-15"><b>1.5</b>ФИФО против средней</a></li>
-  <li><a href="#t22-21"><b>2.1</b>Виды потоков</a></li>
-  <li><a href="#t22-22"><b>2.2</b>Остаток денег</a></li>
-  <li><a href="#t22-23"><b>2.3</b>Анализ потоков</a></li>
-  <li><a href="#t22-24"><b>2.4</b>Поток или нет</a></li>
-  <li><a href="#t22-31"><b>3.1</b>Отсрочка платежа</a></li>
-  <li><a href="#t22-32"><b>3.2</b>Авансы</a></li>
-  <li><a href="#t22-33"><b>3.3</b>Просрочка</a></li>
-  <li><a href="#t22-34"><b>3.4</b>Структура дебиторки</a></li>
-  <li><a href="#t22-35"><b>3.5</b>Комплексная</a></li>
+  <li><a href="#t22-11"><b>1.1</b><span>ФИФО</span></a></li>
+  <li><a href="#t22-12"><b>1.2</b><span>Средняя</span></a></li>
+  <li><a href="#t22-13"><b>1.3</b><span>Себестоимость запасов</span></a></li>
+  <li><a href="#t22-14"><b>1.4</b><span>Обесценение</span></a></li>
+  <li><a href="#t22-15"><b>1.5</b><span>ФИФО против средней</span></a></li>
+  <li><a href="#t22-21"><b>2.1</b><span>Виды потоков</span></a></li>
+  <li><a href="#t22-22"><b>2.2</b><span>Остаток денег</span></a></li>
+  <li><a href="#t22-23"><b>2.3</b><span>Анализ потоков</span></a></li>
+  <li><a href="#t22-24"><b>2.4</b><span>Поток или нет</span></a></li>
+  <li><a href="#t22-31"><b>3.1</b><span>Отсрочка платежа</span></a></li>
+  <li><a href="#t22-32"><b>3.2</b><span>Авансы</span></a></li>
+  <li><a href="#t22-33"><b>3.3</b><span>Просрочка</span></a></li>
+  <li><a href="#t22-34"><b>3.4</b><span>Структура дебиторки</span></a></li>
+  <li><a href="#t22-35"><b>3.5</b><span>Комплексная</span></a></li>
 </ul>
 
 <!-- 1.1 -->
@@ -1318,7 +1394,7 @@ Y = 50 + 390 = 440</div></div></li>
 <text x="444" y="158" text-anchor="middle" class="ts tb">25.10 отпущено 70</text><text x="444" y="174" text-anchor="middle" class="ts tm">30×110 + 40×105 = 7 500</text>
 <text x="610" y="158" text-anchor="end" class="ts tb">остаток</text><text x="610" y="174" text-anchor="end" class="ts tm">20×105 = 2 100</text>
 </svg></div><figcaption>ФИФО списывает партии слева направо, от самой старой. На складе остается хвост последней партии — по самой свежей цене.</figcaption></figure>
-  <div class="answer"><b>Ответ:</b> остаток 20 ед. × 105 = 2 100 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> остаток 20 ед. × 105 = 2 100 руб.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1353,7 +1429,7 @@ Y = 50 + 390 = 440</div></div></li>
 Осталось: 90 шт. на 8 918,75 − 4 197,06 = 4 721,69
 Всего списано: 13 281,25 + 4 197,06 = 17 478,31</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> отпущено на 17 478,31 руб., остаток 90 шт. на 4 721,69 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> отпущено на 17 478,31 руб., остаток 90 шт. на 4 721,69 руб.</div></div>
   <p class="note">Если на семинаре считают одну среднюю за весь период: 22 200 / 420 = 52,857; отпущено 17 442,86, остаток 4 757,14.</p>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
@@ -1388,7 +1464,7 @@ Y = 50 + 390 = 440</div></div></li>
       <div class="calc">цена 100 000 + пошлины 8 000 + транспорт 5 000 + погрузка 2 000 + страховка 1 500 + сортировка 1 500 = 118 000</div></div></li>
     <li><div><p><b>Не включаем.</b> Проценты по кредиту — плата банку за деньги, а не за материалы; в запасы их включают только для «инвестиционных активов», которые долго создаются. Хранение у поставщика — не часть технологии. Управленческие расходы — общие расходы офиса.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> фактическая себестоимость 118 000 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> фактическая себестоимость 118 000 руб.</div></div>
   <p class="note">Если на семинаре проценты включают (в лекции они есть в списке с оговоркой), будет 121 000.</p>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
@@ -1429,7 +1505,7 @@ Y = 50 + 390 = 440</div></div></li>
 <rect x="72" y="91.6" width="44" height="98.4" rx="3" class="fa"><title>себест.: 80</title></rect><text x="94" y="85.6" text-anchor="middle" class="ts tb">80</text><text x="94" y="206" text-anchor="middle" class="ts tm">себест.</text><rect x="124" y="79.3" width="44" height="110.7" rx="3" class="box"><title>ЧСП: 90</title></rect><text x="146" y="73.3" text-anchor="middle" class="ts tb">90</text><text x="146" y="206" text-anchor="middle" class="ts tm">ЧСП</text><rect x="232" y="42.4" width="44" height="147.6" rx="3" class="box"><title>себест.: 120</title></rect><text x="254" y="36.4" text-anchor="middle" class="ts tb">120</text><text x="254" y="206" text-anchor="middle" class="ts tm">себест.</text><rect x="284" y="54.7" width="44" height="135.3" rx="3" class="fa"><title>ЧСП: 110</title></rect><text x="306" y="48.7" text-anchor="middle" class="ts tb">110</text><text x="306" y="206" text-anchor="middle" class="ts tm">ЧСП</text><rect x="392" y="116.2" width="44" height="73.8" rx="3" class="box"><title>себест.: 60</title></rect><text x="414" y="110.2" text-anchor="middle" class="ts tb">60</text><text x="414" y="206" text-anchor="middle" class="ts tm">себест.</text><rect x="444" y="122.3" width="44" height="67.7" rx="3" class="fa"><title>ЧСП: 55</title></rect><text x="466" y="116.3" text-anchor="middle" class="ts tb">55</text><text x="466" y="206" text-anchor="middle" class="ts tm">ЧСП</text>
 <text x="124" y="230" text-anchor="middle" class="tb">А → 80</text><text x="284" y="230" text-anchor="middle" class="tb">Б → 110</text><text x="444" y="230" text-anchor="middle" class="tb">В → 55</text>
 </svg></div><figcaption>По каждому продукту сравниваем себестоимость и чистую цену продажи и берем меньшую. Разница по Б и В — резерв.</figcaption></figure>
-  <div class="answer"><b>Ответ:</b> балансовая стоимость 84 000 руб., резерв 4 000 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> балансовая стоимость 84 000 руб., резерв 4 000 руб.</div></div>
   <div class="trap"><div><b>Где ошибаются.</b> Перекрывают убыток по Б и В «прибылью» по А. Тест по каждому виду отдельно: подорожание не учитываем.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
@@ -1470,7 +1546,7 @@ Y = 50 + 390 = 440</div></div></li>
 25.01: 18 483,16 + поступление 80 × 215 = 17 200 → 35 683,16 (170 шт.)</div></div></li>
     <li><div><p><b>Сравнение.</b> По ФИФО на складе остаются последние партии — по 205 и 215. Средняя смешивает все цены. Цены здесь то росли, то падали (200 → 210 → 205 → 215), поэтому разница всего 33 руб. Когда цены ровно растут, ФИФО дает больший остаток и меньшую себестоимость, а значит, большую прибыль.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> ФИФО — 35 650 руб., скользящая средняя — 35 683,16 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> ФИФО — 35 650 руб., скользящая средняя — 35 683,16 руб.</div></div>
   <p class="note">Средняя за месяц: 93 300 / 450 = 207,33; остаток 170 × 207,33 = 35 246,67.</p>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
@@ -1497,7 +1573,7 @@ Y = 50 + 390 = 440</div></div></li>
       <div class="calc">кредит получен 300 − погашено 100 − дивиденды 80 = 120 тыс.
 Итого: текущая 115 − инвестиционная 150 + финансовая 120 = 85 тыс.</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> текущая +115 000, инвестиционная (150 000), финансовая +120 000, всего +85 000 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> текущая +115 000, инвестиционная (150 000), финансовая +120 000, всего +85 000 руб.</div></div>
   <p class="note">Если подрядчик строит здание или монтирует оборудование, его аванс — инвестиционная деятельность.</p>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
@@ -1539,7 +1615,7 @@ Y = 50 + 390 = 440</div></div></li>
         <tr class="sum"><td>Остаток на конец</td><td></td><td class="n">481 000</td></tr>
       </table></div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> остаток на конец января 481 000 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> остаток на конец января 481 000 руб.</div></div>
   <div class="trap"><div><b>Заметь.</b> Основная деятельность ушла в минус (−109 000). Деньги выросли только благодаря кредиту. Это пригодится для вопроса «почему денег стало больше, а бизнес слабый».</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
@@ -1565,7 +1641,7 @@ Y = 50 + 390 = 440</div></div></li>
 Итого: 250 − 450 + 300 = 100 тыс.</div></div></li>
     <li><div><p><b>Анализ.</b> Основная деятельность приносит деньги (+250 000) — это хорошо. Компания вкладывается в развитие (−450 000). Своих денег на это не хватает: разрыв 200 000 закрыт новым долгом — чистый прирост кредитов 500 000. При этом выплачено 200 000 дивидендов, то есть фактически в долг. Долговая нагрузка растет. Ситуация нормальная, если инвестиции окупятся, но дивиденды лучше сдерживать.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> текущая +250 000, инвестиционная (450 000), финансовая +300 000, деньги выросли на 100 000 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> текущая +250 000, инвестиционная (450 000), финансовая +300 000, деньги выросли на 100 000 руб.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1596,7 +1672,7 @@ Y = 50 + 390 = 440</div></div></li>
       <tr><td>8</td><td>Нет</td><td>Перевод между своими счетами</td></tr>
     </table></div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> потоки — 2, 3, 6 и проценты 5 000 из операции 5. Остальные — нет.</div>
+  <div class="answer"><b>Ответ:</b><div> потоки — 2, 3, 6 и проценты 5 000 из операции 5. Остальные — нет.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1636,7 +1712,7 @@ Y = 50 + 390 = 440</div></div></li>
       <tr><td>30.01</td><td>В заплатил</td><td class="n">—</td><td class="n">0</td><td class="n">800 000</td></tr>
     </table></div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> выручка за январь 300 000, дебиторка на конец 0, деньги 800 000 руб. Совпадает с решением Паньковой.</div>
+  <div class="answer"><b>Ответ:</b><div> выручка за январь 300 000, дебиторка на конец 0, деньги 800 000 руб.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1684,7 +1760,7 @@ Y = 50 + 390 = 440</div></div></li>
 <text x="60" y="208" text-anchor="middle" class="ts tm">01.01</text><text x="140" y="208" text-anchor="middle" class="ts tm">10.01</text><text x="220" y="208" text-anchor="middle" class="ts tm">15.01</text><text x="300" y="208" text-anchor="middle" class="ts tm">20.02</text><text x="380" y="208" text-anchor="middle" class="ts tm">25.02</text><text x="460" y="208" text-anchor="middle" class="ts tm">10.03</text>
 <text x="140" y="226" text-anchor="middle" class="ts">аванс</text><text x="220" y="226" text-anchor="middle" class="ts">отгрузка</text><text x="300" y="226" text-anchor="middle" class="ts">аванс</text><text x="380" y="226" text-anchor="middle" class="ts">отгрузка</text><text x="460" y="226" text-anchor="middle" class="ts">оплата</text>
 </svg></div><figcaption>Аванс — наш долг: пунктир поднимается. Отгрузка гасит долг, а все, что отгрузили сверх аванса, покупатель должен нам — сплошная линия.</figcaption></figure>
-  <div class="answer"><b>Ответ:</b> выручка за квартал 250 000. Кредиторка: 50 000 → 0 → 75 000 → 0. На конец квартала дебиторка 50 000, деньги 700 000. Совпадает с решением Паньковой.</div>
+  <div class="answer"><b>Ответ:</b><div> выручка за квартал 250 000. Кредиторка: 50 000 → 0 → 75 000 → 0. На конец квартала дебиторка 50 000, деньги 700 000.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1723,7 +1799,7 @@ Y = 50 + 390 = 440</div></div></li>
 Доля: 380 000 / всего 530 000 = 71,7%</div></div></li>
     <li><div><p><b>Вывод.</b> Почти три четверти долгов просрочены — качество плохое. По Дельте и Эпсилону стоит создать резерв по сомнительным долгам (прочий расход). С Бетой и Гаммой — напоминания, претензии, остановка новых отгрузок.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> просрочено 380 000 руб. из 530 000 (71,7%).</div>
+  <div class="answer"><b>Ответ:</b><div> просрочено 380 000 руб. из 530 000 (71,7%).</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1751,7 +1827,7 @@ Y = 50 + 390 = 440</div></div></li>
     </table></div></div></li>
     <li><div><p><b>Вывод.</b> Структура типичная для торговли: три четверти — долги покупателей. Их качество без анализа сроков не оценить: см. задачу 3.3.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> покупатели 75,5%, авансы 15,1%, бюджет 4,7%, подотчет 2,8%, прочие 1,9%.</div>
+  <div class="answer"><b>Ответ:</b><div> покупатели 75,5%, авансы 15,1%, бюджет 4,7%, подотчет 2,8%, прочие 1,9%.</div></div>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
@@ -1778,21 +1854,21 @@ Y = 50 + 390 = 440</div></div></li>
     <li><div><p><b>Деньги.</b> Пришли и оплаты долгов, и новые авансы.</p>
       <div class="calc">оплаты покупателей 2 200 000 + новые авансы 300 000 = 2 500 000</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> дебиторка на конец 250 000; авансы на конец 250 000; поступления от покупателей 2 500 000 руб. Выручка за период: 2 000 000 + 150 000 − 50 000 = 2 100 000.</div>
+  <div class="answer"><b>Ответ:</b><div> дебиторка на конец 250 000; авансы на конец 250 000; поступления от покупателей 2 500 000 руб. Выручка за период: 2 000 000 + 150 000 − 50 000 = 2 100 000.</div></div>
   <p class="note">Если 150 000 уже входят в 2 000 000, дебиторка на конец будет 100 000, а выручка 1 950 000.</p>
 </div></details>
   <a class="back" href="#th22">К задачам темы 2.2</a>
 </article>
 </section>
 
-<section class="theme" id="th23">
+<section class="theme" id="th23" data-lms-topic="2.3">
 <div class="theme-head"><h2>2.3. Обязательства, капитал, доходы, расходы</h2><p>Кредиты, зарплата, резервы, НДС, признание выручки, уставный и резервный капитал.</p></div>
 
 <div class="know"><div class="kblock">
   <h3>Что нужно знать</h3>
   <p><b>Кредит.</b> Получили — деньги ↑ и долг ↑, это <b>не доход</b>. Вернули тело — деньги ↓ и долг ↓, это <b>не расход</b>. Расход — только <b>проценты</b> (прочий расход).</p>
   <div class="calc">Проценты за месяц = сумма кредита × годовая ставка / 12</div>
-  <p class="rule">Получение кредита не увеличивает прибыль. Расход — только проценты.</p>
+  <p class="rule"><span>Получение кредита не увеличивает прибыль. Расход — только проценты.</span></p>
   <div class="shots-wrap"><div class="shots"><figure class="shot"><a href="img/k31.jpg" target="_blank" rel="noopener"><img src="img/k31.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Почему кредит — не доход"></a><figcaption>Консультация: Почему кредит — не доход</figcaption></figure><figure class="shot"><a href="img/l4_08.jpg" target="_blank" rel="noopener"><img src="img/l4_08.jpg" width="1100" height="778" loading="lazy" alt="Лекция 2.3, слайд 8"></a><figcaption>Лекция 2.3, слайд 8</figcaption></figure><figure class="shot"><a href="img/k29.jpg" target="_blank" rel="noopener"><img src="img/k29.jpg" width="1100" height="619" loading="lazy" alt="Консультация: Карта обязательств"></a><figcaption>Консультация: Карта обязательств</figcaption></figure><figure class="shot"><a href="img/l4_04.jpg" target="_blank" rel="noopener"><img src="img/l4_04.jpg" width="1100" height="778" loading="lazy" alt="Лекция 2.3, слайд 4"></a><figcaption>Лекция 2.3, слайд 4</figcaption></figure></div></div>
   </div><div class="kblock"><p><b>Зарплата.</b> Начислили — расход и долг перед работником. Из начисленного удерживаем НДФЛ 13% — это деньги работника, мы только передаем их государству. На руки = начислено − НДФЛ − другие удержания. Страховые взносы (~30%) компания платит <b>сверху</b>, за свой счет.</p>
   <figure class="fig"><div class="sv"><svg viewBox="0 0 560 205" role="img" aria-label="Зарплата 100 000: на руки 87 000, НДФЛ 13 000 в бюджет; сверху компания платит взносы 30 000; всего затраты около 130 200" style="min-width:460px">
@@ -1835,19 +1911,19 @@ Y = 50 + 390 = 440</div></div></li>
 </div></div>
 
 <ul class="tasks-index">
-  <li><a href="#t23-1"><b>1</b>Операции января</a></li>
-  <li><a href="#t23-2"><b>2</b>Кредит 800 000</a></li>
-  <li><a href="#t23-3"><b>3</b>Кредит 620 000</a></li>
-  <li><a href="#t23-4"><b>4</b>Подотчет и удержания</a></li>
-  <li><a href="#t23-5"><b>5</b>Сверхурочные</a></li>
-  <li><a href="#t23-6"><b>6</b>Зарплата по КТУ</a></li>
-  <li><a href="#t23-7"><b>7</b>Гарантийный резерв</a></li>
-  <li><a href="#t23-8"><b>8</b>Три ситуации с резервами</a></li>
-  <li><a href="#t23-9"><b>9</b>Признание доходов</a></li>
-  <li><a href="#t23-10"><b>10</b>Аренда вперед</a></li>
-  <li><a href="#t23-11"><b>11</b>Театр</a></li>
-  <li><a href="#t23-12"><b>12</b>Уставный капитал АО</a></li>
-  <li><a href="#t23-13"><b>13</b>Резервный капитал</a></li>
+  <li><a href="#t23-1"><b>1</b><span>Операции января</span></a></li>
+  <li><a href="#t23-2"><b>2</b><span>Кредит 800 000</span></a></li>
+  <li><a href="#t23-3"><b>3</b><span>Кредит 620 000</span></a></li>
+  <li><a href="#t23-4"><b>4</b><span>Подотчет и удержания</span></a></li>
+  <li><a href="#t23-5"><b>5</b><span>Сверхурочные</span></a></li>
+  <li><a href="#t23-6"><b>6</b><span>Зарплата по КТУ</span></a></li>
+  <li><a href="#t23-7"><b>7</b><span>Гарантийный резерв</span></a></li>
+  <li><a href="#t23-8"><b>8</b><span>Три ситуации с резервами</span></a></li>
+  <li><a href="#t23-9"><b>9</b><span>Признание доходов</span></a></li>
+  <li><a href="#t23-10"><b>10</b><span>Аренда вперед</span></a></li>
+  <li><a href="#t23-11"><b>11</b><span>Театр</span></a></li>
+  <li><a href="#t23-12"><b>12</b><span>Уставный капитал АО</span></a></li>
+  <li><a href="#t23-13"><b>13</b><span>Резервный капитал</span></a></li>
 </ul>
 
 <!-- 1 -->
@@ -1901,7 +1977,7 @@ Y = 50 + 390 = 440</div></div></li>
       <tr class="sum"><td>Итого</td><td class="n neg">−639</td><td class="n neg">−119</td><td class="n neg">−520</td></tr>
     </table></div><p>Проверка: −639 = −119 + (−520). Сошлось.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> активы −639, обязательства −119, капитал −520 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> активы −639, обязательства −119, капитал −520 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -1943,7 +2019,7 @@ Y = 50 + 390 = 440</div></div></li>
 <text x="403" y="150" text-anchor="middle" class="ts">не оплачено 1,5 мес. = 16 000</text>
 <text x="430" y="172" text-anchor="middle" class="ts tb">31.12.2024: долг = 800 000 + 16 000 = 816 000</text>
 </svg></div><figcaption>Проценты начисляются каждый месяц, а платятся раз в квартал. На 31.12 с последнего платежа прошло полтора месяца — эти проценты и есть долг сверх тела кредита.</figcaption></figure>
-  <div class="answer"><b>Ответ:</b> проценты 10 666,67 в месяц, 32 000 за квартал, 160 000 всего; долг на 31.12.2024 — 816 000 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> проценты 10 666,67 в месяц, 32 000 за квартал, 160 000 всего; долг на 31.12.2024 — 816 000 руб.</div></div>
   <div class="trap"><div><b>Заметь.</b> На 31.12.2024 до возврата меньше года, поэтому кредит в балансе переходит из долгосрочных обязательств в краткосрочные.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
@@ -1970,7 +2046,7 @@ Y = 50 + 390 = 440</div></div></li>
       <div class="calc">Проценты: 10 850 в месяц × 3,7 месяца = 40 145
 Долг: тело 620 000 + 40 145 = 660 145</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> возврат 815 300 руб.; долг на 31.12.2025 ≈ 660 145 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> возврат 815 300 руб.; долг на 31.12.2025 ≈ 660 145 руб.</div></div>
   <p class="note">По дням: 620 000 × 21% × 112 / 365 → долг 659 951,78. Если строго по кварталам договора — один квартал: 652 550.</p>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
@@ -1998,7 +2074,7 @@ Y = 50 + 390 = 440</div></div></li>
 4) к выплате: зарплата 48 000 − удержания 13 440 = 34 560</div></div></li>
     <li><div><p><b>5) Обязательства.</b> Перед работником — 34 560 (гасится 05.09). Перед бюджетом — НДФЛ 6 240. Перед банком работника — 6 800: мы их удержали и должны перечислить. Плюс компания за свой счет должна страховые взносы (~30% от 48 000 ≈ 14 400) и взнос на травматизм.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> остаток подотчета 400; НДФЛ 6 240; удержания 13 440; к выплате 34 560 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> остаток подотчета 400; НДФЛ 6 240; удержания 13 440; к выплате 34 560 руб.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -2026,7 +2102,7 @@ Y = 50 + 390 = 440</div></div></li>
 Зарплата: оклад 36 000 + 1 657,89 = 37 657,89
 НДФЛ: 37 657,89 × 13% = 4 895,53 → 4 896</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> зарплата 37 657,89 руб., НДФЛ 4 896 руб., на руки 32 761,89 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> зарплата 37 657,89 руб., НДФЛ 4 896 руб., на руки 32 761,89 руб.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -2057,7 +2133,7 @@ Y = 50 + 390 = 440</div></div></li>
       </table></div></div></li>
     <li><div><div class="calc">Главбух: начислено 160 000 (1,6 × 100 000) − НДФЛ 20 800 (160 000 × 13%) − долг по займу 23 000 − проценты 600 = 115 600</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> 170 000 / 140 000 / 160 000 / 130 000, НДФЛ всего 78 000; главбуху к выдаче 115 600 руб.</div>
+  <div class="answer"><b>Ответ:</b><div> 170 000 / 140 000 / 160 000 / 130 000, НДФЛ всего 78 000; главбуху к выдаче 115 600 руб.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -2079,7 +2155,7 @@ Y = 50 + 390 = 440</div></div></li>
       <p class="why">Резерв создаем в 2024 году — в том же году, когда продали товар и получили выручку. Расход «приклеен» к своей выручке.</p></div></li>
     <li><div><p><b>Ремонт на 35 тыс.</b> Списываем из резерва: резерв −35, детали со склада −11, долг по зарплате рабочему +24. На финансовый результат года ремонта <b>не влияет</b> — расход уже учли в 2024 году, когда создали резерв.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> резерв 2,6 млн руб.; ремонт покрывается из резерва и на результат года ремонта не влияет.</div>
+  <div class="answer"><b>Ответ:</b><div> резерв 2,6 млн руб.; ремонт покрывается из резерва и на результат года ремонта не влияет.</div></div>
   <p class="note">Если резерв закончится, ремонт сверх него — расход текущего года. Неиспользованный остаток после окончания гарантии — прочий доход.</p>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
@@ -2107,7 +2183,7 @@ Y = 50 + 390 = 440</div></div></li>
       <p class="why">Даты в условии противоречат друг другу (сократить до апреля 2023, а объявить в ноябре 2023). Ориентируемся на момент объявления.</p></div></li>
     <li><div><p><b>Разлив нефти.</b> Закон не обязывает, компания никогда не обещала чистить загрязнения и раньше избегала таких трат. Обязанности, которой нельзя избежать, нет — <b>резерв не создаем</b>, пишем об аварии в пояснениях. Если появится иск или требование надзорного органа и проигрыш вероятен, тогда резерв.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> 1 — резерв на 31.12.2023, уточнить в 2024; 2 — резерв 4,7 млн на 31.12.2023; 3 — резерв не создается, раскрытие в пояснениях.</div>
+  <div class="answer"><b>Ответ:</b><div> 1 — резерв на 31.12.2023, уточнить в 2024; 2 — резерв 4,7 млн на 31.12.2023; 3 — резерв не создается, раскрытие в пояснениях.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -2137,7 +2213,7 @@ Y = 50 + 390 = 440</div></div></li>
     <li><div><p><b>Билеты.</b> В октябре — аванс 150 тыс. Выручка в декабре, когда выставка состоится.</p></div></li>
     <li><div><p><b>Программа.</b> Разработка 40 тыс. готова на 20% — выручка 8 тыс. (если применяем признание по степени готовности). Из предоплаты 18 тыс. остается долгом 10 тыс. Поддержка 10 тыс. — выручка в течение года после ввода программы.</p></div></li>
   </ol>
-  <div class="answer"><b>Главное правило:</b> выручка — когда отдали товар или сделали работу; деньги заранее — долг; деньги собственников и займы — не доход вообще.</div>
+  <div class="answer"><b>Главное правило:</b><div> выручка — когда отдали товар или сделали работу; деньги заранее — долг; деньги собственников и займы — не доход вообще.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -2158,7 +2234,7 @@ Y = 50 + 390 = 440</div></div></li>
 2023 год: январь + февраль = 2 × 23 = 46</div>
       <p class="why">На 31.12.2022 эти 46 тыс. — актив (аванс выданный): заплатили, а аренду еще не получили.</p></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> расходы на аренду за 2023 год по этому платежу — 46 тыс. руб.</div>
+  <div class="answer"><b>Ответ:</b><div> расходы на аренду за 2023 год по этому платежу — 46 тыс. руб.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
@@ -2188,7 +2264,7 @@ Y = 50 + 390 = 440</div></div></li>
       <div class="calc">400 × 5 040 = 2 016 000 с НДС
 2 016 000 / 1,22 = 1 652 459,02 без НДС</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> после третьего спектакля 897 049,18 руб.; посещаемость на выручку не влияет; за год 1 652 459,02 руб. (без НДС).</div>
+  <div class="answer"><b>Ответ:</b><div> после третьего спектакля 897 049,18 руб.; посещаемость на выручку не влияет; за год 1 652 459,02 руб. (без НДС).</div></div>
   <p class="note">Считаем, что 1 200 — цена с НДС, как и абонемент. Если без НДС, после третьего спектакля выйдет около 948 984.</p>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
@@ -2220,7 +2296,7 @@ Y = 50 + 390 = 440</div></div></li>
     <li><div><div class="calc">Оплачено: деньги 120 + основные средства 140 + НМА 30 = 290
 Не оплачено: уставный капитал 300 − 290 = 10</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> после регистрации долг 300; оплачено не полностью, остаток долга 10 тыс. руб. Капитал и валюта выросли на 300 при регистрации, оплата их не меняет.</div>
+  <div class="answer"><b>Ответ:</b><div> после регистрации долг 300; оплачено не полностью, остаток долга 10 тыс. руб. Капитал и валюта выросли на 300 при регистрации, оплата их не меняет.</div></div>
   <p class="note">По новой форме баланса (ФСБУ 4/2023) неоплаченные вклады показываются в разделе III в скобках, строкой «Собственные акции, принадлежащие обществу; задолженность акционеров по оплате акций». Тогда при регистрации капитал и валюта баланса не меняются, а растут при оплате. По старой форме и на счетах учета — дебиторская задолженность (75): при регистрации УК ↑ и дебиторка ↑. На КР напиши, по какой форме считаешь.</p>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
@@ -2240,19 +2316,23 @@ Y = 50 + 390 = 440</div></div></li>
     <li><div><p><b>Покрытие убытка 60.</b> Резервный капитал −60, непокрытый убыток уменьшился на 60 (то есть +60).</p>
       <div class="calc">Резервный капитал: 0 + отчислено 160 − покрыт убыток 60 = 100</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> резервный капитал 100 тыс. руб.; общий капитал и валюта баланса не изменились.</div>
+  <div class="answer"><b>Ответ:</b><div> резервный капитал 100 тыс. руб.; общий капитал и валюта баланса не изменились.</div></div>
 </div></details>
   <a class="back" href="#th23">К задачам темы 2.3</a>
 </article>
 </section>
 
-<div id="m2-topics"></div>
+<div id="m2-mount"></div>
+
+<section class="theme" id="m2-traps"></section>
+
+<div id="questions-bank">
 
 <section class="theme" id="theory">
-<div class="theme-head"><h2>Теория: контрольные вопросы (Темы 1–7)</h2><p>Все контрольные вопросы по финансовому и управленческому учету. Ответ на 5 баллов строится так: определение → 2–4 признака или формула → пример → влияние на отчетность или управленческое решение.</p></div>
+<div class="theme-head"><h2>Теория: контрольные вопросы (Темы 1–7)</h2><p>Полная база из <b id="index-qa-count">302</b> контрольных вопросов (в тренажере — 324 карточки вместе с формулами и правилами). Сильный ответ строится по схеме: определение → 2–4 признака или формула → пример → влияние на отчетность или управленческое решение.</p></div>
 
-<nav class="qa-index" aria-label="Темы вопросов"><a href="#qt1">Тема 1 <small>36</small></a><a href="#qt21">2.1 Внеоборотные <small>78</small></a><a href="#qt22">2.2 Оборотные <small>14</small></a><a href="#qt23">2.3 Обязательства и капитал <small>46</small></a></nav>
-<p class="note">Вопросы с меткой <span class="chip hit">было</span> уже попадались на КР (9 шт.). Тренироваться удобнее в <a href="trainer.html#cards">тренажере</a>: там ответ скрыт, пока не вспомнишь.</p>
+<nav class="qa-index" aria-label="Темы вопросов"><a href="#qt1"><span>Тема 1</span> <small>36</small></a><a href="#qt21"><span>2.1 Внеоборотные</span> <small>78</small></a><a href="#qt22"><span>2.2 Оборотные</span> <small>14</small></a><a href="#qt23"><span>2.3 Обязательства и капитал</span> <small>46</small></a></nav>
+<p class="note">Вопросы с меткой <span class="chip hit">базовый</span> — 9 ключевых вопросов Модуля 1. Тренироваться удобнее в <a href="trainer.html#cards">тренажере</a>: там ответ скрыт, пока не вспомнишь.</p>
 <div class="qa-how">
   <div><b>1</b><span>Определение одной фразой</span></div>
   <div><b>2</b><span>Признаки, элементы, виды — списком</span></div>
@@ -2261,7 +2341,7 @@ Y = 50 + 390 = 440</div></div></li>
 </div>
 
 <div class="sol-toolbar" id="qaToolbar">
-  <span>Ответы скрыты для самопроверки.</span>
+  <span>Ответы скрыты — сначала сформулируй ответ сам.</span>
   <div class="sol-btns">
     <button type="button" class="sol-btn" data-qa-all="open">Раскрыть все ответы</button>
     <button type="button" class="sol-btn" data-qa-all="close">Свернуть все ответы</button>
@@ -2270,7 +2350,7 @@ Y = 50 + 390 = 440</div></div></li>
 <!-- ТЕМА 1 -->
 <h3 class="qa-topic" id="qt1">Тема 1. Правовые и методологические основы учета</h3>
 
-<div class="qa"><p class="q">Какие основные характеристики содержатся в определении финансового (бухгалтерского) учета? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Какие основные характеристики содержатся в определении финансового (бухгалтерского) учета? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a">Финансовый учет — процесс <b>сплошного, непрерывного и документального</b> сбора, измерения, регистрации и обобщения финансовой информации о хозяйствующем субъекте для обоснования суждений и принятия решений. Признаки: сплошной (все операции), непрерывный (без перерывов), документальный (каждая запись — на основании первичного документа), в денежном измерении. Результат учета — финансовая (бухгалтерская) отчетность.</p>
 </div></details></div>
@@ -2335,7 +2415,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">По принадлежности и срочности. Раздел III «Капитал и резервы» — собственные источники. Раздел IV «Долгосрочные обязательства» — со сроком погашения больше 12 месяцев. Раздел V «Краткосрочные обязательства» — до 12 месяцев: кредиторская задолженность, краткосрочные кредиты.</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Чем внеоборотные активы отличаются от оборотных? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Чем внеоборотные активы отличаются от оборотных? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a"><b>Срок:</b> внеоборотные используются больше 12 месяцев, оборотные — до 12 месяцев или в течение одного операционного цикла. <b>Перенос стоимости:</b> внеоборотные переносят стоимость на расходы частями, через амортизацию, и сохраняют форму. Оборотные потребляются целиком за один цикл и меняют форму: деньги → материалы → продукция → дебиторка → деньги. <b>Примеры внеоборотных:</b> здание, станок, патент, акции другой компании, купленные на годы. <b>Примеры оборотных:</b> сырье, товары, дебиторская задолженность покупателей, деньги на счете.</p>
 </div></details></div>
@@ -2409,7 +2489,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">Взносы собственников и эмиссия акций. Получение и погашение кредитов и займов. Выпуск и погашение облигаций. Выкуп собственных акций. Выплата дивидендов.</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Какие принципы и допущения финансового учета можно выделить? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Какие принципы и допущения финансового учета можно выделить? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a"><b>Допущения учетной политики:</b> имущественная обособленность, непрерывность деятельности, временная определенность фактов хозяйственной жизни, последовательность применения учетной политики. <b>Требования к учетной политике:</b> полнота, осмотрительность, приоритет содержания перед формой, нейтральность, существенность, своевременность, рациональность. <b>Требования к финансовой отчетности:</b> полнота раскрытия, достоверность, нейтральность, существенность, последовательность, сопоставимость (данные минимум за два года).</p>
 </div></details></div>
@@ -2449,7 +2529,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">Факты относятся к тому периоду, в котором произошли, независимо от того, когда пришли или ушли деньги. Это основа метода начисления. Пример: 25 августа заплатили аренду за сентябрь 30 тыс. руб. Расход — сентября, а в августе это аванс выданный (актив).</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Раскройте смысл критериев признания доходов. В чем смысл принципа соотнесения затрат и доходов? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Раскройте смысл критериев признания доходов. В чем смысл принципа соотнесения затрат и доходов? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a">Выручка признается при пяти условиях (ПБУ 9/99): 1) у организации есть право на выручку по договору; 2) сумму можно определить; 3) есть уверенность, что экономические выгоды увеличатся (покупатель заплатит); 4) право собственности или риски перешли к покупателю, работа принята; 5) расходы по операции можно определить. Принцип соотнесения (соответствия): расходы признаются в том же периоде, что и доходы, ради которых понесены. Себестоимость проданного товара — расход периода продажи, а не периода покупки.</p>
 </div></details></div>
@@ -2492,7 +2572,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">Первоначальная (или переоцененная) стоимость минус накопленная амортизация и обесценение. Именно она стоит в балансе.</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Что такое первоначальная стоимость ОС? Какие затраты в нее включаются? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Что такое первоначальная стоимость ОС? Какие затраты в нее включаются? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a">Все фактические затраты на приобретение или создание объекта и доведение его до пригодного к использованию состояния. <b>Включаются:</b> цена поставщику без НДС к вычету, доставка, монтаж и наладка, пошлины, услуги посредников, проценты по кредиту, если объект — инвестиционный актив, будущие затраты на демонтаж (оценочное обязательство). <b>Не включаются:</b> обучение персонала, общехозяйственные расходы, проценты по кредиту на готовый объект, затраты после ввода в эксплуатацию, потери от простоя.</p>
 </div></details></div>
@@ -2504,7 +2584,7 @@ Y = 50 + 390 = 440</div></div></li>
 
 <div class="qa"><p class="q">Что такое амортизация? С какого момента она начинается, когда приостанавливается и прекращается?</p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
-<p class="a">Постепенное распределение амортизируемой стоимости объекта на расходы в течение срока полезного использования. Начинается с 1-го числа месяца, следующего за вводом в эксплуатацию, — всегда, даже если объект ввели 1-го числа (правило ассистента Паньковой для КР). По ФСБУ 6/2020 при простое не приостанавливается. Прекращается при выбытии объекта и тогда, когда ликвидационная стоимость стала больше или равна балансовой. Земля и объекты, свойства которых не меняются, не амортизируются.</p>
+<p class="a">Постепенное распределение амортизируемой стоимости объекта на расходы в течение срока полезного использования. Начинается с 1-го числа месяца, следующего за вводом в эксплуатацию, — всегда, даже если объект ввели 1-го числа (единое правило курса). По ФСБУ 6/2020 при простое не приостанавливается. Прекращается при выбытии объекта и тогда, когда ликвидационная стоимость стала больше или равна балансовой. Земля и объекты, свойства которых не меняются, не амортизируются.</p>
 </div></details></div>
 
 <div class="qa"><p class="q">Как амортизация влияет на статьи бухгалтерского баланса?</p>
@@ -2616,7 +2696,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">Обязательства с неопределенной суммой или сроком. В ПС включают обязательство по будущему демонтажу объекта, его утилизации и восстановлению окружающей среды, если обязанность возникает при приобретении или установке. Пример: нефтяная вышка, которую по лицензии нужно демонтировать. Сумму дисконтируют на дату признания.</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Что такое капитализация процентов? Когда проценты включаются в первоначальную стоимость ОС? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Что такое капитализация процентов? Когда проценты включаются в первоначальную стоимость ОС? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a">Включение процентов по кредиту в стоимость актива вместо расходов (ПБУ 15/2008). Это возможно только для <b>инвестиционного актива</b> — объекта, который долго и дорого создается: строительство здания, монтаж сложной линии. Проценты, начисленные до ввода объекта в эксплуатацию, входят в ПС. После ввода — прочие расходы. Проценты по кредиту на покупку готового оборудования — сразу прочие расходы.</p>
 </div></details></div>
@@ -2864,7 +2944,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a"><b>Включаются</b> (ФСБУ 5/2019): цена поставщику без НДС к вычету, доставка, страхование груза, таможенные пошлины, сертификация, услуги посредников, затраты на доведение до пригодного состояния. <b>Не включаются:</b> хранение на своем складе, реклама и маркетинг, общехозяйственные расходы, сверхнормативные потери, НДС к вычету. Авансы и оплаты поставщику — это расчеты, а не затраты: их тоже не складывают.</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Чем отличается метод средней себестоимости от метода ФИФО? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Чем отличается метод средней себестоимости от метода ФИФО? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a"><b>ФИФО:</b> запасы списываются в порядке поступления, первыми — самые ранние партии, остаток — по ценам последних партий. <b>Средняя:</b> все единицы оцениваются по средней цене = общая стоимость / общее количество. При росте цен ФИФО дает меньшую себестоимость продаж, большую прибыль и больший остаток запасов, а средняя сглаживает колебания. Общая сумма «списано + остаток» в обоих методах одна и та же.</p>
 </div></details></div>
@@ -2990,7 +3070,7 @@ Y = 50 + 390 = 440</div></div></li>
 <div class="calc">Платежи поставщикам = Закупки без НДС + НДС с закупок − ΔКЗ поставщикам + ΔДЗ по авансам выданным</div>
 </div></details></div>
 
-<div class="qa"><p class="q">Как ведутся расчеты с персоналом по оплате труда? Как начисляются НДФЛ, страховые взносы и взносы НСиПЗ? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Как ведутся расчеты с персоналом по оплате труда? Как начисляются НДФЛ, страховые взносы и взносы НСиПЗ? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a">1) Начисление зарплаты: затраты (производство, управленческие, коммерческие) ↑, кредиторка перед персоналом ↑. 2) НДФЛ удерживается из зарплаты работника, обычно 13%: долг перед работником ↓, долг перед бюджетом ↑. При выплате налог перечисляют в бюджет. 3) Страховые взносы 30% и взносы от несчастных случаев 0,2–8,5% начисляет работодатель <b>сверх</b> зарплаты: затраты ↑, долг перед Социальным фондом ↑. 4) Выплата: долг перед персоналом ↓, деньги ↓. Зарплату платят дважды в месяц: аванс и окончательный расчет.</p>
 <div class="calc">Начислено 100 → НДФЛ 13 → на руки 87; взносы 30 + 0,2 сверху
@@ -3022,7 +3102,7 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">Доход от обычной деятельности: продажа продукции, товаров, работ, услуг. Формы: деньги, дебиторская задолженность, неденежная форма (бартер). Для банка выручка — проценты, для арендодателя — арендная плата.</p>
 </div></details></div>
 
-<div class="qa"><p class="q">Каковы условия признания выручки? <span class="chip hit">было</span></p>
+<div class="qa"><p class="q">Каковы условия признания выручки? <span class="chip hit">базовый</span></p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <p class="a">Пять условий одновременно (ПБУ 9/99): 1) право на выручку по договору; 2) сумму можно определить; 3) есть уверенность в получении выгод; 4) право собственности перешло к покупателю, работа принята; 5) расходы по операции можно определить. Если хоть одно не выполнено, полученные деньги — кредиторка, а не выручка. С 2027 года вводится ФСБУ 9/2025 «Доходы».</p>
 </div></details></div>
@@ -3137,7 +3217,7 @@ Y = 50 + 390 = 440</div></div></li>
 <div class="qa"><p class="q">Как НП связана с чистой прибылью, резервным капиталом и дивидендами?</p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
 <div class="calc">НП на конец = НП на начало + Чистая прибыль − Дивиденды начисленные − Отчисления в резервный капитал</div>
-<p class="a">На КР 19–20 октября у половины не сошелся баланс именно из-за этой формулы: забывали НП на начало.</p>
+<p class="a">Чаще всего баланс не сходится именно из-за этой формулы: забывают НП на начало.</p>
 </div></details></div>
 
 <div class="qa"><p class="q">Когда возникает непокрытый убыток? Его динамика.</p>
@@ -3183,11 +3263,10 @@ Y = 50 + 390 = 440</div></div></li>
 </div></details></div>
 
 <div id="m2-qa-wrap"></div>
-<a class="back" href="#plan">К плану</a>
 </section>
 
 <section class="theme" id="judge">
-<div class="theme-head"><h2>Управленческое суждение</h2><p>К каждой задаче на КР — вопрос вида «директор предлагает X: как это повлияет на прибыль и баланс?». Ниже метод, типовые ситуации по шести темам КР, разбор задания 1 из варианта 1 и ответы на дискуссионные вопросы из задачника.</p></div>
+<div class="theme-head"><h2>Управленческое суждение</h2><p>К расчетным задачам добавляется вопрос вида «директор предлагает X: как это повлияет на прибыль и баланс?». Ниже метод из 5 шагов, типовые ситуации, комплексный пример и ответы на дискуссионные вопросы.</p></div>
 
 <h3 class="kr-h">Как отвечать: 5 шагов</h3>
 <ol class="steps">
@@ -3213,11 +3292,11 @@ Y = 50 + 390 = 440</div></div></li>
   <tr><td>Выплатить дивиденды при нехватке денег</td><td>=</td><td>Деньги ↓, НП ↓</td><td>↓</td><td>Законно при прибыли, но бьет по ликвидности</td></tr>
   <tr><td>Выкупить собственные акции</td><td>=</td><td>Деньги ↓, капитал ↓</td><td>↓</td><td>Прибыль на акцию ↑, ликвидность ↓</td></tr>
 </table></div>
-<p class="rule">Главный ответ почти на любое «улучшение прибыли» в учете: экономика не изменилась, денег больше не стало, расход просто перенесли в будущее. Налог при этом может вырасти уже сейчас.</p>
+<p class="rule"><span>Главный ответ почти на любое «улучшение прибыли» в учете: экономика не изменилась, денег больше не стало, расход просто перенесли в будущее. Налог при этом может вырасти уже сейчас.</span></p>
 
-<!-- Вариант 1, задание 1 -->
+<!-- Комплексный пример: зарплата, НДФЛ, взносы -->
 <article class="task" id="v1-1">
-  <div class="task-head"><span class="no">В1·1</span><h3>Вариант 1, задание 1. Зарплата, НДФЛ, взносы (15 баллов)</h3></div>
+  <div class="task-head"><span class="no">Кейс</span><h3>Комплексный пример. Зарплата, НДФЛ, взносы (15 баллов)</h3></div>
   <div class="cond">
     <p>Организация начисляет и выплачивает заработную плату два раза в месяц: 20 числа — за первую половину текущего месяца; в последний день месяца — начисление, 5 числа следующего месяца — выплата. При каждой выплате удерживается и перечисляется в бюджет НДФЛ. За январь 2025 года начислено:</p>
     <div class="tbl"><table>
@@ -3261,7 +3340,7 @@ Y = 50 + 390 = 440</div></div></li>
 По страховым взносам: 151 000
 Итого краткосрочные обязательства: 451 000</div></div></li>
   </ol>
-  <div class="answer"><b>Ответ:</b> 20.01 — НДФЛ 26 000, к выплате 174 000; 05.02 — НДФЛ 39 000, к выплате 261 000; взносы 151 000; расходы на персонал 651 000; на 31.01 — перед персоналом 300 000, по НДФЛ 0, по взносам 151 000.</div>
+  <div class="answer"><b>Ответ:</b><div> 20.01 — НДФЛ 26 000, к выплате 174 000; 05.02 — НДФЛ 39 000, к выплате 261 000; взносы 151 000; расходы на персонал 651 000; на 31.01 — перед персоналом 300 000, по НДФЛ 0, по взносам 151 000.</div></div>
   <p class="note">Если на КР преподаватель ждет удержание НДФЛ в момент начисления, разбивка будет 261 000 перед персоналом + 39 000 по НДФЛ. Итог тот же — 451 000. Напиши, какое допущение берешь: условие говорит «при каждой выплате удерживается».</p>
   <p class="part-title">1.3. Суждение — ответ</p>
   <ol class="steps">
@@ -3277,7 +3356,7 @@ Y = 50 + 390 = 440</div></div></li>
 Обязательства: без изменений
 Деньги: без изменений</div></div></li>
   </ol>
-  <div class="answer"><b>Вывод:</b> прибыль растет на 78 120, но это не экономия, а перенос расхода на февраль, когда продадут остаток. Валовая прибыль при этом снизится: себестоимость продаж ↑ на 117 180. Управленческие расходы не связаны с производством: по ФСБУ 5/2019 (п. 13) и МСФО (IAS) 2 их нельзя включать в себестоимость запасов. Запасы и прибыль будут завышены, вырастет налог на прибыль. Предложение отклонить.</div>
+  <div class="answer"><b>Вывод:</b><div> прибыль растет на 78 120, но это не экономия, а перенос расхода на февраль, когда продадут остаток. Валовая прибыль при этом снизится: себестоимость продаж ↑ на 117 180. Управленческие расходы не связаны с производством: по ФСБУ 5/2019 (п. 13) и МСФО (IAS) 2 их нельзя включать в себестоимость запасов. Запасы и прибыль будут завышены, вырастет налог на прибыль. Предложение отклонить.</div></div>
 </div></details>
   <a class="back" href="#judge">К началу раздела</a>
 </article>
@@ -3309,8 +3388,8 @@ Y = 50 + 390 = 440</div></div></li>
 <p class="a">Честные меры: провести инвентаризацию, списать или уценить неликвидные запасы (тест на обесценение), продать излишки; провести анализ дебиторки по срокам, создать резерв по сомнительным долгам, взыскать или продать просроченные долги (факторинг); ужесточить кредитную политику; закрепить понятную учетную политику и не менять ее перед IPO. Так активы будут «чистыми», оборачиваемость вырастет, денежный поток улучшится. Искусственно завышать прибыль или прятать плохие активы нельзя: инвесторы проведут due diligence, после размещения правда вскроется, а это ответственность и падение цены акций.</p>
 </div></details></div>
 
-<h3 class="kr-h" id="drill">Тренировка из курса coreapp: 7 типов задач с прошлых КР</h3>
-<p class="note">Курс разбил задачи прошлых лет на 7 типов и к каждому дал задачу для тренировки без ответа. Ниже — решения. Сначала реши сам, потом сверь.</p>
+<h3 class="kr-h" id="drill">Практикум: 7 типовых учебных задач</h3>
+<p class="note">Подборка из 7 базовых типов расчетных задач для самопроверки. Сначала реши сам, потом сверься с разбором.</p>
 
 <div class="qa"><p class="q">Тип 1. Капитал на начало. Обязательства на конец года — 45 000, активы — 98 000. Доходы за год — 150 000, расходы — 138 000. Выплачены дивиденды за прошлый год — 5 000. Других изменений в капитале нет. Капитал на начало года — ?</p>
 <details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body">
@@ -3368,16 +3447,19 @@ Y = 50 + 390 = 440</div></div></li>
 </div></details></div>
 
 <p class="note">В разборе курса по способу уменьшаемого остатка (тип 7, задача 2) накопленная амортизация записана как «720 896 тыс. руб.». Правильно — 720 896 руб.: расчет там в рублях.</p>
-<a class="back" href="#plan">К плану</a>
+
 </section>
+
+</div>
 
 <section class="theme" id="m2-exam"></section>
 
+<div id="cheat-sheet">
 <section class="theme" id="cheat">
-<div class="theme-head"><h2>Шпаргалка по отчетам</h2><p>На КР таблицу не дадут — формы надо рисовать самим. Коды строк не нужны. Минусы и расходы — в скобках.</p></div>
+<div class="theme-head"><h2>Памятка по отчетам</h2><p>Формы баланса, ОФР и ОДДС по ФСБУ 4/2023. Коды строк не требуются; вычитаемые суммы и расходы указываются в скобках.</p></div>
 
 <h3>Бухгалтерский баланс на 31.12</h3>
-<p class="note">Форма по ФСБУ 4/2023 — ее показала ассистент Анна на консультации 17.10, она действует с отчетности за 2025 год. Актив совпадает со шпаргалкой Паньковой. В пассиве у Паньковой старая форма: «Капитал и резервы», «Переоценка внеоборотных активов», «Доходы будущих периодов», просто «Прочие обязательства». На КР пиши все строки, у пустых ставь прочерк.</p>
+<p class="note">Актуальная форма по ФСБУ 4/2023 (действует с отчетности за 2025 год). Выписывай все строки формы полностью, у пустых ставь прочерк, а расходы и вычитаемые суммы пиши в круглых скобках.</p>
 <div class="tbl"><table>
   <tr><th>Строка</th><th>Что туда идет</th></tr>
   <tr class="sec"><td colspan="2">АКТИВ. I. Внеоборотные активы</td></tr>
@@ -3457,16 +3539,16 @@ Y = 50 + 390 = 440</div></div></li>
   <tr class="sum"><td>Итог</td><td>Сальдо за период; остаток на начало; остаток на конец</td></tr>
 </table></div>
 
-<h3 id="traps">Главные ловушки</h3>
+<h3 id="traps">Типовые ошибки и правила оформления</h3>
 <div class="tbl"><table>
   <tr><th>Ситуация</th><th>Правильно</th></tr>
   <tr><td>Получили кредит</td><td>Не доход: деньги ↑ и долг ↑</td></tr>
   <tr><td>Вернули тело кредита</td><td>Не расход ни в одном методе. ОДДС — финансовая</td></tr>
   <tr><td>Заплатили проценты</td><td>Прочий расход. ОДДС — текущая</td></tr>
   <tr><td>Проценты начислены, нет слов «не уплачены»</td><td>Только в ОФР, в баланс не добавляем</td></tr>
-  <tr><td>Проценты начислены и не уплачены</td><td>В балансе — «Заемные средства», а не кредиторка (шпаргалка Паньковой)</td></tr>
+  <tr><td>Проценты начислены и не уплачены</td><td>В балансе — «Заемные средства», а не кредиторка (правило ФСБУ 4/2023)</td></tr>
   <tr><td>Амортизация, объект ввели 1-го числа</td><td>Все равно со следующего месяца</td></tr>
-  <tr><td>Расход, убыток, вычитаемое в таблице</td><td>Только в скобках: (37). Без скобок Дурасова считает ошибкой</td></tr>
+  <tr><td>Расход, убыток, вычитаемое в таблице</td><td>Только в скобках: (37). Без скобок в отчетности считается ошибкой</td></tr>
   <tr><td>Получили предоплату</td><td>Не выручка (методом начисления), а кредиторка</td></tr>
   <tr><td>Выдали аванс поставщику</td><td>Не расход, а дебиторка</td></tr>
   <tr><td>Выплатили дивиденды</td><td>Не в ОФР. Уменьшают нераспределенную прибыль. ОДДС — финансовая</td></tr>
@@ -3478,12 +3560,13 @@ Y = 50 + 390 = 440</div></div></li>
   <tr><td>Отрицательное число</td><td>Пишем (37), а не −37</td></tr>
 </table></div>
 </section>
-</div></main>
+</div>
+</div>
 
-<footer class="gutter"><div class="col">Полный учебный портал по курсу «Финансовый и управленческий учет» (ВШЭ, 2026/2027): Темы 1–7, План счетов № 94н, ФСБУ 4/2023, кейс «Академия Керамики» и разбор итогового экзамена. Переход к практике: <a href="simulator.html">Симулятор</a> · <a href="trainer.html">Тренажер</a> · <a href="prokachka.html">Прокачка</a>.</div></footer>
+<footer class="gutter"><div class="col">Учебный портал ФиУУ (НИУ ВШЭ, ВШБ, 2026/2027): Темы 1–7, План счетов № 94н, ФСБУ 4/2023, кейс «Академия Керамики» и экзамен 80 баллов. Практика: <a href="simulator.html#m1">Симулятор</a> · <a href="trainer.html#solve">Тренажер</a> · <a href="prokachka.html">Прокачка</a> · <a href="cvm.html">Игра ЦВМ</a>.</div></footer>
 
-<a class="totop" id="totop" href="#plan" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-
+<a class="totop fsh-totop-safe" id="totop" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<script src="assets/crow-mascot.js"></script>
 <script src="assets/course_m2.js"></script>
 <script src="assets/shell.js"></script>
 <script>
@@ -3514,10 +3597,16 @@ Y = 50 + 390 = 440</div></div></li>
 
   var M2=window.FINUCH_M2;
   if(M2){
-    // 1) KR1 Traps inside #kr
-    var trapsMount=document.getElementById('m2-kr1-traps');
+    // 1) Render Topics 3-7 into #m2-mount inside #lms-content-pool with data-lms-topic="3".."7"
+    var m2Mount=document.getElementById('m2-mount');
+    if(m2Mount && typeof M2.renderTopics==='function'){
+      M2.renderTopics(m2Mount);
+    }
+
+    // 2) Render Common Errors into #m2-traps inside #lms-content-pool
+    var trapsMount=document.getElementById('m2-traps');
     if(trapsMount && Array.isArray(M2.kr1Traps) && M2.kr1Traps.length){
-      var th='<h3 class="kr-h">Работа над ошибками КР1 — 6 типовых ловушек</h3><div class="know">';
+      var th='<div class="theme-head"><h2>Типовые ошибки и правила оформления</h2><p>Разбор '+M2.kr1Traps.length+' частых ошибок в задачах финансового учета (ФСБУ 6/2020, 5/2019, 4/2023, НДС 22%).</p></div><div class="know">';
       M2.kr1Traps.forEach(function(t){
         th+='<div class="trap"><div><b>'+esc(t.title)+'</b><br>'+
           '<span><b>Ошибка:</b> '+esc(t.mistake)+'</span><br>'+
@@ -3529,101 +3618,12 @@ Y = 50 + 390 = 440</div></div></li>
       trapsMount.innerHTML=th;
     }
 
-    // 2) Topics 3-7 + Ceramic Case + Plan Schetov overview
-    var topicsMount=document.getElementById('m2-topics');
-    if(topicsMount && Array.isArray(M2.topics)){
-      var h='';
-      M2.topics.forEach(function(tp){
-        var secId='m2-'+esc(tp.id);
-        h+='<section class="theme" id="'+secId+'">';
-        h+='<div class="theme-head"><h2>Тема '+esc(tp.num)+'. '+esc(tp.title)+'</h2><p>'+esc(tp.summary)+'</p></div>';
+    // 3) Update dynamic Q&A count and append M2 Q&A into #theory (#m2-qa-wrap)
+    var qaCountEl=document.getElementById('index-qa-count');
+    var totalM1Qa=document.querySelectorAll('#theory .qa, #judge .qa').length;
+    var totalCards=totalM1Qa + (Array.isArray(M2.cards)?M2.cards.length:0);
+    if(qaCountEl) qaCountEl.textContent=totalCards;
 
-        if(Array.isArray(tp.formulas) && tp.formulas.length){
-          h+='<div class="kblock"><h3>Ключевые формулы и правила</h3><ul class="m2-formula-list">';
-          tp.formulas.forEach(function(f){
-            h+='<li><b>'+esc(f.name)+'</b><code>'+esc(f.expr)+'</code>'+(f.note?'<small>'+esc(f.note)+'</small>':'')+'</li>';
-          });
-          h+='</ul></div>';
-        }
-
-        // Topic 3: Ceramic Case
-        if(tp.id==='t3' && M2.ceramicCase){
-          var cc=M2.ceramicCase;
-          h+='<div class="kblock"><h3>'+esc(cc.title)+'</h3><p>'+esc(cc.context)+'</p>';
-          if(Array.isArray(cc.entities) && cc.entities.length){
-            h+='<div class="tbl"><table><tr><th>Юрлицо / направление</th><th>Режим</th><th>Роль и особенности</th></tr>';
-            cc.entities.forEach(function(en){
-              if(typeof en==='string'){
-                h+='<tr><td colspan="3">'+esc(en)+'</td></tr>';
-              }else{
-                h+='<tr><td><b>'+esc(en.name||en.entity||'')+'</b></td><td>'+esc(en.regime||en.tax||'')+'</td><td>'+esc(en.note||en.role||'')+'</td></tr>';
-              }
-            });
-            h+='</table></div>';
-          }
-          if(Array.isArray(cc.ratios) && cc.ratios.length){
-            h+='<div class="tbl"><table><tr><th>Коэффициент</th><th class="n">2021</th><th class="n">2022</th><th>Норма</th><th>Статус</th><th>Комментарий</th></tr>';
-            cc.ratios.forEach(function(r){
-              var cls=r.status==='ok'||/норм|хорош|рост/i.test(r.status)?'ok':'warn';
-              h+='<tr><td><b>'+esc(r.name)+'</b></td><td class="n">'+esc(r.y2021)+'</td><td class="n">'+esc(r.y2022)+'</td><td>'+esc(r.norm)+'</td><td><span class="m2-badge '+cls+'">'+esc(r.status)+'</span></td><td>'+esc(r.note)+'</td></tr>';
-            });
-            h+='</table></div>';
-          }
-          if(Array.isArray(cc.strategies) && cc.strategies.length){
-            h+='<div class="tbl"><table><tr><th>Стратегия</th><th>Плюсы</th><th>Риски / минусы</th><th>Вывод</th></tr>';
-            cc.strategies.forEach(function(st){
-              h+='<tr><td><b>'+esc(st.name)+'</b></td><td>'+esc(st.pros)+'</td><td>'+esc(st.cons)+'</td><td><b>'+esc(st.verdict)+'</b></td></tr>';
-            });
-            h+='</table></div>';
-          }
-          h+='</div>';
-        }
-
-        // Topic 4: Plan Schetov summary
-        if(tp.id==='t4' && Array.isArray(M2.accounts) && M2.accounts.length){
-          h+='<div class="kblock"><h3>План счетов (Приказ Минфина № 94н)</h3>';
-          h+='<p>Активные счета (<b>А</b>): сальдо и увеличение по Дт, уменьшение по Кт. Пассивные (<b>П</b>): сальдо и увеличение по Кт, уменьшение по Дт. Активно-пассивные (<b>АП</b>): сальдо может быть развернутым. Интерактивный фильтр и песочница Т-счетов — в <a href="simulator.html">Симуляторе</a>.</p>';
-          h+='<details class="sol-box"><summary>Показать таблицу ключевых счетов ('+M2.accounts.length+')</summary><div class="sol-body"><div class="tbl"><table><tr><th class="n">Счет</th><th>Название</th><th>Раздел</th><th>Тип</th><th>Корреспонденция и ловушки</th></tr>';
-          M2.accounts.forEach(function(ac){
-            h+='<tr><td class="n"><b>'+esc(ac.code)+'</b></td><td>'+esc(ac.name)+'</td><td>'+esc(ac.section)+'</td><td><span class="m2-badge">'+esc(ac.type)+'</span></td><td>'+esc(ac.note)+(ac.trap?'<br><span class="neg">Ловушка: '+esc(ac.trap)+'</span>':'')+'</td></tr>';
-          });
-          h+='</table></div></div></details></div>';
-        }
-
-        // Tasks for this topic
-        if(Array.isArray(tp.tasks) && tp.tasks.length){
-          h+='<ul class="tasks-index">';
-          tp.tasks.forEach(function(tk,idx){
-            h+='<li><a href="#m2-'+esc(tk.id)+'"><b>'+esc(tp.num)+'.'+(idx+1)+'</b>'+esc(tk.title)+'</a></li>';
-          });
-          h+='</ul>';
-          tp.tasks.forEach(function(tk,idx){
-            h+='<article class="task" id="m2-'+esc(tk.id)+'">';
-            h+='<div class="task-head"><span class="no">'+esc(tp.num)+'.'+(idx+1)+'</span><h3>'+esc(tk.title)+'</h3></div>';
-            h+='<div class="cond"><p>'+fmtText(tk.condition)+'</p></div>';
-            h+='<details class="sol-box"><summary>Показать решение и ответ</summary><div class="sol-body">';
-            if(Array.isArray(tk.steps) && tk.steps.length){
-              h+='<p class="part-title">Решаем</p><ol class="steps">';
-              tk.steps.forEach(function(st){
-                h+='<li><div><p>'+fmtText(st)+'</p></div></li>';
-              });
-              h+='</ol>';
-            }
-            h+='<div class="answer"><b>Ответ:</b> '+fmtText(tk.answer)+'</div>';
-            if(tk.trap){
-              h+='<div class="trap"><div><b>Где ошибаются:</b> '+esc(tk.trap)+'</div></div>';
-            }
-            h+='</div></details>';
-            h+='<a class="back" href="#'+secId+'">К теме '+esc(tp.num)+'</a>';
-            h+='</article>';
-          });
-        }
-        h+='</section>';
-      });
-      topicsMount.innerHTML=h;
-    }
-
-    // 3) Append M2 Q&A into #theory
     var qaMount=document.getElementById('m2-qa-wrap');
     var qaNav=document.querySelector('#theory .qa-index');
     if(qaMount && Array.isArray(M2.cards) && M2.cards.length){
@@ -3634,7 +3634,7 @@ Y = 50 + 390 = 440</div></div></li>
         {id:'t6',title:'Тема 6. CVP-анализ, Директ-костинг и ABC'},
         {id:'t7',title:'Тема 7. Бюджетирование и анализ отклонений'},
         {id:'case',title:'Кейс «Академия Керамики / Клэйтрэйд»'},
-        {id:'kr1',title:'Разбор ошибок КР1 и нюансы НДС'}
+        {id:'kr1',title:'Типовые ошибки и нюансы НДС'}
       ];
       var qh='';
       groups.forEach(function(g){
@@ -3643,74 +3643,59 @@ Y = 50 + 390 = 440</div></div></li>
         if(qaNav){
           var a=document.createElement('a');
           a.href='#q'+g.id;
-          a.innerHTML=esc(g.id==='case'?'Кейс':g.id==='kr1'?'Ловушки КР1':'Тема '+g.id.slice(1))+' <small>'+list.length+'</small>';
+          a.innerHTML='<span>'+esc(g.id==='case'?'Кейс':g.id==='kr1'?'Типовые ошибки':'Тема '+g.id.slice(1))+'</span> <small>'+list.length+'</small>';
           qaNav.appendChild(a);
         }
         qh+='<h3 class="qa-topic" id="q'+esc(g.id)+'">'+esc(g.title)+'</h3>';
         list.forEach(function(c){
-          var isHit=c[3]==='kr1'||c[3]==='exam';
-          qh+='<div class="qa"><p class="q">'+esc(c[1])+(isHit?' <span class="chip hit">важно</span>':'')+'</p>'+
+          var isKey=c[3]==='kr1'||c[3]==='exam'||c[3]==='Типовая ошибка';
+          qh+='<div class="qa"><p class="q">'+esc(c[1])+(isKey?' <span class="chip hit">важно</span>':'')+'</p>'+
             '<details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body"><p class="a">'+fmtText(c[2])+'</p></div></details></div>';
         });
       });
       qaMount.innerHTML=qh;
     }
 
-    // 4) Exam Guide (#m2-exam)
+    // 4) Training Exam Guide (#m2-exam)
     var examMount=document.getElementById('m2-exam');
     if(examMount && M2.examVariant){
       var ex=M2.examVariant;
-      var eh='<div class="theme-head"><h2>'+esc(ex.title||'Итоговый экзамен ФиУУ')+'</h2>'+
-        '<p>Максимум: <b>'+esc(ex.maxScore||80)+' баллов</b> · Время: <b>'+esc(ex.durationMin||120)+' минут</b> · Без материалов (только калькулятор). Экзамен <b>блокирующий</b> (вес 40%). Пройти его на таймере можно в <a href="trainer.html#mock">Тренажере и Экзамене</a>.</p></div>';
-      eh+='<div class="sol-toolbar"><span>Все 10 заданий экзаменационного варианта с разбалловкой и разбором.</span>'+
-        '<div class="sol-btns"><a class="sol-btn" style="text-decoration:none" href="trainer.html#mock">Решить на таймере 120 мин →</a></div></div>';
+      var eh='<div class="theme-head"><h2>'+esc(ex.title||'Тренировочный экзаменационный вариант ФиУУ')+'</h2>'+
+        '<p>Максимум: <b>'+esc(ex.maxScore||80)+' баллов</b> · Время: <b>'+esc(ex.durationMin||120)+' минут</b> · Без материалов (только калькулятор). Экзамен <b>блокирующий</b> (вес 40%). Пройти его на таймере можно в <a href="trainer.html#exam">Тренажере и КР</a>.</p></div>';
+      if(ex.normNote){
+        eh+='<div class="archive-banner">'+esc(ex.normNote)+'</div>';
+      }
+      eh+='<div class="sol-toolbar"><span>Все '+((ex.tasks||[]).length)+' заданий тренировочного экзаменационного варианта с разбалловкой и алгоритмом «Как решать».</span>'+
+        '<div class="sol-btns"><a class="sol-btn" style="text-decoration:none" href="trainer.html#solve">Решать в Тренажере (16 задач) →</a><a class="sol-btn" style="text-decoration:none" href="trainer.html#exam">Решить на таймере 120 мин →</a></div></div>';
       if(Array.isArray(ex.tasks)){
         ex.tasks.forEach(function(tk){
           eh+='<article class="task" id="ex-'+esc(tk.num)+'">';
           eh+='<div class="task-head"><span class="no">№'+esc(tk.num)+' · '+esc(tk.maxPts)+' б.</span><h3>'+esc(tk.title)+'</h3><span class="m2-badge">'+esc(tk.part)+'</span></div>';
           eh+='<div class="cond"><p>'+fmtText(tk.text)+'</p></div>';
+          if(Array.isArray(tk.method) && tk.method.length){
+            eh+='<div class="method"><h4>Как решать</h4><ol>';
+            tk.method.forEach(function(ms){ eh+='<li>'+esc(ms)+'</li>'; });
+            eh+='</ol></div>';
+          }
           eh+='<details class="sol-box"><summary>Показать разбор и критерии ('+esc(tk.maxPts)+' б.)</summary><div class="sol-body">';
           if(tk.rubric)eh+='<div class="method"><h4>Критерии оценивания</h4><p>'+fmtText(tk.rubric)+'</p></div>';
-          eh+='<div class="answer"><b>Ответ:</b> '+fmtText(tk.answer)+'</div>';
+          eh+='<div class="answer"><b>Ответ:</b><div>'+fmtText(tk.answer)+'</div></div>';
           eh+='</div></details>';
-          eh+='<a class="back" href="#m2-exam">К началу экзамена</a>';
+          eh+='<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px"><a class="sol-btn" style="text-decoration:none" href="trainer.html#solve-ex'+esc(tk.num)+'">Решать №'+esc(tk.num)+' в Тренажере →</a><a class="back" href="#m2-exam">К началу экзамена</a></div>';
           eh+='</article>';
         });
       }
       examMount.innerHTML=eh;
     }
   }
-})();
-</script>
 
-<script>
-(function(){
-  var nav=document.querySelector('nav.bar'), tt=document.getElementById('totop');
-  function navh(){if(nav)document.documentElement.style.setProperty('--navh',(nav.getBoundingClientRect().height+8)+'px');}
-  navh(); window.addEventListener('resize',navh);
-  window.addEventListener('scroll',function(){if(tt)tt.classList.toggle('on',window.scrollY>1200);},{passive:true});
-  if(tt)tt.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
-  if(location.hash.length>1){var go=function(){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();};window.addEventListener('load',function(){navh();setTimeout(go,50);});}
-})();
-(function(){
-  var KEY='finuchet-plan';
-  var st={};
-  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
-  var boxes=document.querySelectorAll('.plan input[type=checkbox]');
-  var prog=document.getElementById('progress');
-  function upd(){var d=0;boxes.forEach(function(b){if(b.checked)d++;});prog.textContent='Сделано '+d+' из '+boxes.length;}
-  boxes.forEach(function(b){
-    b.checked=!!st[b.id];
-    b.addEventListener('change',function(){st[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}upd();window.dispatchEvent(new Event('finuch:progress'));});
-  });
-  upd();
-  var links=document.querySelectorAll('nav.bar a');
-  var ids=Array.prototype.map.call(links,function(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'?h.slice(1):'';});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=ids.indexOf(e.target.id);if(i<0)return;links.forEach(function(l){l.classList.remove('on');});links[i].classList.add('on');}});},{rootMargin:'-30% 0px -65% 0px'});
-    ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  var tt=document.getElementById('totop');
+  if(tt){
+    window.addEventListener('scroll',function(){tt.classList.toggle('on',window.scrollY>900);},{passive:true});
+    tt.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
   }
 })();
 </script>
+<script src="assets/lms-app.js"></script>
 </body>
 </html>
