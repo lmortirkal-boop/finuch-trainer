@@ -525,12 +525,11 @@
           '</button>' +
         '</div>' +
         '<div class="lms-video-wrap">' +
-          '<video id="lms-guide-player" controls playsinline preload="metadata" poster="assets/guide-poster.png">' +
-            '<source src="video/portal-guide.mp4" type="video/mp4">' +
-            '<source src="assets/guide.mp4" type="video/mp4">' +
+          '<video id="lms-guide-player" controls playsinline preload="metadata" poster="assets/guide-poster.png?v=v3">' +
+            '<source src="assets/guide.mp4?v=v3" type="video/mp4">' +
           '</video>' +
         '</div>' +
-        '<p class="lms-modal-note" id="lms-video-note">Краткий обзор разделов: карта курса по темам 1–7, Симулятор проводок и БДДС, Тренажер на 80 баллов и Прокачка.</p>' +
+        '<p class="lms-modal-note" id="lms-video-note">Краткий обзор 5 разделов: 3D-карта курса, Симулятор проводок, Тренажер на 80 баллов, Прокачка и деловая игра ЦВМ.</p>' +
       '</div>';
 
     function closeVideo() {
@@ -642,10 +641,11 @@
 
   /* ===================== VIEW 0: DASHBOARD — «Главная» (Синий лист) ===================== */
   var VIDEO_CHAPTERS = [
-    { sec: 0,  label: '0:00 Введение' },
-    { sec: 9,  label: '0:09 Главная' },
-    { sec: 16, label: '0:16 Карта курса' },
-    { sec: 34, label: '0:34 Практика' }
+    { sec: 0,  label: '0:00 5 разделов' },
+    { sec: 3,  label: '0:03 Карта курса' },
+    { sec: 9,  label: '0:09 Симулятор' },
+    { sec: 15, label: '0:15 Тренажер' },
+    { sec: 21, label: '0:21 Прокачка и ЦВМ' }
   ];
 
   function bindHomeVideoChapters(mount) {
@@ -804,12 +804,12 @@
               '<section class="lms-card lms-video-card" aria-label="Гид по порталу">' +
                 '<div class="lms-card-head">' +
                   '<h2>Гид по порталу</h2>' +
-                  '<span class="lms-card-frac lms-mono">52 сек</span>' +
+                  '<span class="lms-card-frac lms-mono">30 сек</span>' +
                 '</div>' +
                 '<div class="lms-video-body">' +
-                  '<p class="lms-card-sub">Как устроены 3D-карта курса, симулятор проводок, тренажер на 80 баллов и деловая игра ЦВМ.</p>' +
-                  '<video id="lms-home-video" class="lms-guide-video" controls playsinline preload="metadata" poster="assets/guide-poster.png">' +
-                    '<source src="assets/guide.mp4" type="video/mp4">' +
+                  '<p class="lms-card-sub">Как устроены 3D-карта курса, симулятор проводок, тренажер на 80 баллов, прокачка и деловая игра ЦВМ.</p>' +
+                  '<video id="lms-home-video" class="lms-guide-video" controls playsinline preload="metadata" poster="assets/guide-poster.png?v=v3">' +
+                    '<source src="assets/guide.mp4?v=v3" type="video/mp4">' +
                   '</video>' +
                   '<div class="lms-vid-chaps" role="group" aria-label="Таймкоды видео-гида">' + chaptersHtml + '</div>' +
                 '</div>' +
