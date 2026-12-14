@@ -641,11 +641,10 @@
 
   /* ===================== VIEW 0: DASHBOARD — «Главная» (Синий лист) ===================== */
   var VIDEO_CHAPTERS = [
-    { sec: 0,  label: '0:00 5 разделов' },
-    { sec: 3,  label: '0:03 Карта курса' },
+    { sec: 0,  label: '0:00 3D-карта' },
     { sec: 9,  label: '0:09 Симулятор' },
     { sec: 15, label: '0:15 Тренажер' },
-    { sec: 21, label: '0:21 Прокачка и ЦВМ' }
+    { sec: 21, label: '0:21 Квиз и ЦВМ' }
   ];
 
   function bindHomeVideoChapters(mount) {
