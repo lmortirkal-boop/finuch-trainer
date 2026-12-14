@@ -274,14 +274,14 @@
   var style = document.createElement('style');
   style.textContent =
     'abbr.fsh-term{' +
-      'text-decoration:underline dotted #1c7ed6;' +
+      'text-decoration:underline dotted var(--go,#0f6fb8);' +
       'text-decoration-thickness:1.5px;' +
       'text-underline-offset:3px;' +
       'font-variant:normal;cursor:help;border-bottom:0;border-radius:3px;' +
       'transition:background-color 120ms ease-out;' +
     '}' +
     'abbr.fsh-term:hover,abbr.fsh-term:focus-visible,abbr.fsh-term.is-active{' +
-      'background:#e7f5ff;outline:none;' +
+      'background:var(--go-soft,#e4eff8);outline:none;' +
     '}' +
     '.task-head abbr.fsh-term{text-decoration-color:rgba(255,255,255,0.78);}' +
     '.task-head abbr.fsh-term:hover,.task-head abbr.fsh-term:focus-visible,.task-head abbr.fsh-term.is-active{background:rgba(255,255,255,0.22);}' +
@@ -289,16 +289,16 @@
       'position:fixed;left:0;top:0;z-index:9500;' +
       'max-width:min(330px,calc(100vw - 24px));' +
       'padding:10px 13px;border-radius:12px;' +
-      'background:var(--paper,#ffffff);color:var(--ink,#0f172a);' +
-      'border:1.5px solid #1c7ed6;border-bottom-width:3px;' +
+      'background:var(--paper,#ffffff);color:var(--ink,#0d1f31);' +
+      'border:1px solid var(--line-2,#c3d2e0);' +
       'box-shadow:0 12px 28px rgba(15,45,105,0.2);' +
-      'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;' +
+      'font-family:var(--f-body,"Manrope",system-ui,-apple-system,sans-serif);' +
       'pointer-events:none;opacity:0;' +
       'transform:translate3d(0,6px,0) scale(0.98);' +
       'transition:opacity 120ms ease-out,transform 120ms ease-out;' +
     '}' +
     '.fsh-gloss-tip.is-open{opacity:1;transform:translate3d(0,0,0) scale(1);}' +
-    '.fsh-gt-title{font-size:13.5px;font-weight:800;line-height:1.25;color:var(--hse,#0d2b45);margin-bottom:4px;}' +
+    '.fsh-gt-title{font-size:13.5px;font-weight:800;line-height:1.25;color:var(--go-text,#0c5d9c);margin-bottom:4px;}' +
     '.fsh-gt-desc{font-size:13px;font-weight:500;line-height:1.42;color:var(--ink,#0d1f31);}' +
     '@media print{' +
       'abbr.fsh-term{text-decoration:none!important;background:none!important;color:inherit!important;}' +
@@ -366,8 +366,9 @@
         var tag = p.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT' || tag === 'TEXTAREA' ||
             tag === 'SELECT' || tag === 'OPTION' || tag === 'ABBR' || tag === 'BUTTON' ||
-            tag === 'SVG' || tag === 'TITLE') return 2;
-        if (p.closest('.fsh-term, .fsh-gloss-tip, .cvm-gloss-tip, #finuch-shell, .fsh-rail, .fsh-mtop, .fsh-btab, .bar, .topbar, .hud, button, a')) return 2;
+            tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4' ||
+            tag === 'LABEL' || tag === 'TH' || tag === 'SVG' || tag === 'TITLE') return 2;
+        if (p.closest('h1, h2, h3, h4, button, label, a, summary, th, .fsh-term, .fsh-gloss-tip, .cvm-gloss-tip, #finuch-shell, .fsh-rail, .fsh-mtop, .fsh-btab, .fsh-tool-bar, .lms-topbar, .lms-topbar-l, .lms-topbar-r, .bar, .topbar, .hud, .cvm-bar, .task-head, .setup-title, .sub-h, .q-label, .sheet-head')) return 2;
         MASTER_RE.lastIndex = 0;
         return MASTER_RE.test(node.nodeValue) ? 1 : 2;
       }

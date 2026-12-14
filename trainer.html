@@ -72,7 +72,7 @@ section.view{display:grid;gap:16px}
 .btn.no{border-color:var(--rule);color:var(--rule)}
 .btn.yes{border-color:var(--pos);color:var(--pos)}
 .btn:active{transform:translateY(1px)}
-.btn.no:hover{background:var(--rule-soft)} .btn.yes:hover{background:var(--pos-soft)}
+
 .done{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;justify-items:start}
 .done h2{font-size:1.2rem}
 .done p{margin:0;color:var(--muted)}
@@ -152,7 +152,7 @@ td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabula
 /* занятие с карточками */
 .decks{display:grid;gap:8px}
 .deck{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:100%}
-.deck:hover{border-color:var(--accent-2)}
+
 .deck .dl{display:grid;gap:3px;min-width:0;flex:1}
 .deck .dl b{font-size:1rem}
 .deck .dl small{color:var(--muted);font-size:.8rem}
@@ -187,7 +187,7 @@ body.focus header.top, body.focus nav.modes{display:none}
 .qlabel{margin:0;font-size:.78rem;font-weight:700;color:var(--accent-2)}
 .olist{display:grid;gap:8px}
 .oopt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 14px;font-weight:600;font-size:.95rem}
-.oopt:hover:not(:disabled){border-color:var(--accent-2)}
+
 .oopt .mk{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
 .oopt .ot{display:grid;gap:4px}
 .oopt .ot small{font-weight:500;font-size:.84rem;color:var(--ink)}
@@ -220,89 +220,352 @@ body.focus header.top, body.focus nav.modes{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 
-/* Trainer & Exam Runner Overrides */
-.col { max-width: 760px; margin: 0 auto; min-width: 0; }
-.gutter { padding-left: clamp(14px, 3vw, 24px); padding-right: clamp(14px, 3vw, 24px); }
-header.top { padding-block: 16px 8px; }
-header h1 {
+/* Trainer & Exam Runner — «Синий лист» Design System */
+.col { max-width: 1040px; margin: 0 auto; min-width: 0; }
+.gutter { padding-left: clamp(14px, 3vw, 32px); padding-right: clamp(14px, 3vw, 32px); }
+header.top {
+  background: var(--paper);
+  padding-block: 20px 14px;
+}
+header.top h1 {
   font-family: var(--f-display);
-  font-size: clamp(24px, 3.6vw, 32px);
+  font-size: clamp(22px, 3vw, 28px);
   font-weight: 800;
+  line-height: 1.2;
   text-transform: none;
   letter-spacing: -0.02em;
   color: var(--ink-h);
 }
-header h1 span { color: var(--hse); }
-header p { font-size: 14.5px; color: var(--muted); }
+header.top h1 span { color: var(--hse); }
+header.top p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+header.top p a {
+  color: var(--go-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  header.top p a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
 
-/* Mode Tabs */
+/* Strict 5-Tab Mode Bar + Monospace Progress Counter */
 nav.modes {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  overflow-x: clip;
 }
-@media (max-width: 1099px) { nav.modes { top: 0; } }
+@media (max-width: 768px) {
+  nav.modes { position: static; }
+}
 nav.modes .in {
   display: flex;
   flex-wrap: nowrap;
-  gap: 6px;
-  padding-block: 8px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  min-width: 0;
+  overflow: visible;
+}
+.modes-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
-nav.modes .in::-webkit-scrollbar { display: none; }
+.modes-tabs::-webkit-scrollbar { display: none; }
 .mode {
-  flex: 1 1 0;
-  min-width: max-content;
-  border: 2px solid var(--border);
-  border-bottom-width: 3px;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 7px 10px;
-  font-size: 13px;
-  font-weight: 800;
+  flex: none;
+  min-height: 40px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-family: var(--f-body);
+  font-size: 13.5px;
+  font-weight: 700;
   white-space: nowrap;
   text-align: center;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+@media (hover: hover) {
+  .mode:hover:not([aria-selected="true"]) {
+    background: var(--surface-alt);
+    color: var(--ink-h);
+  }
 }
 .mode[aria-selected="true"] {
-  background: var(--iguana);
-  color: var(--macaw-text);
-  border-color: var(--blue-jay);
+  background: var(--hero-bg);
+  color: #ffffff;
+  border-color: var(--hero-bg);
 }
-.timer-wrap { display: flex; justify-content: center; }
+:root[data-theme="dark"] .mode[aria-selected="true"] {
+  background: var(--rail-active-bg);
+  color: #ffffff;
+  border-color: var(--rail-active-bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mode[aria-selected="true"] {
+    background: var(--rail-active-bg);
+    color: #ffffff;
+    border-color: var(--rail-active-bg);
+  }
+}
+.modes-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.trainer-pts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.trainer-pts.is-active {
+  color: var(--ink-h);
+  border-color: var(--line-2);
+}
+.trainer-pts.is-done {
+  background: var(--ok-s);
+  border-color: var(--ok);
+  color: var(--ok);
+}
 .timer {
-  border-radius: 11px;
-  border: 2px solid var(--cardinal-lip);
+  display: none;
+  border-radius: 8px;
+  border: 1px solid var(--bad);
   background: var(--bad-s);
-  color: var(--cardinal-text);
-  font-weight: 700;
-  padding: 4px 12px;
-  margin-bottom: 6px;
+  color: var(--bad);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 10px;
+  margin: 0;
+  white-space: nowrap;
+}
+.timer.on {
+  display: inline-flex;
+  align-items: center;
+  flex-basis: auto;
+  text-align: center;
 }
 
-/* Chips, Cards, Buttons */
+main { padding-block: 20px 88px; }
+
+/* Clean 16-Task Grid («Синий лист» — zero nested boxes, zero decorative banner) */
+.solver-intro-row,
+.solver-intro-pair {
+  display: none !important;
+}
+.solver-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+#solve .part,
+.solver-part-h {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+#solve .part:first-of-type {
+  margin-top: 2px;
+}
+.solver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+@media (max-width: 699px) {
+  .solver-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+.solver-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--f-body);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 140ms ease, background-color 140ms ease, transform 160ms ease;
+}
+@media (hover: hover) {
+  .solver-tile:hover {
+    border-color: var(--go);
+    background: var(--paper);
+    transform: translateY(-1px);
+  }
+}
+.solver-tile:active {
+  transform: scale(0.99);
+}
+.solver-tile.done {
+  border-color: var(--ok);
+  background: var(--paper);
+}
+.solver-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.solver-meta {
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.solver-tile .solver-tag,
+.solver-work-head .solver-tag {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.solver-pts {
+  font-family: var(--f-mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+.solver-tile.done .solver-pts {
+  color: var(--ok);
+}
+.solver-tile h4,
+.solver-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-h);
+  text-wrap: pretty;
+}
+.solver-sub {
+  margin: 0;
+  width: 100%;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.solver-status {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.solver-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--line-2);
+}
+.solver-status.is-idle { color: var(--muted); }
+.solver-status.is-wip { color: var(--go-text); }
+.solver-status.is-wip::before { background: var(--go); }
+.solver-status.is-done { color: var(--ok); }
+.solver-status.is-done::before { background: var(--ok); }
+[data-no-gloss] abbr.fsh-term {
+  text-decoration: none;
+  cursor: inherit;
+}
+
+/* Chips, Cards, Buttons («Синий лист») */
 .chip {
-  border: 2px solid var(--border);
-  border-bottom-width: 3px;
+  min-height: 38px;
+  border: 1px solid var(--line-2);
   background: var(--paper);
   color: var(--ink);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 6px 12px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+@media (hover: hover) {
+  .chip:hover { border-color: var(--go); background: var(--surface-alt); }
 }
 .chip[aria-pressed="true"] {
-  border-color: var(--blue-jay);
-  background: var(--iguana);
-  color: var(--macaw-text);
+  border-color: var(--go);
+  background: var(--go-soft);
+  color: var(--go-text);
 }
 .chip.hit[aria-pressed="false"] {
   border-color: var(--cardinal-lip);
@@ -310,72 +573,84 @@ nav.modes .in::-webkit-scrollbar { display: none; }
 }
 .card, .intro, .item, .done, .quiz, .blk, .deck {
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: none;
+  box-shadow: var(--shadow-sm);
   min-width: 0;
 }
-.deck { border-bottom-width: 4px; }
-.deck:hover { background: var(--surface-alt); border-color: var(--macaw); }
-.deck .dl b { font-size: 16px; font-weight: 800; color: var(--ink-h); }
+@media (hover: hover) {
+  .deck:hover { background: var(--surface-alt); border-color: var(--go); }
+}
+.deck .dl b { font-size: 15.5px; font-weight: 700; color: var(--ink-h); }
 .deck.hit .dl b { color: var(--cardinal-text); }
-.dbar { height: 10px; border-radius: 999px; background: var(--border); }
-.dbar i { background: var(--owl); border-radius: 999px; }
-.deck .dr em { color: var(--owl-text); font-weight: 800; }
+.dbar { height: 8px; border-radius: 999px; background: var(--line); }
+.dbar i { background: var(--ok); border-radius: 999px; }
+.deck .dr em { color: var(--ok); font-weight: 700; }
 
 .primary {
   min-height: 44px;
-  border-radius: 14px;
-  border: 2px solid var(--owl-lip);
-  border-bottom-width: 4px;
-  background: var(--owl);
-  color: var(--owl-ink);
+  border-radius: 8px;
+  border: 1px solid var(--go);
+  background: var(--go);
+  color: #ffffff;
   font-family: var(--f-display);
   font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 8px 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 9px 18px;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease-out;
 }
-.primary:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--go-hover);
+    border-color: var(--go-hover);
+  }
+}
+.primary:active:not(:disabled) { transform: scale(0.98); }
 .ghost {
   min-height: 44px;
-  border-radius: 14px;
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
   background: var(--paper);
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
-  padding: 8px 16px;
+  padding: 9px 16px;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 90ms ease-out;
 }
-.ghost:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+@media (hover: hover) {
+  .ghost:hover:not(:disabled) {
+    border-color: var(--go);
+    background: var(--surface-alt);
+  }
+}
+.ghost:active:not(:disabled) { transform: scale(0.98); }
 
 /* Card Focus Session (body.focus hides outer shell!) */
-.sbar { height: 16px; border-radius: 999px; background: var(--border); }
-.sbar i { background: var(--owl); border-radius: 999px; }
+#session { max-width: 760px; margin-inline: auto; }
+.sbar { height: 10px; border-radius: 999px; background: var(--line); }
+.sbar i { background: var(--ok); border-radius: 999px; }
 .sx {
-  border-radius: 12px;
-  border: 2px solid var(--border);
-  border-bottom-width: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
   background: var(--paper);
   color: var(--ink);
 }
-.pill { border-radius: 10px; }
+.pill { border-radius: 8px; }
 .pill.learn { background: var(--bad-s); color: var(--cardinal-text); border: 1px solid var(--cardinal-lip); }
 .pill.know { background: var(--ok-s); color: var(--owl-text); border: 1px solid var(--owl-lip); }
-.sfoot { background: var(--bg); border-top: 2px solid var(--border); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sfoot { background: var(--paper); border-top: 1px solid var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .btn {
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  border-radius: 14px;
-  font-weight: 800;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  font-weight: 700;
 }
-.btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+.btn:active { transform: scale(0.99); }
 .btn.show {
-  background: var(--macaw);
-  color: var(--macaw-ink);
-  border-color: var(--macaw-lip);
+  background: var(--go);
+  color: #ffffff;
+  border-color: var(--go);
 }
 .btn.yes {
   background: var(--owl);
@@ -387,24 +662,28 @@ nav.modes .in::-webkit-scrollbar { display: none; }
   color: var(--cardinal-text);
   border-color: var(--cardinal-lip);
 }
-.btn.no:hover { background: var(--bad-s); }
-.btn.yes:hover { background: var(--owl); }
+@media (hover: hover) {
+  .btn.show:hover { background: var(--go-hover); border-color: var(--go-hover); }
+  .btn.no:hover { background: var(--bad-s); border-color: var(--bad); }
+  .btn.yes:hover { background: var(--owl); }
+}
 
 /* Radio Quiz tiles */
 .oopt {
-  border: 2px solid var(--border);
-  border-bottom-width: 4px;
-  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
   background: var(--paper);
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
-.oopt:hover:not(:disabled) { border-color: var(--macaw); background: var(--surface-alt); }
+@media (hover: hover) {
+  .oopt:hover:not(:disabled) { border-color: var(--go); background: var(--surface-alt); }
+}
 .oopt.ok { border-color: var(--owl-lip); background: var(--ok-s); color: var(--ink-h); }
 .oopt.ok .mk { background: var(--owl); border-color: var(--owl-lip); color: var(--owl-ink); }
 .oopt.bad { border-color: var(--cardinal-lip); background: var(--bad-s); color: var(--ink-h); }
 .oopt.bad .mk { background: var(--cardinal); border-color: var(--cardinal-lip); color: #131F24; }
-.qbar { border-radius: 14px; border: 2px solid var(--border); box-shadow: none; }
+.qbar { border-radius: 12px; border: 1px solid var(--line); box-shadow: none; }
 .qbar.ok { background: var(--ok-s); border-color: var(--owl-lip); color: var(--owl-text); }
 .qbar.bad { background: var(--bad-s); border-color: var(--cardinal-lip); color: var(--cardinal-text); }
 
@@ -418,9 +697,9 @@ nav.modes .in::-webkit-scrollbar { display: none; }
 }
 /* Sticky forms workspace bar stays cleanly scoped under #ftbl */
 .f-work-zone { display: grid; gap: 12px; }
-.fbar { position: static; box-shadow: none; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; }
+.fbar { position: static; box-shadow: none; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
 @media (max-width: 1099px) { .total { bottom: 78px; } }
-.total button { background: #FFFFFF; color: var(--hse); font-weight: 800; }
+.total button { background: #FFFFFF; color: var(--hse); font-weight: 700; }
 .item .no { background: var(--hero-bg, var(--humpback)); color: #FFFFFF; border-radius: 8px; }
 .item .judge { background: var(--amb-s); border: 1px solid var(--line-2, var(--border)); border-radius: 12px; }
 .archive-banner {
@@ -434,7 +713,7 @@ nav.modes .in::-webkit-scrollbar { display: none; }
 }
 .stats-card {
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 18px;
   display: grid;
@@ -443,19 +722,19 @@ nav.modes .in::-webkit-scrollbar { display: none; }
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
 .stat-tile {
   background: var(--surface-alt);
-  border: 2px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 10px 12px;
   display: grid;
   gap: 2px;
 }
-.stat-tile b { font-family: var(--f-mono); font-size: 19px; font-weight: 700; color: var(--ink-h); }
-.stat-tile small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.stat-tile b { font-family: var(--f-mono); font-size: 19px; font-weight: 400; color: var(--ink-h); }
+.stat-tile small { font-size: 12px; font-weight: 600; color: var(--muted); }
 .weak-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .weak-row {
   display: flex;
@@ -463,26 +742,26 @@ nav.modes .in::-webkit-scrollbar { display: none; }
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface-alt);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .weak-row button {
-  border: 2px solid var(--blue-jay);
-  background: var(--iguana);
-  color: var(--macaw-text);
-  border-radius: 9px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 800;
+  border: 1px solid var(--line-2);
+  background: var(--go-soft);
+  color: var(--go-text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
 }
 
 /* Sign / Parentheses Mini-Case in Forms */
 .sign-case {
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 18px 20px;
   display: grid;
@@ -494,8 +773,8 @@ nav.modes .in::-webkit-scrollbar { display: none; }
   gap: 10px;
   align-items: center;
   padding: 8px 10px;
-  border-radius: 12px;
-  border: 2px solid var(--border);
+  border-radius: 10px;
+  border: 1px solid var(--line);
   background: var(--surface-alt);
 }
 @media (max-width: 520px) { .sign-row { grid-template-columns: 1fr; } }
@@ -504,11 +783,11 @@ nav.modes .in::-webkit-scrollbar { display: none; }
   min-height: 40px;
   font-family: var(--f-mono);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
   text-align: right;
   padding: 6px 10px;
-  border-radius: 10px;
-  border: 2px solid var(--border);
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
   background: var(--paper);
   color: var(--ink);
 }
@@ -516,7 +795,7 @@ nav.modes .in::-webkit-scrollbar { display: none; }
 .sign-row.bad { border-color: var(--cardinal-lip); background: var(--bad-s); }
 
 /* Single-task compact toolbar & Map accordion inside #scope */
-.ts-toolbar .ts-back { min-height: 38px; padding: 5px 12px; font-size: 13px; border-radius: 11px; }
+.ts-toolbar .ts-back { min-height: 38px; padding: 5px 12px; font-size: 13px; border-radius: 8px; }
 .ts-nav { display: flex; align-items: center; gap: 6px; }
 .ts-nav-btn { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
 .ts-nav-btn:disabled { opacity: 0.45; cursor: default; }
@@ -524,7 +803,7 @@ nav.modes .in::-webkit-scrollbar { display: none; }
 .ts-crow-chip.is-bad { background: var(--bad-s); border-color: var(--cardinal-lip); color: var(--cardinal-text); }
 .map-acc {
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 16px;
 }
@@ -536,12 +815,12 @@ nav.modes .in::-webkit-scrollbar { display: none; }
   justify-content: space-between;
   gap: 10px;
   font-size: 15px;
-  font-weight: 800;
-  color: var(--hse);
+  font-weight: 700;
+  color: var(--ink-h);
   user-select: none;
 }
 .map-acc > summary::-webkit-details-marker { display: none; }
-.map-acc[open] > summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+.map-acc[open] > summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 
 section.view, .intro, .item, .done, .quiz, .blk, .card, .card .ans, .sol, .decks, .ftbl, .olist {
   min-width: 0;
@@ -553,8 +832,8 @@ section.view, .intro, .item, .done, .quiz, .blk, .card, .card .ans, .sol, .decks
 .map { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
 .blk .calc { max-width: 100%; overflow-x: auto; }
 .stop {
-  margin-inline: calc(-1 * clamp(14px, 3vw, 24px));
-  padding-inline: clamp(14px, 3vw, 24px);
+  margin-inline: calc(-1 * clamp(14px, 3vw, 32px));
+  padding-inline: clamp(14px, 3vw, 32px);
 }
 
 /* 375px Mobile Hardening (ZERO horizontal overflow, 1-row scrollable tabs) */
@@ -566,19 +845,38 @@ section.view, .intro, .item, .done, .quiz, .blk, .card, .card .ans, .sol, .decks
   gap: 6px;
   min-height: 40px;
   padding: 6px 12px;
-  border-radius: 11px;
-  border: 2px solid var(--border);
-  border-bottom-width: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
   background: var(--paper);
-  color: var(--hse);
+  color: var(--ink);
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
 }
-.trainer-back-link:hover { border-color: var(--macaw); background: var(--surface-alt); }
+@media (hover: hover) {
+  .trainer-back-link:hover { border-color: var(--go); background: var(--surface-alt); color: var(--go-text); }
+}
 @media (max-width: 639px) {
-  nav.modes .in { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; }
-  .mode { flex: none; scroll-snap-align: start; padding: 7px 12px; font-size: 12.5px; }
+  header.top { padding-block: 14px 10px; }
+  nav.modes .in {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 8px;
+  }
+  .modes-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .mode { flex: none; scroll-snap-align: start; padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+  .trainer-pts { padding: 5px 9px; font-size: 12px; min-height: 34px; }
   .ts-crow-chip { width: 100%; }
   #scope .intro .tbl, .tbl { padding: 4px 6px; max-width: 100%; overflow-x: auto; }
   #scope .intro .tbl table { font-size: 13px; }
@@ -591,19 +889,25 @@ section.view, .intro, .item, .done, .quiz, .blk, .card, .card .ans, .sol, .decks
 </head>
 <body>
   <div id="finuch-shell"></div>
-<header class="top gutter"><div class="col">
+<header class="top gutter lms-program" data-no-gloss="1"><div class="col">
   <div id="trainer-back-topic" class="trainer-back-topic" hidden></div>
   <h1>Тренажер и <span>экзамен ФиУУ</span></h1>
-  <p>16 задач по одной, экзамен 80 баллов, карточки по Темам 1–7 и формы ФСБУ 4/2023. Конспект — в разделе <a href="index.html">«Курс 1–7»</a>.</p>
+  <p>16 задач по одной, экзамен 80 баллов, карточки по Темам 1–7 и формы ФСБУ 4/2023. Конспект — в разделе <a href="index.html">«Мой курс»</a>.</p>
 </div></header>
 
-<nav class="modes gutter" aria-label="Режимы"><div class="in col" role="tablist">
-  <button class="mode" role="tab" id="tab-solve" data-view="solve" data-v="solve" aria-selected="true">16 задач</button>
-  <button class="mode" role="tab" id="tab-mock" data-view="mock" data-v="mock" aria-selected="false">Экзамен и КР</button>
-  <button class="mode" role="tab" id="tab-cards" data-view="cards" data-v="cards" aria-selected="false">Карточки</button>
-  <button class="mode" role="tab" id="tab-forms" data-view="forms" data-v="forms" aria-selected="false">Формы ФСБУ</button>
-  <button class="mode" role="tab" id="tab-scope" data-view="scope" data-v="scope" aria-selected="false">Обзор тем</button>
-</div><div class="col timer-wrap"><span class="timer" id="timer" aria-live="off">80:00</span></div></nav>
+<nav class="modes gutter lms-program" data-no-gloss="1" aria-label="Режимы"><div class="in col">
+  <div class="modes-tabs" role="tablist">
+    <button class="mode" role="tab" id="tab-solve" data-view="solve" data-v="solve" aria-selected="true">16 задач</button>
+    <button class="mode" role="tab" id="tab-mock" data-view="mock" data-v="mock" aria-selected="false">Экзамен 80 б.</button>
+    <button class="mode" role="tab" id="tab-cards" data-view="cards" data-v="cards" aria-selected="false">Карточки</button>
+    <button class="mode" role="tab" id="tab-forms" data-view="forms" data-v="forms" aria-selected="false">Формы ФСБУ</button>
+    <button class="mode" role="tab" id="tab-scope" data-view="scope" data-v="scope" aria-selected="false">Обзор тем</button>
+  </div>
+  <div class="modes-meta">
+    <span class="timer" id="timer" aria-live="off">80:00</span>
+    <span class="trainer-pts" id="trainer-pts-counter" aria-label="Набранные баллы по 16 задачам">0 / 140 б.</span>
+  </div>
+</div></nav>
 
 <main class="gutter"><div class="col">
 
@@ -637,7 +941,7 @@ section.view, .intro, .item, .done, .quiz, .blk, .card, .card .ans, .sol, .decks
     </ol>
   </div>
   <div class="item"><div class="head"><span class="no">80 б.</span><h3>Задачи: типы Модуля 1 и итогового экзамена</h3></div>
-    <p>Все семинарские и тренировочные задачи с алгоритмом «Как решать» собраны на странице <a href="index.html">«Курс 1–7»</a>, а интерактивные проводки и расчеты — в <a href="simulator.html#m1">Симуляторе</a> и <a href="prokachka.html">Прокачке</a>.</p>
+    <p>Все семинарские и тренировочные задачи с алгоритмом «Как решать» собраны на странице <a href="index.html?view=program">«Программа 1–7»</a>, а интерактивные проводки и расчеты — в <a href="simulator.html#m1">Симуляторе</a> и <a href="prokachka.html">Прокачке</a>.</p>
     <div class="tbl-wrap"><div class="tbl"><table>
       <tr><th>Тема</th><th>Что уметь</th><th>Где тренировать</th></tr>
       <tr><td>Баланс + ОФР + НП</td><td>Все строки ФСБУ 4/2023 в скобках «(…)»; НПк = НПн + ЧП − Див − РК</td><td>«Формы», Курс 1.3, 1.6, Экзамен №2</td></tr>
@@ -664,7 +968,7 @@ section.view, .intro, .item, .done, .quiz, .blk, .card, .card .ans, .sol, .decks
       <li><b>Шаг 1 · Формы ФСБУ 4/2023.</b> Вкладка «Формы ФСБУ»: напиши Баланс, ОФР и ОДДС без подсказок и пройди тренажер скобок «(…)».</li>
       <li><b>Шаг 2 · Карточки Тем 1–7.</b> Пройди «Базовый набор (Темы 1–2)», «Тема 3 · Анализ и ИО», «Тема 4 · Проводки» и «Мои ошибки».</li>
       <li><b>Шаг 3 · Интерактивная практика.</b> Проведи 11 операций и проверь баланс в <a href="simulator.html#m1">Симуляторе</a>, затем закрой звезды в <a href="prokachka.html">Прокачке</a>.</li>
-      <li><b>Шаг 4 · 16 задач и таймер.</b> Вкладка «16 задач» — решай по одной; вкладка «Экзамен и КР» — тренировочный вариант 80 баллов / 120 минут.</li>
+      <li><b>Шаг 4 · 16 задач и таймер.</b> Вкладка «16 задач» — решай по одной; вкладка «Экзамен 80 б.» — тренировочный вариант 80 баллов / 120 минут.</li>
     </ol>
   </div>
   <button class="primary" type="button" data-go="cards">Начать «Базовый набор (Темы 1–2)»</button>
@@ -907,8 +1211,8 @@ function render(){
   if(!queue.length){
     var all=setCards();
     var d=document.createElement('div'); d.className='done';
-    var pairHtml=(window.FinuchCrow&&window.FinuchCrow.pair)?'<div class="done-crow">'+window.FinuchCrow.pair('happy','exam',74,'Берешь и делаешь!')+'</div>':'';
-    d.innerHTML=pairHtml+'<h2>'+(sess.total?'Набор пройден':'Здесь все выучено')+'</h2><p>'+(sess.total?'Знаю '+sess.know+' из '+sess.total+'. Ошибок в этом занятии: '+Object.keys(sess.learn).length+'.':'Все '+all.length+' карточек этого набора отмечены как выученные.')+'</p>';
+    var crowHtml=(window.FinuchCrow&&window.FinuchCrow.svg)?'<div class="done-crow">'+window.FinuchCrow.svg('happy',56)+'</div>':'';
+    d.innerHTML=crowHtml+'<h2>'+(sess.total?'Набор пройден':'Здесь все выучено')+'</h2><p>'+(sess.total?'Знаю '+sess.know+' из '+sess.total+'. Ошибок в этом занятии: '+Object.keys(sess.learn).length+'.':'Все '+all.length+' карточек этого набора отмечены как выученные.')+'</p>';
     stage.appendChild(d);
     foot('<button class="btn ghostb" type="button" id="bAgain">Пройти заново</button><button class="btn show" type="button" id="bBack">К наборам</button>');
     $('bBack').addEventListener('click',endSession);
@@ -1411,6 +1715,39 @@ renderDecks(); renderMock(); fRender(); qRender();
     }
 
     // 1) Top-level Standalone 16-task Solver (#solve) + clean 2-mode Timed Exam/KR1 (#mock)
+    function escS(s) {
+      return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    function hasTaskDraft(ans) {
+      if (!ans || typeof ans !== 'object') return false;
+      return Object.keys(ans).some(function (k) {
+        if (k === '_tax') return false;
+        var v = ans[k];
+        if (v && typeof v === 'object') {
+          return Object.keys(v).some(function (rk) {
+            return Array.isArray(v[rk]) && v[rk].some(function (cell) { return !!cell; });
+          });
+        }
+        return String(v == null ? '' : v).trim() !== '';
+      });
+    }
+    function updateTrainerPtsCounter() {
+      var el = $('trainer-pts-counter');
+      if (!el || !window.FinuchSolver || !Array.isArray(window.FinuchSolver.SPECS)) return;
+      var stS = window.FinuchSolver.getState ? window.FinuchSolver.getState() : { scores: {} };
+      var scores = (stS && stS.scores) || {};
+      var earned = 0, maxPts = 0;
+      window.FinuchSolver.SPECS.forEach(function (sp) {
+        maxPts += Number(sp.maxPts || 0);
+        earned += Number(scores[sp.id] || 0);
+      });
+      el.textContent = earned + ' / ' + maxPts + ' б.';
+      el.classList.toggle('is-done', maxPts > 0 && earned >= maxPts);
+      el.classList.toggle('is-active', earned > 0 && earned < maxPts);
+    }
+
     var solveSection = $('solve');
     var mockSection = $('mock');
     var rawHash = String(location.hash || '');
@@ -1420,7 +1757,72 @@ renderDecks(); renderMock(); fRender(); qRender();
       var solveWrap = document.createElement('div');
       solveWrap.id = 'solveWrap';
       solveSection.appendChild(solveWrap);
+
+      var enhancingSolver = false;
+      var solverObs = null;
+      function enhanceSolverDom() {
+        if (enhancingSolver) return;
+        enhancingSolver = true;
+        try {
+          var introBanner = solveWrap.querySelector('.solver-intro-row');
+          if (introBanner) introBanner.remove();
+
+          solveWrap.querySelectorAll('p.part').forEach(function (p) {
+            p.classList.add('solver-part-h', 'lms-program');
+            p.setAttribute('data-no-gloss', '1');
+          });
+          solveWrap.querySelectorAll('.solver-grid').forEach(function (g) {
+            g.classList.add('lms-program');
+            g.setAttribute('data-no-gloss', '1');
+          });
+          solveWrap.querySelectorAll('.solver-work-head').forEach(function (wh) {
+            wh.classList.add('lms-program');
+            wh.setAttribute('data-no-gloss', '1');
+          });
+
+          var stS = window.FinuchSolver.getState ? window.FinuchSolver.getState() : { answers: {}, scores: {} };
+          var scores = (stS && stS.scores) || {};
+          var answers = (stS && stS.answers) || {};
+          var byId = window.FinuchSolver.BY_ID || {};
+
+          solveWrap.querySelectorAll('.solver-tile[data-open-task]').forEach(function (btn) {
+            var sp = byId[btn.dataset.openTask];
+            if (!sp || btn.dataset.enhanced === '1') return;
+            var sc = Number(scores[sp.id] || 0);
+            var isDone = sc >= sp.maxPts;
+            var isWip = !isDone && (sc > 0 || hasTaskDraft(answers[sp.id]));
+            var metaLabel = (sp.group === 'kr1' ? 'МОДУЛЬ 1 · ЗАДАЧА ' : 'ЭКЗАМЕН · ЗАДАЧА ') + sp.num;
+            var statusText = isDone ? 'Решена' : (isWip ? 'В работе' : 'Не начата');
+            var statusCls = isDone ? 'is-done' : (isWip ? 'is-wip' : 'is-idle');
+            btn.classList.toggle('done', isDone);
+            btn.classList.toggle('is-wip', isWip);
+            btn.setAttribute('data-no-gloss', '1');
+            btn.innerHTML =
+              '<div class="solver-tile-top">' +
+                '<span class="solver-meta">' + escS(metaLabel) + '</span>' +
+                '<span class="solver-pts">' + sc + ' / ' + sp.maxPts + ' б.</span>' +
+              '</div>' +
+              '<h4 class="solver-title">' + escS(sp.title) + '</h4>' +
+              '<p class="solver-sub" title="' + escS(sp.subtitle) + '">' + escS(sp.subtitle) + '</p>' +
+              '<span class="solver-status ' + statusCls + '">' + statusText + '</span>';
+            btn.dataset.enhanced = '1';
+          });
+          updateTrainerPtsCounter();
+        } finally {
+          if (solverObs && solverObs.takeRecords) solverObs.takeRecords();
+          enhancingSolver = false;
+        }
+      }
+
       solverApi = window.FinuchSolver.mountStandalone(solveWrap, solveTargetId);
+      enhanceSolverDom();
+      if (typeof MutationObserver !== 'undefined') {
+        solverObs = new MutationObserver(function () {
+          enhanceSolverDom();
+        });
+        solverObs.observe(solveWrap, { childList: true });
+      }
+      window.addEventListener('finuch:progress', updateTrainerPtsCounter);
     }
 
     var mapDetails = $('map-details');

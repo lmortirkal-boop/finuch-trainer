@@ -1,12 +1,12 @@
-/* FinUU · НИУ ВШЭ — LMS App Router & Views (Главная / Программа / Маршрут темы) */
+/* FinUU · НИУ ВШЭ — LMS App Router & Views (Мой курс · 3D-тропа / Конспект темы) */
 (function () {
   'use strict';
 
   var STEPS = [
-    { idx: 1, short: '1. Суть', title: 'Суть и схемы' },
-    { idx: 2, short: '2. Примеры', title: 'Примеры и типовые ошибки' },
-    { idx: 3, short: '3. Практика', title: 'Практика и вопросы' },
-    { idx: 4, short: '4. Квиз', title: 'Симулятор и квиз' }
+    { idx: 1, short: 'Суть', title: 'Суть и схемы' },
+    { idx: 2, short: 'Примеры', title: 'Примеры и типовые ошибки' },
+    { idx: 3, short: 'Практика', title: 'Практика и вопросы' },
+    { idx: 4, short: 'Квиз', title: 'Симулятор и квиз' }
   ];
 
   var TOPICS = [
@@ -14,12 +14,14 @@
       id: '1',
       num: 'Тема 1',
       module: 1,
+      kr1: true,
+      weight: 'КР1 30%',
+      estMin: '15 мин',
       poolId: 'th1',
       qaId: 'qt1',
       title: 'Основы учета и отчетности',
       desc: 'Баланс, ОФР, ОДДС, метод начисления и кассовый метод, принципы финансового учета.',
-      crowMood: 'neutral',
-      crowTip: 'Сверь равенство Активы = Обязательства + Капитал перед тем, как переходить к задачам.',
+      crowTip: 'Сверь равенство Активы = Обязательства + Капитал перед переходом к задачам.',
       simHref: 'simulator.html#m1',
       simTitle: 'Симулятор · Модуль М1',
       simDesc: 'Проводки, двойная запись и сборка баланса на сквозном кейсе.',
@@ -32,11 +34,13 @@
       id: '2.1',
       num: 'Тема 2.1',
       module: 1,
+      kr1: true,
+      weight: 'КР1 30%',
+      estMin: '20 мин',
       poolId: 'th21',
       qaId: 'qt21',
       title: 'Внеоборотные активы',
       desc: 'Основные средства (ФСБУ 6/2020), НМА (ФСБУ 14/2022), первоначальная стоимость и амортизация.',
-      crowMood: 'thinking',
       crowTip: 'Вычитай ликвидационную стоимость перед расчетом амортизации по ФСБУ 6/2020.',
       simHref: 'simulator.html#m3',
       simTitle: 'Симулятор · Модуль М3',
@@ -50,11 +54,13 @@
       id: '2.2',
       num: 'Тема 2.2',
       module: 1,
+      kr1: true,
+      weight: 'КР1 30%',
+      estMin: '20 мин',
       poolId: 'th22',
       qaId: 'qt22',
       title: 'Оборотные активы и запасы',
       desc: 'Запасы по ФСБУ 5/2019, оценка ФИФО и по средней, чистая цена продажи, дебиторка и НДС 22%.',
-      crowMood: 'thinking',
       crowTip: 'Сравнивай себестоимость запасов с ЧЦП и бери меньшую величину на отчетную дату.',
       simHref: 'simulator.html#m2',
       simTitle: 'Симулятор · Модуль М2',
@@ -68,11 +74,13 @@
       id: '2.3',
       num: 'Тема 2.3',
       module: 1,
+      kr1: true,
+      weight: 'КР1 30%',
+      estMin: '20 мин',
       poolId: 'th23',
       qaId: 'qt23',
       title: 'Обязательства, доходы, расходы и капитал',
       desc: 'Кредиты, резервы, выручка, налог на прибыль 25%, нераспределенная прибыль и структура капитала.',
-      crowMood: 'exam',
       crowTip: 'Проверь остаток нераспределенной прибыли на начало периода — частая точка расхождения баланса.',
       simHref: 'simulator.html#m2',
       simTitle: 'Симулятор · Модуль М2',
@@ -85,13 +93,15 @@
     {
       id: '3',
       num: 'Тема 3',
-      module: 2,
+      module: 1,
+      kr1: false,
+      weight: 'Экзамен 40%',
+      estMin: '25 мин',
       poolId: 'm2-t3',
       qaId: 'qt3',
       m2Key: 't3',
       title: 'Анализ БФО и интегрированная отчетность',
       desc: 'Коэффициенты ликвидности и рентабельности, косвенный ОДДС, ESG и кейс «Академия Керамики».',
-      crowMood: 'thinking',
       crowTip: 'В косвенном ОДДС рост оборотного актива вычитается, а рост обязательства прибавляется.',
       simHref: 'simulator.html#m5',
       simTitle: 'Симулятор · Модуль М5',
@@ -106,12 +116,14 @@
       id: '4',
       num: 'Тема 4',
       module: 2,
+      kr1: false,
+      weight: 'Экзамен 40%',
+      estMin: '20 мин',
       poolId: 'm2-t4',
       qaId: 'qt4',
       m2Key: 't4',
       title: 'Техника учета и План счетов № 94н',
       desc: 'Двойная запись, активные и пассивные Т-счета, корреспонденция счетов и оборотно-сальдовая ведомость.',
-      crowMood: 'neutral',
       crowTip: 'Дебет слева, кредит справа: в каждой проводке сумма Дт равна сумме Кт.',
       simHref: 'simulator.html#m1',
       simTitle: 'Симулятор · Модуль М1',
@@ -125,12 +137,14 @@
       id: '5',
       num: 'Тема 5',
       module: 2,
+      kr1: false,
+      weight: 'Экзамен 40%',
+      estMin: '20 мин',
       poolId: 'm2-t5',
       qaId: 'qt5',
       m2Key: 't5',
       title: 'Классификация затрат и себестоимость',
       desc: 'Прямые и косвенные затраты, распределение ОПР, центры ответственности и калькулирование.',
-      crowMood: 'thinking',
       crowTip: 'Определяй базу распределения ОПР до деления на объем: машино-часы, зарплата или часы труда.',
       simHref: 'simulator.html#m4',
       simTitle: 'Симулятор · Модуль М4',
@@ -144,13 +158,15 @@
       id: '6',
       num: 'Тема 6',
       module: 2,
+      kr1: false,
+      weight: 'Экзамен 40%',
+      estMin: '25 мин',
       poolId: 'm2-t6',
       qaId: 'qt6',
       m2Key: 't6',
       title: 'CVP-анализ, Директ-костинг и ABC',
       desc: 'Маржинальный доход, точка безубыточности, операционный рычаг, Директ vs Абсорпшен и ABC-метод.',
-      crowMood: 'exam',
-      crowTip: 'Разница прибыли между Абсорпшен и Директ равна ставке постоянных ОПР, умноженной на изменение запасов.',
+      crowTip: 'Разница прибыли между Абсорпшен и Директ равна ставке постоянных ОПР × изменение запасов.',
       simHref: 'simulator.html#m4',
       simTitle: 'Симулятор · Модуль М4 (CVP)',
       simDesc: 'Калькулятор точки безубыточности, запаса прочности и операционного рычага.',
@@ -164,12 +180,14 @@
       id: '7',
       num: 'Тема 7',
       module: 2,
+      kr1: false,
+      weight: 'Экзамен 40%',
+      estMin: '25 мин',
       poolId: 'm2-t7',
       qaId: 'qt7',
       m2Key: 't7',
       title: 'Бюджетирование и анализ отклонений',
       desc: 'Мастер-бюджет, БДДС с графиком инкассации, гибкий бюджет и цепные подстановки (Факт − План).',
-      crowMood: 'exam',
       crowTip: 'В факторном анализе всегда вычитай План из Факта — знак отклонения покажет экономию или перерасход.',
       simHref: 'simulator.html#m5',
       simTitle: 'Симулятор · Модуль М5 (БДДС)',
@@ -182,12 +200,52 @@
     }
   ];
 
+  var PATH_MODULES = [
+    {
+      num: 1,
+      title: 'Финансовый учет · КР1 (30%)',
+      ids: ['1', '2.1', '2.2', '2.3', '3'],
+      offsets: [0, 0.72, 1, 0.45, -0.45]
+    },
+    {
+      num: 2,
+      title: 'Управленческий учет · Экзамен (40%)',
+      ids: ['4', '5', '6', '7'],
+      offsets: [-0.85, -0.35, 0.55, 0]
+    }
+  ];
+
+  var TOPIC_ORDER = ['1', '2.1', '2.2', '2.3', '3', '4', '5', '6', '7'];
+
   var TOPIC_MAP = {};
   TOPICS.forEach(function (t) { TOPIC_MAP[t.id] = t; });
 
+  /* Filled Phosphor-style SVG icons (24x24, fill=currentColor) for each of the 9 path nodes */
+  var TOPIC_ICONS = {
+    /* 1: книга */
+    '1': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.25 5.4A3.75 3.75 0 0 0 8 4H3.5A1.5 1.5 0 0 0 2 5.5v12A1.5 1.5 0 0 0 3.5 19H8a3.25 3.25 0 0 1 3.25 2.05V5.4Zm1.5 0v15.65A3.25 3.25 0 0 1 16 19h4.5a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 20.5 4H16a3.75 3.75 0 0 0-3.25 1.4Z"/></svg>',
+    /* 2.1: весы */
+    '2.1': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4.18a2 2 0 1 0-2 0V6H5a1 1 0 1 0 0 2h.38l-2.82 6.1a1 1 0 0 0-.06.34C2.5 16.4 4.1 18 6 18s3.5-1.6 3.5-3.56a1 1 0 0 0-.06-.34L6.62 8H11v11H7.5a1 1 0 1 0 0 2h9a1 1 0 1 0 0-2H13V8h4.38l-2.82 6.1a1 1 0 0 0-.06.34C14.5 16.4 16.1 18 18 18s3.5-1.6 3.5-3.56a1 1 0 0 0-.06-.34L18.62 8H19a1 1 0 1 0 0-2h-6V4.18ZM6 10.65l1.39 3.01H4.61L6 10.65Zm12 0 1.39 3.01h-2.78L18 10.65Z"/></svg>',
+    /* 2.2: счета */
+    '2.2': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm1.75 4.25h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5Zm0 3.5h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5Zm0 3.5h3a.75.75 0 0 1 0 1.5h-3a.75.75 0 0 1 0-1.5Zm7.25-7h4.25a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-.75.75H13.5a.75.75 0 0 1-.75-.75V9a.75.75 0 0 1 .75-.75Z"/></svg>',
+    /* 2.3: отчет */
+    '2.3': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.41a2 2 0 0 0-.59-1.41l-4.41-4.41A2 2 0 0 0 13.59 2H6Zm7.5 1.9V8h4.1l-4.1-4.1ZM8 12.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75Zm0 3.5a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75Zm0-7a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5A.75.75 0 0 1 8 8.75Z"/></svg>',
+    /* 3: налоги */
+    '3': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v15.38a.75.75 0 0 0 1.18.61L6.5 19.3l2.32 1.69a.75.75 0 0 0 .88 0L12 19.3l2.3 1.69a.75.75 0 0 0 .88 0l2.32-1.69 2.32 1.69a.75.75 0 0 0 1.18-.61V5a2 2 0 0 0-2-2H5Zm4 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Zm6 5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Zm.53-4.53a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l6-6a.75.75 0 0 1 1.06 0Z"/></svg>',
+    /* 4: затраты */
+    '4': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7.58 3 4 4.57 4 6.5S7.58 10 12 10s8-1.57 8-3.5S16.42 3 12 3Zm-8 6.13V12c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5V9.13c-1.76 1.3-4.67 2.12-8 2.12s-6.24-.82-8-2.12Zm0 5.5V17.5C4 19.43 7.58 21 12 21s8-1.57 8-3.5v-2.87c-1.76 1.3-4.67 2.12-8 2.12s-6.24-.82-8-2.12Z"/></svg>',
+    /* 5: маржа */
+    '5': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5A1.5 1.5 0 0 1 5.5 12h2A1.5 1.5 0 0 1 9 13.5V20H4v-6.5Zm6.5-5A1.5 1.5 0 0 1 12 7h2a1.5 1.5 0 0 1 1.5 1.5V20h-5V8.5Zm6.5-4A1.5 1.5 0 0 1 18.5 3h2A1.5 1.5 0 0 1 22 4.5V20h-5V4.5ZM2.75 20h18.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5Z"/></svg>',
+    /* 6: бюджет */
+    '6': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2a2.5 2.5 0 0 0-2.5 2.5v15A2.5 2.5 0 0 0 6 22h12a2.5 2.5 0 0 0 2.5-2.5v-15A2.5 2.5 0 0 0 18 2H6Zm1.25 3.5h9.5a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-.75.75h-9.5a.75.75 0 0 1-.75-.75v-2.5a.75.75 0 0 1 .75-.75ZM8 12a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 8 12Zm4 0a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 12 12Zm4 0a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 16 12ZM8 16.5a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 8 16.5Zm4 0a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 12 16.5Zm4 0a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 16 16.5Z"/></svg>',
+    /* 7: корона */
+    '7': '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.18 8.33a1.25 1.25 0 0 1 1.79-.26l3.47 2.86 2.58-5.16a1.1 1.1 0 0 1 1.96 0l2.58 5.16 3.47-2.86a1.25 1.25 0 0 1 2.02 1.22l-1.65 8.21A2.5 2.5 0 0 1 16.95 19.5H7.05a2.5 2.5 0 0 1-2.45-2L2.95 9.29a1.25 1.25 0 0 1 .23-.96Z"/></svg>'
+  };
+
+  var ICON_EXAM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
+
   /* Track moved DOM nodes so they always return cleanly to #lms-content-pool without losing listeners */
   var parkedNodes = [];
-  var expandedProgramTopic = null;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -209,7 +267,20 @@
       setCurrentTopic: function () {},
       markStep: function () {},
       isTopicDone: function () { return false; },
-      getProgress: function () { return { doneTopics: 0, totalTopics: 9, topicsPct: 0, overall: 0, solver: { done: 0, total: 16 }, prokachka: { stars: 0, maxStars: 138 } }; },
+      getProgress: function () {
+        return {
+          doneTopics: 0,
+          totalTopics: 9,
+          topicsPct: 0,
+          completedStepsCount: 0,
+          totalStepsCount: 36,
+          overall: 0,
+          solver: { done: 0, total: 16, kr1Done: 0, kr1Total: 6, examPts: 0 },
+          prokachka: { stars: 0, maxStars: 138, pct: 0 },
+          cvm: { done: 0, total: 10, pts: 0 },
+          grade: { kr1Done: 0, kr1Total: 6, examPts: 0, examMax: 80, caseSteps: 0, caseTotal: 4, cvmDone: 0, cvmTotal: 10, cvmPts: 0 }
+        };
+      },
       withEmbed: function (u) { return u; }
     };
   }
@@ -250,12 +321,6 @@
     return el;
   }
 
-  function getGoalOrder(goal) {
-    if (goal === 'exam') return ['3', '4', '5', '6', '7', '1', '2.1', '2.2', '2.3'];
-    if (goal === 'kr1') return ['1', '2.1', '2.2', '2.3'];
-    return ['1', '2.1', '2.2', '2.3', '3', '4', '5', '6', '7'];
-  }
-
   function getTopicStepsDone(st, topicId) {
     var arr = (st.completedSteps && st.completedSteps[topicId]) || [];
     return Array.isArray(arr) ? arr : [];
@@ -269,46 +334,59 @@
     return 1;
   }
 
-  function getTopicStatusLabel(st, topicId) {
-    var done = getTopicStepsDone(st, topicId);
-    if (done.length >= 4) return { text: 'Пройдена', cls: 'is-done' };
-    if (done.length > 0 || st.currentTopic === topicId) return { text: 'В работе', cls: 'is-work' };
-    return { text: 'Впереди', cls: 'is-todo' };
-  }
-
-  function resolveCurrentTopic(st) {
-    if (st.currentTopic && TOPIC_MAP[st.currentTopic]) return TOPIC_MAP[st.currentTopic];
-    var order = getGoalOrder(st.goal);
-    for (var i = 0; i < order.length; i++) {
-      if (getTopicStepsDone(st, order[i]).length < 4) return TOPIC_MAP[order[i]];
-    }
-    return TOPIC_MAP[order[0]] || TOPICS[0];
-  }
-
-  function getNextTopicInGoal(goal, currentTopicId) {
-    var order = getGoalOrder(goal);
-    var idx = order.indexOf(currentTopicId);
-    if (idx >= 0 && idx + 1 < order.length) return TOPIC_MAP[order[idx + 1]];
+  function getNextTopicInOrder(currentTopicId) {
+    var idx = TOPIC_ORDER.indexOf(currentTopicId);
+    if (idx >= 0 && idx + 1 < TOPIC_ORDER.length) return TOPIC_MAP[TOPIC_ORDER[idx + 1]];
     return null;
   }
 
-  function crowFallbackSvg(size) {
-    var sz = Number(size) || 64;
-    return (
-      '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
-        '<circle cx="32" cy="32" r="30" fill="#0d1f31"/>' +
-        '<circle cx="24" cy="27" r="5" fill="#FFFFFF"/><circle cx="25" cy="27" r="2.2" fill="#0d1f31"/>' +
-        '<circle cx="40" cy="27" r="5" fill="#FFFFFF"/><circle cx="39" cy="27" r="2.2" fill="#0d1f31"/>' +
-        '<path d="M26 37 L38 37 L32 45 Z" fill="#F5B041"/>' +
-      '</svg>'
-    );
+  function computePathStates(st) {
+    var states = {};
+    var firstTodoId = null;
+    var doneCount = 0;
+    for (var i = 0; i < TOPIC_ORDER.length; i++) {
+      var id = TOPIC_ORDER[i];
+      var isDone = getTopicStepsDone(st, id).length >= 4;
+      if (isDone) {
+        states[id] = 'done';
+        doneCount += 1;
+      } else if (firstTodoId === null) {
+        states[id] = 'now';
+        firstTodoId = id;
+      } else {
+        states[id] = 'todo';
+      }
+    }
+    return {
+      states: states,
+      nowId: firstTodoId,
+      doneCount: doneCount,
+      allDone: doneCount === TOPIC_ORDER.length
+    };
   }
 
-  function renderCrowAvatar(mood, size) {
-    if (window.FinuchCrow && typeof window.FinuchCrow.svg === 'function') {
-      return window.FinuchCrow.svg(mood || 'neutral', size || 64, { facing: 'left' });
-    }
-    return crowFallbackSvg(size || 64);
+  /* Static, zero-animation HSE Crow portrait (56x56) for .lms-course-ava */
+  function renderStaticCrowPortrait() {
+    return (
+      '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
+        '<rect width="56" height="56" rx="14" fill="#0d2b45"/>' +
+        '<circle cx="28" cy="48" r="22" fill="#153c5c"/>' +
+        '<path d="M16 56C16 40 19 25 26 19C32 14 40 16 44 25C46 31 47 43 47 56H16Z" fill="#9ea7b2"/>' +
+        '<path d="M34 17C39 19 43 24 45 33C46 40 46.5 48 46.5 56H37C37 43 36.5 28 34 17Z" fill="#6f7a87"/>' +
+        '<path d="M16 56C16 40 19 25 26 19C32 14 40 16 44 25C46 31 47 43 47 56" stroke="#0d1f31" stroke-width="2" stroke-linecap="round"/>' +
+        '<polygon points="15,17 31,10 47,16 31,22" fill="#0d1f31" stroke="#6bb6e8" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<path d="M43 16.5V23.5" stroke="#f0bb45" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<circle cx="43" cy="24.5" r="1.7" fill="#f0bb45"/>' +
+        '<circle cx="24" cy="27.5" r="4.6" fill="#ffffff" stroke="#0d1f31" stroke-width="1.6"/>' +
+        '<circle cx="34.5" cy="28" r="4.6" fill="#ffffff" stroke="#0d1f31" stroke-width="1.6"/>' +
+        '<circle cx="23.2" cy="27.5" r="2" fill="#0d1f31"/>' +
+        '<circle cx="33.7" cy="28" r="2" fill="#0d1f31"/>' +
+        '<circle cx="22.4" cy="26.7" r="0.7" fill="#ffffff"/>' +
+        '<circle cx="32.9" cy="27.2" r="0.7" fill="#ffffff"/>' +
+        '<path d="M26 32C18.5 31.8 11.5 35.5 9.5 41.8C15.5 43.8 22.8 43.8 27.5 42.2C28.8 38.4 28.2 34.4 26 32Z" fill="#f2a300" stroke="#0d1f31" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M10.5 41.2C16.5 40.5 22 39.6 27.2 38.2" stroke="#0d1f31" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</svg>'
+    );
   }
 
   /* ===================== URL & HISTORY ROUTER ===================== */
@@ -321,15 +399,26 @@
     }
     var topicParam = params.get('topic');
     if (topicParam && TOPIC_MAP[topicParam]) {
-      var stepNum = Number(params.get('step') || 0);
-      if (!(stepNum >= 1 && stepNum <= 4)) {
+      var rawStep = params.get('step');
+      var stepNum;
+      if (rawStep === '0') {
+        stepNum = 1;
+      } else if (rawStep !== null && rawStep !== '') {
+        var parsed = Number(rawStep);
+        if (parsed >= 1 && parsed <= 4) {
+          stepNum = parsed;
+        } else {
+          stepNum = getNextIncompleteStep(getLms().getState(), topicParam);
+        }
+      } else {
         stepNum = getNextIncompleteStep(getLms().getState(), topicParam);
       }
       return { view: 'topic', topic: topicParam, step: stepNum };
     }
+    // Backward compatibility: ?view=program renders Home ("Мой курс")
     var viewParam = params.get('view');
     if (viewParam === 'program') {
-      return { view: 'program' };
+      return { view: 'home' };
     }
     // Support legacy hash deep-links gracefully
     var hash = (location.hash || '').replace(/^#/, '');
@@ -348,9 +437,7 @@
 
   function buildRouteUrl(route) {
     var base = 'index.html';
-    if (route.view === 'program') {
-      base = 'index.html?view=program';
-    } else if (route.view === 'topic' && route.topic) {
+    if (route && route.view === 'topic' && route.topic) {
       base = 'index.html?topic=' + encodeURIComponent(route.topic) + '&step=' + (route.step || 1);
     }
     return withEmbed(base);
@@ -358,21 +445,23 @@
 
   function navigate(route, opts) {
     opts = opts || {};
-    var url = buildRouteUrl(route);
-    if (route.view === 'topic' && route.topic && TOPIC_MAP[route.topic]) {
-      getLms().setCurrentTopic(route.topic);
-      expandedProgramTopic = route.topic;
+    var normalized = (route && route.view === 'topic' && route.topic && TOPIC_MAP[route.topic])
+      ? { view: 'topic', topic: route.topic, step: route.step || 1 }
+      : { view: 'home' };
+    var url = buildRouteUrl(normalized);
+    if (normalized.view === 'topic') {
+      getLms().setCurrentTopic(normalized.topic);
     }
     if (!opts.skipPush) {
       try {
-        if (opts.replace) history.replaceState(route, '', url);
-        else history.pushState(route, '', url);
+        if (opts.replace) history.replaceState(normalized, '', url);
+        else history.pushState(normalized, '', url);
       } catch (e) {}
     }
     try {
       window.dispatchEvent(new Event('finuch:nav'));
     } catch (e) {}
-    render(route);
+    render(normalized);
     if (!opts.keepScroll) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -404,7 +493,7 @@
             '<source src="assets/guide.mp4" type="video/mp4">' +
           '</video>' +
         '</div>' +
-        '<p class="lms-modal-note" id="lms-video-note">Краткий обзор разделов: Программа тем 1–7, Симулятор проводок и БДДС, Тренажер на 80 баллов и Прокачка.</p>' +
+        '<p class="lms-modal-note" id="lms-video-note">Краткий обзор разделов: карта курса по темам 1–7, Симулятор проводок и БДДС, Тренажер на 80 баллов и Прокачка.</p>' +
       '</div>';
 
     function closeVideo() {
@@ -421,238 +510,191 @@
     if (cbtn) cbtn.focus();
   }
 
-  /* ===================== GOAL SWITCHER FRAGMENT ===================== */
-  function renderGoalSwitcherHtml(goal) {
-    var goals = [
-      { id: 'order', label: 'С 1-й темы' },
-      { id: 'kr1', label: 'КР1' },
-      { id: 'exam', label: 'Экзамен' }
-    ];
-    var btns = goals.map(function (g) {
-      var pressed = goal === g.id ? 'true' : 'false';
-      return '<button type="button" class="lms-goal-btn" data-lms-goal="' + g.id + '" aria-pressed="' + pressed + '">' + g.label + '</button>';
-    }).join('');
-    return '<div class="lms-goal-seg" role="group" aria-label="Цель обучения">' + btns + '</div>';
+  /* ===================== POPOVER HELPERS ===================== */
+  function closeAllPeeks(returnFocus) {
+    var openSteps = document.querySelectorAll('.lms-dstep.is-open');
+    for (var i = 0; i < openSteps.length; i++) {
+      var li = openSteps[i];
+      li.classList.remove('is-open');
+      var btn = li.querySelector('.lms-dnode');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        if (returnFocus && li.contains(document.activeElement)) {
+          btn.focus();
+        }
+      }
+      var peek = li.querySelector('.lms-dpeek');
+      if (peek) peek.hidden = true;
+    }
   }
 
-  /* ===================== VIEW 1: HOME (.lms-home) ===================== */
-  function renderHome(mount) {
-    var lms = getLms();
-    var st = lms.getState();
-    var prog = lms.getProgress();
-    var cur = resolveCurrentTopic(st);
-    var doneSteps = getTopicStepsDone(st, cur.id);
-    var nextStep = getNextIncompleteStep(st, cur.id);
-    var isFresh = prog.completedStepsCount === 0;
-    var ctaLabel = isFresh ? 'Начать с Темы ' + cur.id + ' →' : 'Продолжить маршрут →';
-    var eyebrow = 'МОДУЛЬ ' + cur.module + ' · ШАГ ' + nextStep + ' ИЗ 4';
+  function toggleNodePeek(nodeBtn) {
+    var li = nodeBtn.closest('.lms-dstep');
+    if (!li) return;
+    var wasOpen = li.classList.contains('is-open');
+    closeAllPeeks(false);
+    if (!wasOpen) {
+      li.classList.add('is-open');
+      nodeBtn.setAttribute('aria-expanded', 'true');
+      var peek = li.querySelector('.lms-dpeek');
+      if (peek) peek.hidden = false;
+    }
+  }
 
-    var segsHtml = STEPS.map(function (sp) {
-      var isDone = doneSteps.indexOf(sp.idx) !== -1;
-      var isCur = !isDone && sp.idx === nextStep;
-      var cls = isDone ? 'is-done' : (isCur ? 'is-cur' : '');
-      return (
-        '<div class="lms-seg-item ' + cls + '">' +
-          '<div class="lms-seg-bar"></div>' +
-          '<span class="lms-seg-lbl">' + sp.short + '</span>' +
-        '</div>'
-      );
+  /* ===================== VIEW 1: HOME — «Мой курс» (3D-тропа) ===================== */
+  function renderMeterHtml(ids, states, label) {
+    var segs = ids.map(function (id) {
+      var s = states[id];
+      var cls = s === 'done' ? 'on' : (s === 'now' ? 'cur' : '');
+      return '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
     }).join('');
+    var aria = label ? ' aria-label="' + esc(label) + '"' : ' aria-hidden="true"';
+    return '<div class="lms-meter"' + aria + '>' + segs + '</div>';
+  }
 
-    var stepsListHtml = STEPS.map(function (sp) {
-      var isDone = doneSteps.indexOf(sp.idx) !== -1;
-      var isCur = !isDone && sp.idx === nextStep;
-      var statusTxt = isDone ? 'Пройден' : (isCur ? 'Текущий' : 'Впереди');
-      var cls = isDone ? 'is-done' : (isCur ? 'is-cur' : '');
-      var href = buildRouteUrl({ view: 'topic', topic: cur.id, step: sp.idx });
+  function renderPathStepHtml(topic, modNum, state, offsetX, todoIndex, st) {
+    var doneSteps = getTopicStepsDone(st, topic.id);
+    var doneCount = doneSteps.length;
+    var isDone = state === 'done';
+    var nextStep = isDone ? 1 : getNextIncompleteStep(st, topic.id);
+    var safeId = topic.id.replace(/\./g, '-');
+    var iconSvg = TOPIC_ICONS[topic.id] || TOPIC_ICONS['1'];
+    var stepStyle = '--x:' + offsetX + (state === 'todo' ? ';--i:' + todoIndex : '');
+
+    var stepLinksHtml = STEPS.map(function (sp, zeroIdx) {
+      var stepIsDone = doneSteps.indexOf(sp.idx) !== -1;
+      var href = withEmbed('index.html?topic=' + encodeURIComponent(topic.id) + '&step=' + zeroIdx);
       return (
-        '<a class="lms-listrow ' + cls + '" href="' + href + '" data-lms-go-topic="' + cur.id + '" data-lms-go-step="' + sp.idx + '">' +
-          '<span class="lms-listrow-l">' +
-            '<span class="lms-step-num">' + (isDone ? '✓' : sp.idx) + '</span>' +
-            '<span class="lms-listrow-name">' + sp.title + '</span>' +
-          '</span>' +
-          '<span class="lms-listrow-st">' + statusTxt + '</span>' +
+        '<a href="' + href + '"' +
+        (stepIsDone ? ' class="is-done"' : '') +
+        ' data-lms-go-topic="' + esc(topic.id) + '" data-lms-go-step="' + sp.idx + '">' +
+        esc(sp.short) +
         '</a>'
       );
     }).join('');
 
-    var solverMeta = prog.solver ? (prog.solver.done + '/' + prog.solver.total + ' задач') : '16 задач';
-    var pkMeta = prog.prokachka ? (prog.prokachka.stars + '/' + prog.prokachka.maxStars + ' зв.') : 'Квизы';
-
-    mount.innerHTML =
-      '<div class="lms-home">' +
-        '<div class="lms-topbar">' +
-          '<div class="lms-topbar-in">' +
-            '<div class="lms-topbar-stat">Пройдено тем: <span class="lms-prog-count">' + prog.doneTopics + ' из ' + prog.totalTopics + '</span></div>' +
-            renderGoalSwitcherHtml(st.goal) +
-          '</div>' +
-        '</div>' +
-
-        '<div class="lms-page">' +
-          '<section class="lms-hero-console" aria-label="Текущая тема маршрута">' +
-            '<div class="lms-hero-main">' +
-              '<div class="lms-hero-eyebrow">' + eyebrow + '</div>' +
-              '<h1>' + esc(cur.num + '. ' + cur.title) + '</h1>' +
-              '<p class="lms-hero-desc">' + esc(cur.desc) + '</p>' +
-              '<div class="lms-segs" aria-label="Прогресс по 4 шагам темы">' + segsHtml + '</div>' +
-              '<div class="lms-hero-cta-row">' +
-                '<a class="lms-hero-btn" href="' + buildRouteUrl({ view: 'topic', topic: cur.id, step: nextStep }) + '" data-lms-go-topic="' + cur.id + '" data-lms-go-step="' + nextStep + '">' + ctaLabel + '</a>' +
-                '<a class="lms-hero-sec" href="' + buildRouteUrl({ view: 'program' }) + '" data-lms-go-view="program">Вся программа</a>' +
-              '</div>' +
-            '</div>' +
-            '<div class="lms-hero-crow">' +
-              '<div class="lms-hero-crow-art" aria-hidden="true">' + renderCrowAvatar(cur.crowMood, 72) + '</div>' +
-              '<p class="lms-hero-note">' + esc(cur.crowTip) + '</p>' +
-            '</div>' +
-          '</section>' +
-
-          '<div class="lms-grid2">' +
-            '<section class="lms-card">' +
-              '<div class="lms-card-head">' +
-                '<h2>Шаги текущей темы</h2>' +
-                '<a href="' + buildRouteUrl({ view: 'program' }) + '" data-lms-go-view="program">Сменить тему</a>' +
-              '</div>' +
-              '<div class="lms-list">' + stepsListHtml + '</div>' +
-            '</section>' +
-
-            '<section class="lms-card">' +
-              '<div class="lms-card-head">' +
-                '<h2>Инструменты и контроль</h2>' +
-              '</div>' +
-              '<div class="lms-list">' +
-                '<a class="lms-listrow" href="' + withEmbed('simulator.html') + '"><span class="lms-listrow-name">Симулятор учета (М1–М5)</span><span class="lms-listrow-meta">Дт/Кт · CVP · БДДС</span></a>' +
-                '<a class="lms-listrow" href="' + withEmbed('trainer.html#solve') + '"><span class="lms-listrow-name">Тренажер и экзамен 80 б.</span><span class="lms-listrow-meta lms-mono">' + solverMeta + '</span></a>' +
-                '<a class="lms-listrow" href="' + withEmbed('prokachka.html') + '"><span class="lms-listrow-name">Прокачка по темам</span><span class="lms-listrow-meta lms-mono">' + pkMeta + '</span></a>' +
-                '<a class="lms-listrow" href="' + withEmbed('cvm.html') + '"><span class="lms-listrow-name">Деловая игра ЦВМ</span><span class="lms-listrow-meta">Кейс и решения</span></a>' +
-                '<button type="button" class="lms-listrow" id="lms-open-video"><span class="lms-listrow-name">Видео-гид 30 с</span><span class="lms-listrow-meta">Смотреть обзор</span></button>' +
-              '</div>' +
-            '</section>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
-    var vBtn = document.getElementById('lms-open-video');
-    if (vBtn) vBtn.addEventListener('click', openVideoModal);
-  }
-
-  /* ===================== VIEW 2: PROGRAM (.lms-program) ===================== */
-  function renderTopicAccordion(topic, st, isOpen) {
-    var done = getTopicStepsDone(st, topic.id);
-    var status = getTopicStatusLabel(st, topic.id);
-    var nextStep = getNextIncompleteStep(st, topic.id);
-    var isCurrent = st.currentTopic === topic.id;
-
-    var bodyHtml = '';
-    if (isOpen) {
-      var stepRows = STEPS.map(function (sp) {
-        var isDone = done.indexOf(sp.idx) !== -1;
-        var isCur = !isDone && sp.idx === nextStep;
-        var href = buildRouteUrl({ view: 'topic', topic: topic.id, step: sp.idx });
-        return (
-          '<a class="lms-listrow ' + (isDone ? 'is-done' : (isCur ? 'is-cur' : '')) + '" href="' + href + '" data-lms-go-topic="' + topic.id + '" data-lms-go-step="' + sp.idx + '">' +
-            '<span class="lms-listrow-l">' +
-              '<span class="lms-step-num">' + (isDone ? '✓' : sp.idx) + '</span>' +
-              '<span class="lms-listrow-name">' + sp.title + '</span>' +
-            '</span>' +
-            '<span class="lms-listrow-st">' + (isDone ? 'Пройден' : (isCur ? 'Текущий' : 'Впереди')) + '</span>' +
-          '</a>'
-        );
-      }).join('');
-
-      bodyHtml =
-        '<div class="lms-topic-body">' +
-          '<p class="lms-topic-desc">' + esc(topic.desc) + '</p>' +
-          '<div class="lms-list">' + stepRows + '</div>' +
-          '<div class="lms-topic-foot">' +
-            '<span class="lms-topic-progress">Шагов выполнено: <span class="lms-mono">' + done.length + ' из 4</span></span>' +
-            '<a class="lms-cta-btn" href="' + buildRouteUrl({ view: 'topic', topic: topic.id, step: nextStep }) + '" data-lms-go-topic="' + topic.id + '" data-lms-go-step="' + nextStep + '">Открыть тему →</a>' +
-          '</div>' +
-        '</div>';
-    }
+    var openHref = withEmbed('index.html?topic=' + encodeURIComponent(topic.id));
+    var goLabel = isDone ? 'Повторить тему' : 'Открыть тему';
+    var isFinClass = (topic.id === '7' && isDone) ? ' fin' : '';
 
     return (
-      '<article class="lms-topic-item ' + (isCurrent ? 'is-active' : '') + (isOpen ? ' is-open' : '') + '">' +
-        '<button type="button" class="lms-topic-trigger" data-lms-acc="' + topic.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
-          '<span class="lms-topic-trigger-l">' +
-            '<span class="lms-topic-num">' + esc(topic.id) + '</span>' +
-            '<span class="lms-topic-title">' + esc(topic.title) + '</span>' +
-          '</span>' +
-          '<span class="lms-topic-trigger-r">' +
-            '<span class="lms-topic-st ' + status.cls + '">' + status.text + '</span>' +
-            '<span class="lms-chev" aria-hidden="true"></span>' +
-          '</span>' +
+      '<li class="lms-dstep ' + state + isFinClass + '" style="' + stepStyle + '">' +
+        (state === 'now' ? '<div class="lms-dbub">Продолжить</div>' : '') +
+        '<button class="lms-dnode" type="button" data-topic-id="' + esc(topic.id) + '"' +
+          ' aria-expanded="false" aria-controls="lms-peek-' + safeId + '"' +
+          ' aria-label="' + esc(topic.num + '. ' + topic.title) + '">' +
+          iconSvg +
         '</button>' +
-        bodyHtml +
-      '</article>'
+        '<div class="lms-dlabel">' +
+          esc(topic.num + '. ' + topic.title) +
+          '<small>4 шага · ' + esc(topic.estMin) + '</small>' +
+        '</div>' +
+        '<div class="lms-dpeek' + (isDone ? ' is-done' : '') + '" id="lms-peek-' + safeId + '" hidden>' +
+          '<div class="lms-dpeek-k">Модуль ' + modNum + ' · ' + doneCount + ' из 4 шагов</div>' +
+          '<div class="lms-dpeek-t">' + esc(topic.num + '. ' + topic.title) + '</div>' +
+          '<p class="lms-dpeek-m">' + esc(topic.desc) + '</p>' +
+          '<div class="lms-dpeek-steps">' + stepLinksHtml + '</div>' +
+          '<a class="lms-dpeek-go" href="' + openHref + '"' +
+            ' data-lms-go-topic="' + esc(topic.id) + '" data-lms-go-step="' + nextStep + '">' +
+            goLabel +
+          '</a>' +
+        '</div>' +
+      '</li>'
     );
   }
 
-  function renderProgram(mount) {
+  function renderHome(mount) {
     var lms = getLms();
     var st = lms.getState();
     var prog = lms.getProgress();
-    var cur = resolveCurrentTopic(st);
-    var activeId = expandedProgramTopic && TOPIC_MAP[expandedProgramTopic] ? expandedProgramTopic : cur.id;
+    var path = computePathStates(st);
 
-    var m1Topics = TOPICS.filter(function (t) { return t.module === 1; });
-    var m2Topics = TOPICS.filter(function (t) { return t.module === 2; });
-    var m1Done = m1Topics.filter(function (t) { return getTopicStepsDone(st, t.id).length >= 4; }).length;
-    var m2Done = m2Topics.filter(function (t) { return getTopicStepsDone(st, t.id).length >= 4; }).length;
+    var todoCounter = 0;
+    var modulesHtml = PATH_MODULES.map(function (mod) {
+      var modDone = mod.ids.filter(function (id) { return path.states[id] === 'done'; }).length;
+      var modTotal = mod.ids.length;
+      var hasNow = path.nowId !== null && mod.ids.indexOf(path.nowId) !== -1;
+      var modCls;
+      if (modDone === modTotal) {
+        modCls = 'done';
+      } else if (mod.num === 1) {
+        modCls = 'now';
+      } else {
+        modCls = hasNow ? 'now' : 'off';
+      }
+
+      var stepsHtml = mod.ids.map(function (id, idx) {
+        var topic = TOPIC_MAP[id];
+        var state = path.states[id];
+        var tIdx = state === 'todo' ? (todoCounter++) : 0;
+        return renderPathStepHtml(topic, mod.num, state, mod.offsets[idx], tIdx, st);
+      }).join('');
+
+      return (
+        '<section class="lms-dtsec" aria-label="Модуль ' + mod.num + '">' +
+          '<div class="lms-dtopic ' + modCls + '">' +
+            '<div class="lms-dtopic-t">' +
+              '<small>Модуль ' + mod.num + ' · ' + modDone + ' из ' + modTotal + ' тем</small>' +
+              '<b>' + esc(mod.title) + '</b>' +
+            '</div>' +
+            '<div class="lms-dtopic-m">' +
+              renderMeterHtml(mod.ids, path.states, '') +
+            '</div>' +
+          '</div>' +
+          '<ol class="lms-dpath">' + stepsHtml + '</ol>' +
+        '</section>'
+      );
+    }).join('');
+
+    var curId = path.nowId || '1';
+    var curTopic = TOPIC_MAP[curId] || TOPICS[0];
+    var curModNum = PATH_MODULES[0].ids.indexOf(curTopic.id) !== -1 ? 1 : 2;
+    var curNextStep = path.allDone ? 1 : getNextIncompleteStep(st, curTopic.id);
+    var dockPct = Math.max(0, Math.min(100, Number(prog.topicsPct) || 0));
+    var dockHref = withEmbed('index.html?topic=' + encodeURIComponent(curTopic.id));
 
     mount.innerHTML =
-      '<div class="lms-program">' +
-        '<div class="lms-topbar">' +
-          '<div class="lms-topbar-in">' +
-            '<div class="lms-topbar-stat">Пройдено тем: <span class="lms-prog-count">' + prog.doneTopics + ' из ' + prog.totalTopics + '</span></div>' +
-            renderGoalSwitcherHtml(st.goal) +
+      '<div class="lms-home">' +
+        '<div class="lms-page lms-page-course">' +
+          '<section class="lms-course-strip" aria-label="О курсе">' +
+            '<div class="lms-course-ava">' + renderStaticCrowPortrait() + '</div>' +
+            '<div class="lms-course-main">' +
+              '<h1>Финансовый и управленческий учет</h1>' +
+              '<p class="lms-course-meta">9 тем · 4 шага в каждой · 10 задач экзамена · Симулятор · Игра ЦВМ</p>' +
+            '</div>' +
+            '<div class="lms-course-right">' +
+              '<div class="lms-course-stat"><b>' + path.doneCount + '</b> из ' + TOPIC_ORDER.length + ' тем</div>' +
+              renderMeterHtml(TOPIC_ORDER, path.states, 'Прогресс: ' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем') +
+              '<a class="lms-btn-outline" href="' + withEmbed('trainer.html') + '">' +
+                ICON_EXAM + '<span>Тренажер экзамена</span>' +
+              '</a>' +
+            '</div>' +
+          '</section>' +
+
+          '<div class="lms-duo" aria-label="Маршрут курса">' +
+            modulesHtml +
           '</div>' +
-        '</div>' +
 
-        '<div class="lms-page">' +
-          '<div class="lms-prog-head">' +
-            '<h1>Программа курса · Темы 1–7</h1>' +
-            '<p>Нажми на любую тему, чтобы раскрыть ее шаги и открыть конспект.</p>' +
+          '<div class="lms-dock" role="region" aria-label="Текущая тема курса">' +
+            '<div class="lms-dock-info">' +
+              '<div class="lms-dock-k">Модуль ' + curModNum + ' · ' + esc(curTopic.num) + '</div>' +
+              '<div class="lms-dock-t">' + esc(curTopic.title) + '</div>' +
+              '<div class="lms-dock-bar" aria-hidden="true"><i style="width:' + dockPct + '%"></i></div>' +
+            '</div>' +
+            '<a class="lms-dock-go" href="' + dockHref + '"' +
+              ' data-lms-go-topic="' + esc(curTopic.id) + '" data-lms-go-step="' + curNextStep + '">' +
+              (path.allDone ? 'Повторить' : 'Продолжить') +
+            '</a>' +
           '</div>' +
-
-          '<section class="lms-mod" aria-label="Модуль 1">' +
-            '<div class="lms-mod-head">' +
-              '<h2>Модуль 1 · Темы 1–2 · КР1</h2>' +
-              '<span class="lms-mod-count">' + m1Done + ' из ' + m1Topics.length + '</span>' +
-            '</div>' +
-            '<div class="lms-prog-sheet">' +
-              m1Topics.map(function (t) { return renderTopicAccordion(t, st, t.id === activeId); }).join('') +
-            '</div>' +
-          '</section>' +
-
-          '<section class="lms-mod" aria-label="Модуль 2">' +
-            '<div class="lms-mod-head">' +
-              '<h2>Модуль 2 · Темы 3–7 · Экзамен</h2>' +
-              '<span class="lms-mod-count">' + m2Done + ' из ' + m2Topics.length + '</span>' +
-            '</div>' +
-            '<div class="lms-prog-sheet">' +
-              m2Topics.map(function (t) { return renderTopicAccordion(t, st, t.id === activeId); }).join('') +
-            '</div>' +
-          '</section>' +
-
-          '<section class="lms-special-card" aria-label="Деловая игра ЦВМ и учебный кейс">' +
-            '<div class="lms-special-copy">' +
-              '<h3>Деловая игра ЦВМ и Кейс «Академия Керамики»</h3>' +
-              '<p>Командный разбор отчетности и интерактивная деловая игра (вместе до 20% итоговой оценки ВШЭ).</p>' +
-            '</div>' +
-            '<div class="lms-special-actions">' +
-              '<a class="lms-sec-btn" href="' + withEmbed('cvm.html') + '">Открыть Игру ЦВМ →</a>' +
-              '<a class="lms-sec-btn" href="' + buildRouteUrl({ view: 'topic', topic: '3', step: 1 }) + '" data-lms-go-topic="3" data-lms-go-step="1">Кейс в Теме 3</a>' +
-            '</div>' +
-          '</section>' +
         '</div>' +
       '</div>';
   }
 
-  /* ===================== VIEW 3: TOPIC ROUTE (.lms-route) ===================== */
+  /* ===================== VIEW 2: TOPIC ROUTE (.lms-route) ===================== */
   function collectTopicTraps(topic) {
     var items = [];
     var M2 = window.FINUCH_M2 || {};
-    if (topic.module === 1 && Array.isArray(M2.kr1Traps) && M2.kr1Traps.length) {
+    if (topic.kr1 && Array.isArray(M2.kr1Traps) && M2.kr1Traps.length) {
       var perTopic = {
         '1': [0, 1, 2],
         '2.1': [3, 4, 5],
@@ -707,25 +749,26 @@
     if (movedCount === 0 && window.FINUCH_M2 && Array.isArray(window.FINUCH_M2.cards) && topic.m2Key) {
       var list = window.FINUCH_M2.cards.filter(function (c) { return c[0] === topic.m2Key; });
       if (list.length) {
-        var box = document.createElement('div');
-        box.className = 'lms-step-body';
-        var h =
-          '<div class="sol-toolbar">' +
-            '<span>Контрольных вопросов по теме: ' + list.length + '</span>' +
-            '<div class="sol-btns">' +
-              '<button type="button" class="sol-btn" data-qa-all="open">Раскрыть все ответы</button>' +
-              '<button type="button" class="sol-btn" data-qa-all="close">Свернуть все ответы</button>' +
-            '</div>' +
+        var tb = document.createElement('div');
+        tb.className = 'sol-toolbar';
+        tb.innerHTML =
+          '<span>Контрольных вопросов по теме: ' + list.length + '</span>' +
+          '<div class="sol-btns">' +
+            '<button type="button" class="sol-btn" data-qa-all="open">Раскрыть все ответы</button>' +
+            '<button type="button" class="sol-btn" data-qa-all="close">Свернуть все ответы</button>' +
           '</div>';
+        container.appendChild(tb);
+
+        var frag = document.createDocumentFragment();
         list.forEach(function (c) {
-          h +=
-            '<div class="qa">' +
-              '<p class="q">' + esc(c[1]) + '</p>' +
-              '<details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body"><p class="a">' + esc(c[2]) + '</p></div></details>' +
-            '</div>';
+          var item = document.createElement('div');
+          item.className = 'qa';
+          item.innerHTML =
+            '<p class="q">' + esc(c[1]) + '</p>' +
+            '<details class="qa-ans"><summary>Показать ответ</summary><div class="qa-ans-body"><p class="a">' + esc(c[2]) + '</p></div></details>';
+          frag.appendChild(item);
         });
-        box.innerHTML = h;
-        container.appendChild(box);
+        container.appendChild(frag);
         movedCount = list.length;
       }
     }
@@ -747,51 +790,56 @@
     var step = (stepIdx >= 1 && stepIdx <= 4) ? stepIdx : 1;
     var doneSteps = getTopicStepsDone(st, topic.id);
     var isTopicCompleted = doneSteps.length >= 4;
-    var nextTopic = getNextTopicInGoal(st.goal, topic.id);
+    var nextTopic = getNextTopicInOrder(topic.id);
+    var homeHref = buildRouteUrl({ view: 'home' });
 
     var trackHtml = STEPS.map(function (sp) {
       var isCur = sp.idx === step;
       var isDone = doneSteps.indexOf(sp.idx) !== -1;
       var href = buildRouteUrl({ view: 'topic', topic: topic.id, step: sp.idx });
-      var shortLbl = sp.short.replace(/^\d+\.\s*/, '');
       return (
         '<a class="lms-track-btn ' + (isDone ? 'is-done' : '') + '" href="' + href + '"' +
         (isCur ? ' aria-current="step"' : '') +
-        ' data-lms-go-topic="' + topic.id + '" data-lms-go-step="' + sp.idx + '">' +
+        ' data-lms-go-topic="' + esc(topic.id) + '" data-lms-go-step="' + sp.idx + '">' +
           '<span class="lms-track-idx">' + (isDone ? '✓' : sp.idx) + '</span>' +
-          '<span class="lms-track-lbl">' + shortLbl + '</span>' +
+          '<span class="lms-track-lbl">' + esc(sp.short) + '</span>' +
         '</a>'
       );
     }).join('');
 
-    var nextTitle = step < 4
-      ? 'Шаг ' + (step + 1) + ' · ' + STEPS[step].title
-      : (nextTopic ? nextTopic.num + '. ' + nextTopic.title : 'Возврат в программу курса');
-    var nextBtnText = step < 4 ? 'Дальше →' : (nextTopic ? 'К следующей теме →' : 'Завершить и в Программу →');
-    var prevBtnHtml = step > 1
-      ? '<a class="lms-sec-btn" href="' + buildRouteUrl({ view: 'topic', topic: topic.id, step: step - 1 }) + '" data-lms-go-topic="' + topic.id + '" data-lms-go-step="' + (step - 1) + '">← Назад</a>'
-      : '';
+    var nextBtnText = step < 4
+      ? 'Следующий шаг →'
+      : (nextTopic ? 'К следующей теме →' : 'В мой курс →');
+
+    var prevActionHtml = step > 1
+      ? '<a class="lms-sec-btn lms-lesson-prev" href="' + buildRouteUrl({ view: 'topic', topic: topic.id, step: step - 1 }) + '" data-lms-go-topic="' + esc(topic.id) + '" data-lms-go-step="' + (step - 1) + '">← Предыдущий шаг</a>'
+      : '<a class="lms-sec-btn lms-lesson-prev" href="' + homeHref + '" data-lms-go-view="home">← Мой курс</a>';
 
     mount.innerHTML =
-      '<div class="lms-route-wrap lms-route">' +
-        '<div class="lms-mat-top lms-route-bar">' +
-          '<div class="lms-mat-row">' +
-            '<a class="lms-back-link" href="' + buildRouteUrl({ view: 'program' }) + '" data-lms-go-view="program">← Программа</a>' +
-            '<h1 class="lms-mat-title">' + esc(topic.num + '. ' + topic.title) + '</h1>' +
+      '<div class="lms-route">' +
+        '<header class="lms-route-header">' +
+          '<div class="lms-route-header-in">' +
+            '<div class="lms-mat-row">' +
+              '<a class="lms-back-link" href="' + homeHref + '" data-lms-go-view="home">← Мой курс</a>' +
+              '<h1 class="lms-mat-title">' + esc(topic.num + '. ' + topic.title) + '</h1>' +
+              '<span class="lms-mat-meta lms-mono">' + esc(topic.weight + ' · ' + topic.estMin) + '</span>' +
+            '</div>' +
+            '<nav class="lms-track" aria-label="Шаги темы">' + trackHtml + '</nav>' +
           '</div>' +
-          '<nav class="lms-track" aria-label="Шаги темы">' + trackHtml + '</nav>' +
+        '</header>' +
+
+        '<div class="lms-route-body">' +
+          '<div class="lms-step-body" id="lms-step-stage"></div>' +
         '</div>' +
 
-        '<div class="lms-step-body" id="lms-step-stage"></div>' +
-
-        '<div class="lms-next-card">' +
-          '<div class="lms-next-copy">' +
-            '<small>Следующий шаг маршрута</small>' +
-            '<b>' + esc(nextTitle) + '</b>' +
-          '</div>' +
-          '<div class="lms-next-actions">' +
-            prevBtnHtml +
-            '<button type="button" class="lms-cta-btn" id="lms-next-step-btn">' + nextBtnText + '</button>' +
+        '<div class="lms-lesson-bar" role="region" aria-label="Навигация по шагам урока">' +
+          '<div class="lms-lesson-bar-in">' +
+            prevActionHtml +
+            '<div class="lms-lesson-pos">' +
+              '<span class="lms-mono">Шаг ' + step + ' из 4</span>' +
+              '<span class="lms-lesson-step-name">' + esc(STEPS[step - 1].title) + '</span>' +
+            '</div>' +
+            '<button type="button" class="lms-cta-btn lms-lesson-next" id="lms-next-step-btn">' + nextBtnText + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -807,7 +855,6 @@
       } else {
         stage.innerHTML =
           '<div class="lms-info-box">' +
-            '<h2>' + esc(topic.num + '. ' + topic.title) + '</h2>' +
             '<p>' + esc(topic.desc) + '</p>' +
           '</div>';
       }
@@ -821,23 +868,27 @@
           var noTasks = document.createElement('div');
           noTasks.className = 'lms-info-box';
           noTasks.innerHTML =
-            '<h2>Разбор примеров по теме</h2>' +
+            '<h3>Разбор примеров по теме</h3>' +
             '<p>Интерактивные расчетные задачи по этой теме собраны на шаге 3 и в Тренажере.</p>';
           stage.appendChild(noTasks);
         }
       }
 
       var trapsPool = document.getElementById('m2-traps') || document.getElementById('m2-kr1-traps');
-      if (topic.module === 1 && trapsPool && trapsPool.children.length > 0 && trapsPool.closest('#lms-content-pool')) {
-        var trapBox = document.createElement('div');
-        trapBox.className = 'lms-info-box';
-        trapBox.innerHTML = '<h3>Типовые ошибки и проверка перед контрольной</h3>';
-        borrowNode(trapsPool, trapBox);
-        stage.appendChild(trapBox);
+      if (topic.kr1 && trapsPool && trapsPool.children.length > 0 && trapsPool.closest('#lms-content-pool')) {
+        var trapSec = document.createElement('section');
+        trapSec.className = 'lms-traps-sec';
+        trapSec.style.display = 'grid';
+        trapSec.style.gap = '12px';
+        trapSec.innerHTML = '<h3>Типовые ошибки и проверка перед контрольной</h3>';
+        borrowNode(trapsPool, trapSec);
+        stage.appendChild(trapSec);
       } else {
         var traps = collectTopicTraps(topic);
-        var tWrap = document.createElement('div');
-        tWrap.className = 'lms-info-box';
+        var tWrap = document.createElement('section');
+        tWrap.className = 'lms-traps-sec';
+        tWrap.style.display = 'grid';
+        tWrap.style.gap = '12px';
         tWrap.innerHTML =
           '<h3>Типовые ошибки по теме</h3>' +
           '<div class="lms-trap-grid">' +
@@ -939,7 +990,7 @@
         } else if (nextTopic) {
           navigate({ view: 'topic', topic: nextTopic.id, step: 1 });
         } else {
-          navigate({ view: 'program' });
+          navigate({ view: 'home' });
         }
       });
     }
@@ -952,9 +1003,7 @@
     restoreParkedNodes();
 
     var r = route || parseRouteFromLocation();
-    if (r.view === 'program') {
-      renderProgram(mount);
-    } else if (r.view === 'topic' && r.topic) {
+    if (r.view === 'topic' && r.topic && TOPIC_MAP[r.topic]) {
       renderTopicRoute(mount, r.topic, r.step || 1);
     } else {
       renderHome(mount);
@@ -974,22 +1023,18 @@
       var target = e.target;
       if (!target || !target.closest) return;
 
-      // Goal switcher
-      var goalBtn = target.closest('[data-lms-goal]');
-      if (goalBtn) {
-        var g = goalBtn.getAttribute('data-lms-goal');
-        getLms().setGoal(g);
-        expandedProgramTopic = getLms().getState().currentTopic;
-        render(parseRouteFromLocation());
-        return;
+      // 3D-path node or bubble click -> toggle popover (.lms-dpeek)
+      var dnode = target.closest('.lms-dnode');
+      if (!dnode) {
+        var dbub = target.closest('.lms-dbub');
+        if (dbub) {
+          var bubStep = dbub.closest('.lms-dstep');
+          if (bubStep) dnode = bubStep.querySelector('.lms-dnode');
+        }
       }
-
-      // Program accordion toggle
-      var accBtn = target.closest('[data-lms-acc]');
-      if (accBtn) {
-        var tid = accBtn.getAttribute('data-lms-acc');
-        expandedProgramTopic = (expandedProgramTopic === tid) ? null : tid;
-        render({ view: 'program' });
+      if (dnode) {
+        e.preventDefault();
+        toggleNodePeek(dnode);
         return;
       }
 
@@ -1014,6 +1059,7 @@
       var goTopic = target.closest('[data-lms-go-topic]');
       if (goTopic) {
         e.preventDefault();
+        closeAllPeeks(false);
         var tId = goTopic.getAttribute('data-lms-go-topic');
         var sIdx = Number(goTopic.getAttribute('data-lms-go-step') || 1);
         navigate({ view: 'topic', topic: tId, step: sIdx });
@@ -1022,8 +1068,17 @@
       var goView = target.closest('[data-lms-go-view]');
       if (goView) {
         e.preventDefault();
-        var v = goView.getAttribute('data-lms-go-view');
-        navigate({ view: v === 'program' ? 'program' : 'home' });
+        closeAllPeeks(false);
+        navigate({ view: 'home' });
+      }
+    });
+
+    // Close open path popover when clicking anywhere outside its step
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      if (!target.closest('.lms-dstep.is-open')) {
+        closeAllPeeks(false);
       }
     });
 
@@ -1033,6 +1088,7 @@
 
     window.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        closeAllPeeks(true);
         var vm = document.getElementById('lms-video-modal');
         if (vm && !vm.hidden) {
           var player = vm.querySelector('video');
@@ -1050,9 +1106,6 @@
     var initialRoute = parseRouteFromLocation();
     if (initialRoute.view === 'topic' && initialRoute.topic) {
       getLms().setCurrentTopic(initialRoute.topic);
-      expandedProgramTopic = initialRoute.topic;
-    } else {
-      expandedProgramTopic = getLms().getState().currentTopic;
     }
     render(initialRoute);
   }

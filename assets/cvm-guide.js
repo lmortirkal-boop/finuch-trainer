@@ -13,7 +13,7 @@
       <div style="font-size:14.5px;line-height:1.52;color:var(--ink);">
         <p style="margin-top:0;"><strong>Если ты вообще не понимаешь, что происходит — прочитай эти 4 пункта (2 минуты), и вся игра станет понятной.</strong></p>
 
-        <div style="background:var(--surface-2,var(--surface-alt));border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+        <div style="background:var(--surface-alt,#f4f8fc);border:1px solid var(--line,#dde6ee);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
           <strong>1. О чем вообще вся игра?</strong><br>
           У тебя есть VR-клуб «Центр виртуальных миров». На 1 ноября у него уже есть имущество и долги (это <em>Начальный баланс</em>). За ноябрь клуб покупает новый VR-тренажер, докупает дезсредства, начисляет зарплату, платит аренду и продает билеты. Твоя цель — посчитать цифры по каждой операции, а в конце (шаги 5.1 и 5.2) собрать <strong>два главных отчета</strong>:
           <ul style="margin:6px 0 0;padding-left:18px;">
@@ -22,19 +22,19 @@
           </ul>
         </div>
 
-        <div style="background:var(--surface-2,var(--surface-alt));border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+        <div style="background:var(--surface-alt,#f4f8fc);border:1px solid var(--line,#dde6ee);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
           <strong>2. Главное правило: «заработал» ≠ «пришли деньги»</strong><br>
           Доходы и расходы записывают в тот месяц, когда услугу <strong>реально оказали</strong>:<br>
           • Клиент прислал предоплату в ноябре за декабрьский турнир → в ноябре это <strong>НЕ выручка</strong>, а наш долг клиенту.<br>
           • Мы заплатили аренду сразу за 3 месяца вперед (90 тыс.) → в расход ноября идет только <strong>1 месяц (30 тыс.)</strong>, а остальные 60 тыс. лежат в Активе (как наш аванс).
         </div>
 
-        <div style="background:var(--surface-2,var(--surface-alt));border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+        <div style="background:var(--surface-alt,#f4f8fc);border:1px solid var(--line,#dde6ee);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
           <strong>3. Как убирать НДС (самая частая ловушка)</strong><br>
           НДС — это налог государства, он не входит ни в стоимость покупок, ни в нашу выручку. Видишь в условии <strong>«в т.ч. НДС 22%»</strong> — на калькуляторе <strong>дели на 1,22</strong> (если стоит 20% — дели на <strong>1,20</strong>). Разница между исходной ценой и ценой без НДС — это и есть сумма НДС.
         </div>
 
-        <div style="background:var(--surface-2,var(--surface-alt));border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:4px;">
+        <div style="background:var(--surface-alt,#f4f8fc);border:1px solid var(--line,#dde6ee);border-radius:10px;padding:10px 12px;margin-bottom:4px;">
           <strong>4. Как читать проводки «Дт … Кт …» без зубрежки</strong><br>
           Каждая операция записывается в две «папки» (номера счетов): левая — <strong>Дт (Дебет)</strong>, правая — <strong>Кт (Кредит)</strong>.<br>
           • Для <strong>имущества, денег и расходов</strong> (01, 08, 10, 19, 20, 26, 51, 62): стало <strong>БОЛЬШЕ → Дт</strong>, стало <strong>МЕНЬШЕ → Кт</strong>.<br>

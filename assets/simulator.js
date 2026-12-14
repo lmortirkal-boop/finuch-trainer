@@ -1030,10 +1030,10 @@
         '<div class="vis-bar" role="img" aria-label="Структура пассивов"><div class="vis-seg cap" style="width:' + capPct + '%"></div><div class="vis-seg liab" style="width:' + liabPct + '%"></div></div>' +
       '</div>' +
       '<div class="vis-legend">' +
-        '<span><i style="background:var(--hse-blue)"></i>ВНА ' + fmt(stmts.bs.nonCurrent, 0) + '</span>' +
-        '<span><i style="background:var(--owl)"></i>ОА ' + fmt(stmts.bs.currentAssets, 0) + '</span>' +
-        '<span><i style="background:var(--macaw)"></i>Капитал ' + fmt(stmts.bs.totalEquity, 0) + '</span>' +
-        '<span><i style="background:var(--fox)"></i>Обязательства ' + fmt(stmts.bs.totalLiab, 0) + '</span>' +
+        '<span><i class="vis-dot vna"></i>ВНА ' + fmt(stmts.bs.nonCurrent, 0) + '</span>' +
+        '<span><i class="vis-dot oa"></i>ОА ' + fmt(stmts.bs.currentAssets, 0) + '</span>' +
+        '<span><i class="vis-dot cap"></i>Капитал ' + fmt(stmts.bs.totalEquity, 0) + '</span>' +
+        '<span><i class="vis-dot liab"></i>Обязательства ' + fmt(stmts.bs.totalLiab, 0) + '</span>' +
       '</div>';
 
     // T-accounts
@@ -2161,42 +2161,14 @@
       : '';
   }
 
-  // --- Status Strip & Tab Sync ---
-  function syncSummaryPercent(state) {
-    var pctEl = document.getElementById('sim-summary-pct');
-    if (!pctEl) return;
-    var overall = state.progressPct;
-    if (window.FinuchShell && typeof window.FinuchShell.getProgress === 'function') {
-      try {
-        overall = window.FinuchShell.getProgress().overall;
-      } catch (_) {}
-    }
-    pctEl.textContent = overall + '%';
-  }
-
+  // --- Status Bar & Tab Sync ---
   function renderStatusStrip(state, data) {
     var status = computeAchievementsAndProgress(state, data);
     var pLbl = document.getElementById('sim-progress-label');
-    var pFill = document.getElementById('sim-progress-fill');
-    if (pLbl) pLbl.textContent = 'Прогресс: ' + state.progressPct + '%';
-    if (pFill) pFill.style.width = state.progressPct + '%';
-    syncSummaryPercent(state);
-
-    var badgesRow = document.getElementById('sim-badges-row');
-    if (badgesRow) {
-      badgesRow.innerHTML = BADGE_DEFS.map(function (b) {
-        var unlocked = state.badges.indexOf(b.id) >= 0;
-        var tip = b.full || b.label;
-        var icon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          (unlocked ? '<path d="M20 6L9 17l-5-5"/>' : '<circle cx="12" cy="12" r="8"/>') +
-          '</svg>';
-        if (b.mod) {
-          return '<button type="button" class="sim-badge' + (unlocked ? ' unlocked' : '') + '" data-goto-mod="' + esc(b.mod) + '" title="' + esc(tip) + '">' +
-            icon + '<span>' + esc(b.label) + '</span></button>';
-        }
-        return '<span class="sim-badge' + (unlocked ? ' unlocked' : '') + '" title="' + esc(tip) + '">' +
-          icon + '<span>' + esc(b.label) + '</span></span>';
-      }).join('');
+    if (pLbl) {
+      pLbl.textContent = state.progressPct + '%';
+      pLbl.classList.toggle('is-done', state.progressPct >= 100);
+      pLbl.setAttribute('aria-label', 'Прогресс симулятора: ' + state.progressPct + '%');
     }
 
     var map = { m1: status.m1Done, m2: status.m2Done, m3: status.m3Done, m4: status.m4Done, m5: status.m5Done };
@@ -2251,12 +2223,7 @@
       });
     }
 
-    window.__setSimCrow = function (mood, text, opts) {
-      var slot = document.getElementById('sim-crow-wrap');
-      if (slot && window.FinuchCrow) {
-        slot.innerHTML = window.FinuchCrow.bubble(mood || 'thinking', text || 'Заноси проводки «Вектор-Про», проверь ОФР/Баланс, П/С/Н, CVP и БДДС!', 38, opts || { facing: 'right' });
-      }
-    };
+    window.__setSimCrow = function () {};
 
     function refreshAll() {
       saveState(state, data);
@@ -2270,72 +2237,18 @@
       renderModule5(state, data, refreshAll);
     }
 
-    // Module switching (tabs + status pills + URL hash)
+    // Module switching (tabs + URL hash)
     document.querySelectorAll('.sim-tab[data-module]').forEach(function (tab) {
       tab.addEventListener('click', function () {
         setActiveModule(tab.getAttribute('data-module'), true);
       });
     });
 
-    var badgesHost = document.getElementById('sim-badges-row');
-    if (badgesHost) {
-      badgesHost.addEventListener('click', function (e) {
-        var btn = e.target && e.target.closest ? e.target.closest('[data-goto-mod]') : null;
-        if (btn) {
-          setActiveModule(btn.getAttribute('data-goto-mod'), true);
-        }
-      });
-    }
-
     window.addEventListener('hashchange', function () {
       var nextMod = parseModuleHash();
       if (nextMod && nextMod !== state.activeModule) {
         setActiveModule(nextMod, false);
       }
-    });
-
-    // Summary drawer toggle on < 1360px
-    function setSummaryOpen(open) {
-      var isOpen = Boolean(open) && window.innerWidth < 1360;
-      document.body.classList.toggle('sim-aside-open', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      var sumBtn = document.getElementById('sim-summary-toggle');
-      var bd = document.getElementById('sim-aside-backdrop');
-      var cl = document.getElementById('sim-aside-close');
-      if (sumBtn) sumBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      if (bd) bd.hidden = !isOpen;
-      if (cl) cl.hidden = !isOpen;
-      if (isOpen && window.FinuchShell && typeof window.FinuchShell.refreshProgress === 'function') {
-        window.FinuchShell.refreshProgress();
-      }
-    }
-
-    var summaryBtn = document.getElementById('sim-summary-toggle');
-    var summaryBackdrop = document.getElementById('sim-aside-backdrop');
-    var summaryClose = document.getElementById('sim-aside-close');
-    if (summaryBtn) {
-      if (!document.getElementById('fsh-aside')) {
-        summaryBtn.hidden = true;
-      } else {
-        summaryBtn.addEventListener('click', function () {
-          setSummaryOpen(!document.body.classList.contains('sim-aside-open'));
-        });
-      }
-    }
-    if (summaryBackdrop) summaryBackdrop.addEventListener('click', function () { setSummaryOpen(false); });
-    if (summaryClose) summaryClose.addEventListener('click', function () { setSummaryOpen(false); });
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('sim-aside-open')) {
-        setSummaryOpen(false);
-      }
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth >= 1360 && document.body.classList.contains('sim-aside-open')) {
-        setSummaryOpen(false);
-      }
-    });
-    window.addEventListener('finuch:progress', function () {
-      syncSummaryPercent(state);
     });
 
     // VAT switch
@@ -2503,16 +2416,6 @@
     });
 
     refreshAll();
-    if (typeof window.__setSimCrow === 'function') {
-      var doneAllOps = Object.keys(state.m1.posted || {}).length >= (data.operations ? data.operations.length : 11);
-      window.__setSimCrow(
-        doneAllOps ? 'happy' : 'thinking',
-        doneAllOps
-          ? 'Цикл «Вектор-Про» собран! Проверь баланс и перейди к Матрице П/С/Н или CVP.'
-          : 'Заноси проводки «Вектор-Про», проверь ОФР/Баланс, Матрицу П/С/Н, CVP и БДДС!',
-        { facing: 'right' }
-      );
-    }
   }
 
   if (document.readyState === 'loading') {
