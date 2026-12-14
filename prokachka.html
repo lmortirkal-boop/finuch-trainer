@@ -496,6 +496,13 @@
   flex: none;
   line-height: 0;
 }
+.pk-crow-av img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  animation: none !important;
+}
 .pk-crow-copy {
   flex: 1;
   min-width: 0;
@@ -1917,8 +1924,7 @@ function renderHome(){
  }
  const crowSlot=$('#pk-crow-slot');
  if(crowSlot){
-  const mood=allDone?'happy':meta.mood;
-  crowSlot.innerHTML=window.FinuchCrow?window.FinuchCrow.svg(mood,54,{facing:'right'}):'';
+  crowSlot.innerHTML=(window.FinuchCrow&&typeof window.FinuchCrow.svg==='function')?window.FinuchCrow.svg({mood:'happy',size:54,interactive:true}):'';
  }
  const crowTip=$('#pk-crow-tip');
  if(crowTip)crowTip.textContent=allDone?'Раздел закрыт на максимум! Можно освежить задачи со свежими числами.':meta.tip;

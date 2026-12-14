@@ -437,7 +437,8 @@
   var ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>';
 
   var ICONS = {
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>',
+    course: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>',
     sim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>',
     trainer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
     prokachka: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -445,7 +446,8 @@
   };
 
   var RAIL_ITEMS = [
-    { key: 'home', href: 'index.html', label: 'Мой курс', icon: ICONS.home },
+    { key: 'home', href: 'index.html', label: 'Главная', icon: ICONS.home },
+    { key: 'course', href: 'index.html?view=course', label: 'Мой курс', icon: ICONS.course },
     { key: 'sim', href: 'simulator.html', label: 'Симулятор', icon: ICONS.sim },
     { key: 'trainer', href: 'trainer.html', label: 'Тренажер', icon: ICONS.trainer },
     { key: 'prokachka', href: 'prokachka.html', label: 'Прокачка', icon: ICONS.prokachka },
@@ -453,11 +455,12 @@
   ];
 
   var MOBILE_ITEMS = [
-    { key: 'home', href: 'index.html', label: 'Мой курс', icon: ICONS.home },
-    { key: 'sim', href: 'simulator.html', label: 'Симулятор', icon: ICONS.sim },
-    { key: 'trainer', href: 'trainer.html', label: 'Тренажер', icon: ICONS.trainer },
-    { key: 'prokachka', href: 'prokachka.html', label: 'Прокачка', icon: ICONS.prokachka },
-    { key: 'cvm', href: 'cvm.html', label: 'Игра ЦВМ', icon: ICONS.cvm }
+    { key: 'home', href: 'index.html', label: 'Главная', icon: ICONS.home },
+    { key: 'course', href: 'index.html?view=course', label: 'Курс', icon: ICONS.course },
+    { key: 'sim', href: 'simulator.html', label: 'Симул.', icon: ICONS.sim },
+    { key: 'trainer', href: 'trainer.html', label: 'Тренаж.', icon: ICONS.trainer },
+    { key: 'prokachka', href: 'prokachka.html', label: 'Прокач.', icon: ICONS.prokachka },
+    { key: 'cvm', href: 'cvm.html', label: 'ЦВМ', icon: ICONS.cvm }
   ];
 
   function activeNavKey() {
@@ -466,6 +469,12 @@
     if (page === 'trainer.html') return 'trainer';
     if (page === 'prokachka.html') return 'prokachka';
     if (page === 'cvm.html') return 'cvm';
+    var params = getSearchParams();
+    var viewParam = params.get('view');
+    var topicParam = params.get('topic');
+    if (viewParam === 'course' || viewParam === 'program' || Boolean(topicParam)) {
+      return 'course';
+    }
     return 'home';
   }
 
@@ -525,33 +534,46 @@
     var page = currentPage();
     var params = getSearchParams();
     var topicId = params.get('topic');
+    var viewParam = params.get('view');
     var homeHref = withEmbed('index.html');
+    var courseHref = withEmbed('index.html?view=course');
 
-    if (page === 'index.html' && (!topicId || !TOPIC_META[topicId])) {
+    if (page === 'index.html' && topicId && TOPIC_META[topicId]) {
+      var meta = TOPIC_META[topicId];
+      bar.classList.add('lms-topbar-tool');
+      bar.innerHTML =
+        '<div class="lms-topbar-l">' +
+          '<a class="lms-topbar-back" data-nav-key="course" href="' + courseHref + '">← Мой курс</a>' +
+          '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
+          '<span class="lms-topbar-title">' + meta.num + ' · ' + meta.short + '</span>' +
+        '</div>' +
+        '<div class="lms-topbar-r"></div>';
+      var backCourse = bar.querySelector('.lms-topbar-back[data-nav-key="course"]');
+      if (backCourse) backCourse.addEventListener('click', onShellLinkClick);
+    } else if (page === 'index.html' && (viewParam === 'course' || viewParam === 'program')) {
+      bar.classList.add('lms-topbar-tool');
+      bar.innerHTML =
+        '<div class="lms-topbar-l">' +
+          '<a class="lms-topbar-back" data-nav-key="home" href="' + homeHref + '">← Главная</a>' +
+          '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
+          '<span class="lms-topbar-title">Мой курс</span>' +
+        '</div>' +
+        '<div class="lms-topbar-r"></div>';
+      var backHome = bar.querySelector('.lms-topbar-back[data-nav-key="home"]');
+      if (backHome) backHome.addEventListener('click', onShellLinkClick);
+    } else if (page === 'index.html') {
       bar.classList.remove('lms-topbar-tool');
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
           '<span class="lms-topbar-ctx">Финансовый и управленческий учет · ВШБ НИУ ВШЭ</span>' +
         '</div>' +
         '<div class="lms-topbar-r"></div>';
-    } else if (page === 'index.html' && topicId && TOPIC_META[topicId]) {
-      var meta = TOPIC_META[topicId];
-      bar.classList.add('lms-topbar-tool');
-      bar.innerHTML =
-        '<div class="lms-topbar-l">' +
-          '<a class="lms-topbar-back" data-nav-key="home" href="' + homeHref + '">← Мой курс</a>' +
-          '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
-          '<span class="lms-topbar-title">' + meta.num + ' · ' + meta.short + '</span>' +
-        '</div>' +
-        '<div class="lms-topbar-r"></div>';
-      var backLink = bar.querySelector('.lms-topbar-back[data-nav-key="home"]');
-      if (backLink) backLink.addEventListener('click', onShellLinkClick);
     } else {
       var info = TOOL_PAGES[page] || { title: 'ФиУУ · ВШЭ', ctx: '' };
       bar.classList.add('lms-topbar-tool');
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
-          '<a class="lms-topbar-back" href="' + homeHref + '">← Мой курс</a>' +
+          '<a class="lms-topbar-back" href="' + homeHref + '">← Главная</a>' +
           '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
           '<span class="lms-topbar-title">' + info.title + '</span>' +
         '</div>' +
@@ -685,6 +707,9 @@
       if (key === 'home') {
         e.preventDefault();
         window.FinuchLMSApp.navigate({ view: 'home' });
+      } else if (key === 'course') {
+        e.preventDefault();
+        window.FinuchLMSApp.navigate({ view: 'course' });
       }
     }
   }
@@ -722,14 +747,14 @@
       rail.id = 'fsh-rail';
       rail.setAttribute('aria-label', 'Навигация по курсу');
       rail.innerHTML =
-        '<a class="fsh-brand" href="' + withEmbed('index.html') + '" title="ФиУУ · ВШЭ — Мой курс">' +
+        '<a class="fsh-brand" href="' + withEmbed('index.html') + '" title="ФиУУ · ВШЭ — Главная">' +
           '<img class="fsh-brand-mark" src="assets/hse-logo.svg" alt="" width="40" height="40">' +
           '<span class="fsh-brand-word">ФиУУ · ВШЭ</span>' +
         '</a>' +
         '<nav class="fsh-rail-nav" aria-label="Разделы курса">' + railLinks + '</nav>' +
         '<div class="fsh-rail-foot">' +
           '<div class="fsh-rail-status">' +
-            '<div class="fsh-status-me"><i class="fsh-status-dot" aria-hidden="true"></i><b>Команда 31 · ВШБ ВШЭ</b></div>' +
+            '<div class="fsh-status-me"><i class="fsh-status-dot" aria-hidden="true"></i><b>ВШБ НИУ ВШЭ · ФиУУ 2026</b></div>' +
             '<a class="fsh-status-prog" id="fsh-rail-pocket" href="' + withEmbed('index.html?topic=1&step=1') + '">' +
               '<span class="fsh-status-meta">' +
                 '<span class="fsh-pocket-topic">0 из 9 тем</span>' +
@@ -974,6 +999,7 @@
     '.pk-banner, .pk-top, .pk-head-row, .pk-tabs, .pk-side, .unit, .unit-txt, .tr-head, .sim-head, .sim-hero, .sim-tabs, .sim-control-bar, ' +
     '.cvm-head, .cvm-bar, .hud, .task-head, .panel-head, header.top, nav.modes, .seg, .lms-track, ' +
     '.lms-topbar, .lms-topbar-tool, .lms-course-strip, .lms-duo, .lms-dtsec, .lms-dtopic, .lms-dpath, .lms-dstep, .lms-dnode, .lms-dbub, .lms-dlabel, .lms-dpeek, .lms-dock, ' +
+    '.lms-home-hero, .lms-home-grid, .lms-home-main, .lms-home-side, .lms-video-card, .lms-plan-card, .lms-where-card, .lms-tools-card, .lms-dchip, .lms-plan-row, .lms-tool-row, ' +
     '.lms-hero-console, .lms-hero-scene, .lms-card, .lms-listrow, ' +
     '.lms-prog-sheet, .lms-prog-sticky, .lms-route-header, .lms-route-bar, .lms-lesson-bar, ' +
     '.lms-mat-top, .lms-home, .lms-program, .lms-next-card, .lms-action-card, .lms-modal-backdrop, ' +

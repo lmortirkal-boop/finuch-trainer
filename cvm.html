@@ -655,7 +655,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: visible;
+    overflow: hidden;
+  }
+
+  body[data-page="cvm"] .avatar.luppi.cvm-crow-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    animation: none !important;
   }
 
   body[data-page="cvm"] .avatar.yeti {
@@ -1286,14 +1294,11 @@
   const STORAGE_KEY = 'cvm_sim_v1';
 
   function cvmCrowSvg(size) {
+    var sz = Number(size) || 48;
     if (window.FinuchCrow && typeof window.FinuchCrow.svg === 'function') {
-      return window.FinuchCrow.svg('exam', size || 48, { facing: 'right' });
+      return window.FinuchCrow.svg({ mood: 'thinking', size: sz, interactive: true });
     }
-    var sz = size || 48;
-    return '<svg class="crow-svg" width="' + sz + '" height="' + sz + '" viewBox="-6 -14 256 268" aria-hidden="true">' +
-      '<path d="M 60,196 C 58,150 61,108 74,73 C 88,36 123,22 150,24 C 180,26 202,60 202,130 L 201,196 C 194,200 130,201 60,196 Z" fill="#B0B0B0" stroke="#08090B" stroke-width="5"/>' +
-      '<path d="M 111,74 C 68,71 32,98 20,138 C 50,147 87,148 112,142 C 117,118 116,92 111,74 Z" fill="#FFB800" stroke="#08090B" stroke-width="5"/>' +
-      '</svg>';
+    return '';
   }
 
   const openHints = {};

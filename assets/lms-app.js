@@ -1,12 +1,12 @@
-/* FinUU · НИУ ВШЭ — LMS App Router & Views (Мой курс · 3D-тропа / Конспект темы) */
+/* FinUU · НИУ ВШЭ — LMS App Router & Views (Главная / Мой курс · 3D-тропа / Конспект темы) */
 (function () {
   'use strict';
 
   var STEPS = [
-    { idx: 1, short: 'Суть', title: 'Суть и схемы' },
-    { idx: 2, short: 'Примеры', title: 'Примеры и типовые ошибки' },
-    { idx: 3, short: 'Практика', title: 'Практика и вопросы' },
-    { idx: 4, short: 'Квиз', title: 'Симулятор и квиз' }
+    { idx: 1, short: 'Суть', title: 'Суть и схемы', planLabel: '1. Суть и схемы', planDesc: 'Ключевые понятия, схемы и формулы' },
+    { idx: 2, short: 'Примеры', title: 'Примеры и типовые ошибки', planLabel: '2. Примеры с разбором', planDesc: 'Пошаговые задачи и разбор ловушек' },
+    { idx: 3, short: 'Практика', title: 'Практика и вопросы', planLabel: '3. Практика', planDesc: 'Вопросы для самопроверки и Тренажер' },
+    { idx: 4, short: 'Квиз', title: 'Симулятор и квиз', planLabel: '4. Квиз', planDesc: 'Закрепление в Симуляторе и Прокачке' }
   ];
 
   var TOPICS = [
@@ -244,6 +244,41 @@
 
   var ICON_EXAM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
 
+  var STEP_CHIP_ICONS = {
+    1: TOPIC_ICONS['1'],
+    2: TOPIC_ICONS['2.3'],
+    3: TOPIC_ICONS['6'],
+    4: '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2.1a.9.9 0 0 0-1.5-.3L4.4 12.2a.9.9 0 0 0 .7 1.4h5.3l-.9 7.8a.9.9 0 0 0 1.6.7l8.5-10.7a.9.9 0 0 0-.7-1.5h-5.3V2.1Z"/></svg>',
+    done: '<svg class="fp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 6.3a1.2 1.2 0 0 1 0 1.7l-9.6 9.6a1.2 1.2 0 0 1-1.7 0l-4.7-4.7a1.2 1.2 0 1 1 1.7-1.7l3.85 3.85 8.75-8.75a1.2 1.2 0 0 1 1.7 0Z"/></svg>'
+  };
+
+  var PRACTICE_TOOLS = [
+    {
+      href: 'simulator.html',
+      title: 'Симулятор учета',
+      meta: '11 операций и рентген ОСВ',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>'
+    },
+    {
+      href: 'trainer.html',
+      title: 'Тренажер экзамена',
+      meta: '16 задач и 80 б.',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'
+    },
+    {
+      href: 'prokachka.html',
+      title: 'Прокачка',
+      meta: '46 узлов по темам 1–7',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
+    },
+    {
+      href: 'cvm.html',
+      title: 'Деловая игра ЦВМ',
+      meta: '10 шагов',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    }
+  ];
+
   /* Track moved DOM nodes so they always return cleanly to #lms-content-pool without losing listeners */
   var parkedNodes = [];
 
@@ -365,28 +400,13 @@
     };
   }
 
-  /* Static, zero-animation HSE Crow portrait (56x56) for .lms-course-ava */
-  function renderStaticCrowPortrait() {
-    return (
-      '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
-        '<rect width="56" height="56" rx="14" fill="#0d2b45"/>' +
-        '<circle cx="28" cy="48" r="22" fill="#153c5c"/>' +
-        '<path d="M16 56C16 40 19 25 26 19C32 14 40 16 44 25C46 31 47 43 47 56H16Z" fill="#9ea7b2"/>' +
-        '<path d="M34 17C39 19 43 24 45 33C46 40 46.5 48 46.5 56H37C37 43 36.5 28 34 17Z" fill="#6f7a87"/>' +
-        '<path d="M16 56C16 40 19 25 26 19C32 14 40 16 44 25C46 31 47 43 47 56" stroke="#0d1f31" stroke-width="2" stroke-linecap="round"/>' +
-        '<polygon points="15,17 31,10 47,16 31,22" fill="#0d1f31" stroke="#6bb6e8" stroke-width="1.2" stroke-linejoin="round"/>' +
-        '<path d="M43 16.5V23.5" stroke="#f0bb45" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<circle cx="43" cy="24.5" r="1.7" fill="#f0bb45"/>' +
-        '<circle cx="24" cy="27.5" r="4.6" fill="#ffffff" stroke="#0d1f31" stroke-width="1.6"/>' +
-        '<circle cx="34.5" cy="28" r="4.6" fill="#ffffff" stroke="#0d1f31" stroke-width="1.6"/>' +
-        '<circle cx="23.2" cy="27.5" r="2" fill="#0d1f31"/>' +
-        '<circle cx="33.7" cy="28" r="2" fill="#0d1f31"/>' +
-        '<circle cx="22.4" cy="26.7" r="0.7" fill="#ffffff"/>' +
-        '<circle cx="32.9" cy="27.2" r="0.7" fill="#ffffff"/>' +
-        '<path d="M26 32C18.5 31.8 11.5 35.5 9.5 41.8C15.5 43.8 22.8 43.8 27.5 42.2C28.8 38.4 28.2 34.4 26 32Z" fill="#f2a300" stroke="#0d1f31" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<path d="M10.5 41.2C16.5 40.5 22 39.6 27.2 38.2" stroke="#0d1f31" stroke-width="1.4" stroke-linecap="round"/>' +
-      '</svg>'
-    );
+  /* Original live Vyshka Crow (window.FinuchCrow from crow-mascot.js) */
+  function renderCrowImg(size, extraClass) {
+    var sz = Number(size) || 56;
+    if (window.FinuchCrow && typeof window.FinuchCrow.svg === 'function') {
+      return window.FinuchCrow.svg({ mood: 'happy', size: sz, interactive: true, className: extraClass || '' });
+    }
+    return '';
   }
 
   /* ===================== URL & HISTORY ROUTER ===================== */
@@ -415,10 +435,9 @@
       }
       return { view: 'topic', topic: topicParam, step: stepNum };
     }
-    // Backward compatibility: ?view=program renders Home ("Мой курс")
     var viewParam = params.get('view');
-    if (viewParam === 'program') {
-      return { view: 'home' };
+    if (viewParam === 'course' || viewParam === 'program') {
+      return { view: 'course' };
     }
     // Support legacy hash deep-links gracefully
     var hash = (location.hash || '').replace(/^#/, '');
@@ -439,15 +458,22 @@
     var base = 'index.html';
     if (route && route.view === 'topic' && route.topic) {
       base = 'index.html?topic=' + encodeURIComponent(route.topic) + '&step=' + (route.step || 1);
+    } else if (route && route.view === 'course') {
+      base = 'index.html?view=course';
     }
     return withEmbed(base);
   }
 
   function navigate(route, opts) {
     opts = opts || {};
-    var normalized = (route && route.view === 'topic' && route.topic && TOPIC_MAP[route.topic])
-      ? { view: 'topic', topic: route.topic, step: route.step || 1 }
-      : { view: 'home' };
+    var normalized;
+    if (route && route.view === 'topic' && route.topic && TOPIC_MAP[route.topic]) {
+      normalized = { view: 'topic', topic: route.topic, step: route.step || 1 };
+    } else if (route && (route.view === 'course' || route.view === 'program')) {
+      normalized = { view: 'course' };
+    } else {
+      normalized = { view: 'home' };
+    }
     var url = buildRouteUrl(normalized);
     if (normalized.view === 'topic') {
       getLms().setCurrentTopic(normalized.topic);
@@ -603,7 +629,145 @@
     );
   }
 
-  function renderHome(mount) {
+  /* ===================== VIEW 0: DASHBOARD — «Главная» (Синий лист) ===================== */
+  function renderDashboard(mount) {
+    var lms = getLms();
+    var st = lms.getState();
+    var path = computePathStates(st);
+
+    var curId = path.nowId || '1';
+    var curTopic = TOPIC_MAP[curId] || TOPICS[0];
+    var curDoneSteps = getTopicStepsDone(st, curTopic.id);
+    var curNextStep = path.allDone ? 1 : getNextIncompleteStep(st, curTopic.id);
+    var curTopicHref = withEmbed('index.html?topic=' + encodeURIComponent(curTopic.id));
+    var courseHref = buildRouteUrl({ view: 'course' });
+
+    var heroDesc = path.allDone
+      ? 'Все 9 тем курса пройдены. Можно повторить любую тему или закрепить решение задач на экзамене 80 б.'
+      : ('Следующий шаг по программе: 4 шага · ' + curTopic.estMin + '. ' + curTopic.desc);
+
+    var m1Done = PATH_MODULES[0].ids.filter(function (id) { return path.states[id] === 'done'; }).length;
+    var m2Done = PATH_MODULES[1].ids.filter(function (id) { return path.states[id] === 'done'; }).length;
+
+    var planRowsHtml = STEPS.map(function (sp, zeroIdx) {
+      var isDone = curDoneSteps.indexOf(sp.idx) !== -1;
+      var isNow = !isDone && sp.idx === curNextStep;
+      var chipState = isDone ? 'done' : (isNow ? 'now' : 'todo');
+      var chipIcon = isDone ? STEP_CHIP_ICONS.done : STEP_CHIP_ICONS[sp.idx];
+      var stepHref = withEmbed('index.html?topic=' + encodeURIComponent(curTopic.id) + '&step=' + zeroIdx);
+      return (
+        '<div class="lms-plan-row' + (isNow ? ' is-now' : (isDone ? ' is-done' : '')) + '">' +
+          '<span class="lms-dchip ' + chipState + '" aria-hidden="true">' + chipIcon + '</span>' +
+          '<div class="lms-plan-copy">' +
+            '<b>' + esc(sp.planLabel) + '</b>' +
+            '<small>' + esc(sp.planDesc) + '</small>' +
+          '</div>' +
+          '<a class="lms-plan-open" href="' + stepHref + '"' +
+            ' data-lms-go-topic="' + esc(curTopic.id) + '" data-lms-go-step="' + sp.idx + '">' +
+            (isDone ? 'Повторить' : 'Открыть') +
+          '</a>' +
+        '</div>'
+      );
+    }).join('');
+
+    var toolsHtml = PRACTICE_TOOLS.map(function (tl) {
+      return (
+        '<a class="lms-tool-row" href="' + withEmbed(tl.href) + '">' +
+          '<span class="lms-tool-ico" aria-hidden="true">' + tl.icon + '</span>' +
+          '<span class="lms-tool-copy">' +
+            '<b>' + esc(tl.title) + '</b>' +
+            '<small>' + esc(tl.meta) + '</small>' +
+          '</span>' +
+          '<span class="lms-tool-arr" aria-hidden="true">→</span>' +
+        '</a>'
+      );
+    }).join('');
+
+    mount.innerHTML =
+      '<div class="lms-home">' +
+        '<div class="lms-page lms-page-dashboard">' +
+          '<section class="lms-home-hero" aria-label="Текущая тема курса">' +
+            '<div class="lms-home-hero-copy">' +
+              '<h1>' + esc(curTopic.num + '. ' + curTopic.title) + '</h1>' +
+              '<p class="lms-home-hero-desc">' + esc(heroDesc) + '</p>' +
+              '<div class="lms-home-hero-actions">' +
+                '<a class="lms-hero-btn" href="' + curTopicHref + '"' +
+                  ' data-lms-go-topic="' + esc(curTopic.id) + '" data-lms-go-step="' + curNextStep + '">' +
+                  (path.allDone ? 'Повторить тему →' : 'Продолжить тему →') +
+                '</a>' +
+                '<a class="lms-hero-sec" href="' + courseHref + '" data-lms-go-view="course">Карта курса (9 тем)</a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lms-home-hero-art">' +
+              '<img src="assets/hero-balance-3d.png" alt="3D-весы баланса ФиУУ" class="lms-hero-3d" decoding="async">' +
+            '</div>' +
+          '</section>' +
+
+          '<div class="lms-home-grid">' +
+            '<div class="lms-home-main">' +
+              '<section class="lms-card lms-video-card" aria-label="Гид по порталу">' +
+                '<div class="lms-card-head">' +
+                  '<h2>Гид по порталу</h2>' +
+                  '<span class="lms-card-frac lms-mono">50 сек</span>' +
+                '</div>' +
+                '<div class="lms-video-body">' +
+                  '<p class="lms-card-sub">Как устроены 3D-карта курса, симулятор проводок, тренажер на 80 баллов и деловая игра ЦВМ.</p>' +
+                  '<video class="lms-guide-video" controls playsinline preload="metadata" poster="assets/guide-poster.png">' +
+                    '<source src="assets/guide.mp4" type="video/mp4">' +
+                  '</video>' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="lms-card lms-plan-card" aria-label="План текущей темы">' +
+                '<div class="lms-card-head">' +
+                  '<h2>План текущей темы</h2>' +
+                  '<span class="lms-card-frac lms-mono">' + esc(curTopic.num) + ' · ' + curDoneSteps.length + '/4</span>' +
+                '</div>' +
+                '<div class="lms-plan-list">' + planRowsHtml + '</div>' +
+              '</section>' +
+            '</div>' +
+
+            '<div class="lms-home-side">' +
+              '<section class="lms-card lms-where-card" aria-label="Где ты в курсе">' +
+                '<div class="lms-where-head">' +
+                  renderCrowImg(52, 'lms-crow-badge') +
+                  '<div class="lms-where-title">' +
+                    '<h2>Где ты в курсе</h2>' +
+                    '<span class="lms-where-count lms-mono">' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="lms-where-body">' +
+                  renderMeterHtml(TOPIC_ORDER, path.states, 'Прогресс: ' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем') +
+                  '<div class="lms-where-mods">' +
+                    '<div class="lms-where-mod">' +
+                      '<span>Модуль 1 · Финансовый учет (КР1 30%)</span>' +
+                      '<b class="lms-mono">' + m1Done + '/5</b>' +
+                    '</div>' +
+                    '<div class="lms-where-mod">' +
+                      '<span>Модуль 2 · Управленческий учет (Экзамен 40%)</span>' +
+                      '<b class="lms-mono">' + m2Done + '/4</b>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="lms-card-foot">' +
+                  '<a class="lms-btn-outline lms-btn-full" href="' + courseHref + '" data-lms-go-view="course">Открыть 3D-карту курса →</a>' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="lms-card lms-tools-card" aria-label="Инструменты практики">' +
+                '<div class="lms-card-head">' +
+                  '<h2>Инструменты практики</h2>' +
+                '</div>' +
+                '<div class="lms-tools-list">' + toolsHtml + '</div>' +
+              '</section>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ===================== VIEW 1: COURSE — «Мой курс» (3D-тропа) ===================== */
+  function renderCoursePath(mount) {
     var lms = getLms();
     var st = lms.getState();
     var prog = lms.getProgress();
@@ -657,7 +821,7 @@
       '<div class="lms-home">' +
         '<div class="lms-page lms-page-course">' +
           '<section class="lms-course-strip" aria-label="О курсе">' +
-            '<div class="lms-course-ava">' + renderStaticCrowPortrait() + '</div>' +
+            '<div class="lms-course-ava">' + renderCrowImg(56) + '</div>' +
             '<div class="lms-course-main">' +
               '<h1>Финансовый и управленческий учет</h1>' +
               '<p class="lms-course-meta">9 тем · 4 шага в каждой · 10 задач экзамена · Симулятор · Игра ЦВМ</p>' +
@@ -791,7 +955,7 @@
     var doneSteps = getTopicStepsDone(st, topic.id);
     var isTopicCompleted = doneSteps.length >= 4;
     var nextTopic = getNextTopicInOrder(topic.id);
-    var homeHref = buildRouteUrl({ view: 'home' });
+    var courseHref = buildRouteUrl({ view: 'course' });
 
     var trackHtml = STEPS.map(function (sp) {
       var isCur = sp.idx === step;
@@ -813,14 +977,14 @@
 
     var prevActionHtml = step > 1
       ? '<a class="lms-sec-btn lms-lesson-prev" href="' + buildRouteUrl({ view: 'topic', topic: topic.id, step: step - 1 }) + '" data-lms-go-topic="' + esc(topic.id) + '" data-lms-go-step="' + (step - 1) + '">← Предыдущий шаг</a>'
-      : '<a class="lms-sec-btn lms-lesson-prev" href="' + homeHref + '" data-lms-go-view="home">← Мой курс</a>';
+      : '<a class="lms-sec-btn lms-lesson-prev" href="' + courseHref + '" data-lms-go-view="course">← Мой курс</a>';
 
     mount.innerHTML =
       '<div class="lms-route">' +
         '<header class="lms-route-header">' +
           '<div class="lms-route-header-in">' +
             '<div class="lms-mat-row">' +
-              '<a class="lms-back-link" href="' + homeHref + '" data-lms-go-view="home">← Мой курс</a>' +
+              '<a class="lms-back-link" href="' + courseHref + '" data-lms-go-view="course">← Мой курс</a>' +
               '<h1 class="lms-mat-title">' + esc(topic.num + '. ' + topic.title) + '</h1>' +
               '<span class="lms-mat-meta lms-mono">' + esc(topic.weight + ' · ' + topic.estMin) + '</span>' +
             '</div>' +
@@ -990,7 +1154,7 @@
         } else if (nextTopic) {
           navigate({ view: 'topic', topic: nextTopic.id, step: 1 });
         } else {
-          navigate({ view: 'home' });
+          navigate({ view: 'course' });
         }
       });
     }
@@ -1005,8 +1169,10 @@
     var r = route || parseRouteFromLocation();
     if (r.view === 'topic' && r.topic && TOPIC_MAP[r.topic]) {
       renderTopicRoute(mount, r.topic, r.step || 1);
+    } else if (r.view === 'course') {
+      renderCoursePath(mount);
     } else {
-      renderHome(mount);
+      renderDashboard(mount);
     }
 
     if (window.FinuchGloss && typeof window.FinuchGloss.refresh === 'function') {
@@ -1069,7 +1235,8 @@
       if (goView) {
         e.preventDefault();
         closeAllPeeks(false);
-        navigate({ view: 'home' });
+        var v = goView.getAttribute('data-lms-go-view');
+        navigate({ view: v === 'course' ? 'course' : 'home' });
       }
     });
 
