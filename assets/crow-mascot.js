@@ -58,11 +58,15 @@
   }
 
   function svg(mood, size, opts) {
-    var m = normMood(mood, 'neutral');
-    if (typeof size === 'object' && size !== null) {
+    if (typeof mood === 'object' && mood !== null) {
+      opts = mood;
+      mood = opts.mood;
+      size = opts.size;
+    } else if (typeof size === 'object' && size !== null) {
       opts = size;
       size = opts.size;
     }
+    var m = normMood(mood, 'neutral');
     var sz = Number(size) || 74;
     var dir = normalizeFacing(opts, 'left');
     var isRight = (dir === 'right');

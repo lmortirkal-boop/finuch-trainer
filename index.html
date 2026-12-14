@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230F2D69'/%3E%3Cpath fill='%23FFF' d='M27.3 15.6c0 2.6-1.9 3.6-2.9 3.8v.1c1 .1 3.7 1.3 3.7 4.7 0 2.9-2.2 5.4-5.9 5.4h-8.5V10.4h7.9c3.7 0 5.7 2.2 5.7 5.2ZM16 12.1v15.8h5.7c2.4 0 3.7-1.6 3.7-3.9 0-2.5-1.5-3.7-3.6-3.7h-2.9v-1.8h2.6c1.9 0 3.1-1.2 3.1-3.2 0-1.9-1.2-3.2-3.4-3.2H16Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,700&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/theme.css?v=bdc8ad2a">
   <style>
 /* Визуальная система унаследована из презентации консультации (кофейня «Утро»): темно-синий + сине-лавандовый,
    смысловые цвета А/К/О (мята, голубой, розовый), карточки операций со стрелками, полоса «Ответ», плашка правила с «!».
@@ -546,6 +546,50 @@ figure.shot figcaption,
 <div id="lms-root"></div>
 
 <div id="lms-content-pool" hidden>
+<section class="theme" id="plan">
+<div class="theme-head"><h2>План подготовки по курсу (Темы 1–7 + Экзамен)</h2><p>Отмечай пройденные этапы Модуля 1 и Модуля 2 — прогресс сохраняется в браузере и синхронизируется со Сводкой ФиУУ.</p></div>
+<ol class="plan">
+  <li class="day"><div class="date">Этап 1<span>основы</span></div><ul>
+    <li><label><input type="checkbox" id="d1a"><span>Выучить формы трех отчетов — <a href="index.html?view=cheat" data-lms-go-view="cheat">памятка ФСБУ 4/2023</a>. На контрольной таблицу не дадут.</span></label></li>
+    <li><label><input type="checkbox" id="d1b"><span>Тема 1: прочитать <a href="index.html?topic=1&amp;step=1" data-lms-go-topic="1" data-lms-go-step="1">«Суть и схемы»</a>.</span></label></li>
+    <li><label><input type="checkbox" id="d1c"><span>Решить задачи <a href="index.html?topic=1&amp;step=2" data-lms-go-topic="1" data-lms-go-step="2">1.1–1.5</a>.</span></label></li>
+  </ul></li>
+  <li class="day"><div class="date">Этап 2<span>тема 1</span></div><ul>
+    <li><label><input type="checkbox" id="d2a"><span>Решить <a href="index.html?topic=1&amp;step=2" data-lms-go-topic="1" data-lms-go-step="2">1.6–1.10</a>. Главные — 1.3, 1.6 (ОФР и баланс) и 1.8 (двойная запись).</span></label></li>
+    <li><label><input type="checkbox" id="d2b"><span>Ответить письменно на <a href="index.html?topic=1&amp;step=3" data-lms-go-topic="1" data-lms-go-step="3">контрольные вопросы к теме 1</a>.</span></label></li>
+  </ul></li>
+  <li class="day"><div class="date">Этап 3<span>ВНА</span></div><ul>
+    <li><label><input type="checkbox" id="d3a"><span>Тема 2.1: <a href="index.html?topic=2.1&amp;step=1" data-lms-go-topic="2.1" data-lms-go-step="1">теория и все 6 задач</a>. Формулы амортизации — наизусть.</span></label></li>
+    <li><label><input type="checkbox" id="d3b"><span><a href="index.html?topic=2.1&amp;step=3" data-lms-go-topic="2.1" data-lms-go-step="3">Вопросы к теме 2.1</a>: ОС, амортизация, НМА, финансовые вложения.</span></label></li>
+    <li><label><input type="checkbox" id="d3c"><span>Перерешать задачу 1.3 по памяти, не подглядывая в ответ.</span></label></li>
+  </ul></li>
+  <li class="day"><div class="date">Этап 4<span>ОА и КР1</span></div><ul>
+    <li><label><input type="checkbox" id="d4a"><span>Тема 2.2: <a href="index.html?topic=2.2&amp;step=1" data-lms-go-topic="2.2" data-lms-go-step="1">схемы и задачи 1.1–2.4</a> (запасы и деньги).</span></label></li>
+    <li><label><input type="checkbox" id="d4b"><span>Задачи <a href="index.html?topic=2.2&amp;step=2" data-lms-go-topic="2.2" data-lms-go-step="2">3.1–3.5</a> (покупатели, дебиторская задолженность).</span></label></li>
+    <li><label><input type="checkbox" id="d4c"><span>Вопросы к теме 2.2 — <a href="index.html?view=questions" data-lms-go-view="questions">банк из 302 вопросов</a>.</span></label></li>
+    <li><label><input type="checkbox" id="d4d"><span>Изучить <a href="index.html?view=judge" data-lms-go-view="judge">типовые ошибки КР1</a> и правила оформления.</span></label></li>
+  </ul></li>
+  <li class="day"><div class="date">Этап 5<span>обязат.</span></div><ul>
+    <li><label><input type="checkbox" id="d5a"><span>Тема 2.3: <a href="index.html?topic=2.3&amp;step=1" data-lms-go-topic="2.3" data-lms-go-step="1">схемы и задачи 1–7</a> (кредиты, зарплата, резервы).</span></label></li>
+    <li><label><input type="checkbox" id="d5b"><span>Задачи <a href="index.html?topic=2.3&amp;step=2" data-lms-go-topic="2.3" data-lms-go-step="2">8–13</a> (признание доходов, капитал).</span></label></li>
+    <li><label><input type="checkbox" id="d5c"><span>Вопросы к теме 2.3 — <a href="index.html?topic=2.3&amp;step=3" data-lms-go-topic="2.3" data-lms-go-step="3">самопроверка</a>. Вечером — типовые ошибки.</span></label></li>
+    <li><label><input type="checkbox" id="d5d"><span><a href="index.html?view=judge" data-lms-go-view="judge">Управленческое суждение</a>: метод из 5 шагов, комплексный кейс 15 б. и дискуссионные вопросы.</span></label></li>
+    <li><label><input type="checkbox" id="d5e"><span>Решить 6 задач Модуля 1 в <a href="trainer.html#solve">Тренажере</a> с пошаговой проверкой.</span></label></li>
+  </ul></li>
+  <li class="day"><div class="date">Этап 6<span>итог М1</span></div><ul>
+    <li><label><input type="checkbox" id="d6a"><span>Пробежать <a href="index.html?view=cheat" data-lms-go-view="cheat">памятку ФСБУ 4/2023</a> и нарисовать по памяти три формы отчетов.</span></label></li>
+    <li><label><input type="checkbox" id="d6c"><span>Повторить ключевые вопросы Модуля 1 и формулу НП на конец периода.</span></label></li>
+    <li><label><input type="checkbox" id="d6b"><span>Закрепить базовые понятия в <a href="prokachka.html">Прокачке</a> на 3 звезды.</span></label></li>
+  </ul></li>
+  <li class="day kr"><div class="date">Модуль 2<span>Темы 3–7</span></div><ul>
+    <li><label><input type="checkbox" id="m2_t3"><span><a href="index.html?topic=3&amp;step=1" data-lms-go-topic="3" data-lms-go-step="1">Тема 3</a>: анализ БФО, косвенный ОДДС, ESG и кейс «Академия Керамики».</span></label></li>
+    <li><label><input type="checkbox" id="m2_t4"><span><a href="index.html?topic=4&amp;step=1" data-lms-go-topic="4" data-lms-go-step="1">Тема 4</a>: План счетов № 94н, Т-счета, ОСВ и проводки в <a href="simulator.html#m1">Симуляторе</a>.</span></label></li>
+    <li><label><input type="checkbox" id="m2_t5"><span><a href="index.html?topic=5&amp;step=1" data-lms-go-topic="5" data-lms-go-step="1">Тема 5</a> и <a href="index.html?topic=6&amp;step=1" data-lms-go-topic="6" data-lms-go-step="1">Тема 6</a>: распределение ОПР, центры ответственности, CVP/ТБУ, Директ vs Абсорпшен, ABC.</span></label></li>
+    <li><label><input type="checkbox" id="m2_t7"><span><a href="index.html?topic=7&amp;step=1" data-lms-go-topic="7" data-lms-go-step="1">Тема 7</a> и <a href="index.html?view=cheat" data-lms-go-view="cheat">Экзамен</a>: мастер-бюджет, цепные подстановки (Факт − План), вариант 80 баллов в <a href="trainer.html#exam">Тренажере</a>.</span></label></li>
+  </ul></li>
+</ol>
+<p class="progress" id="progress"></p>
+</section>
 <section class="theme" id="th1" data-lms-topic="1">
 <div class="theme-head"><h2>Тема 1. Основы учета</h2><p>Баланс, ОФР, ОДДС, кассовый метод и метод начисления.</p></div>
 <ol class="howto">
@@ -3670,9 +3714,9 @@ Y = 50 + 390 = 440</div></div></li>
 <footer class="gutter"><div class="col">Учебный портал ФиУУ (НИУ ВШЭ, ВШБ, 2026/2027): Темы 1–7, План счетов № 94н, ФСБУ 4/2023, кейс «Академия Керамики» и экзамен 80 баллов. Практика: <a href="simulator.html#m1">Симулятор</a> · <a href="trainer.html#solve">Тренажер</a> · <a href="prokachka.html">Прокачка</a> · <a href="cvm.html">Игра ЦВМ</a>.</div></footer>
 
 <a class="totop fsh-totop-safe" id="totop" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-<script src="assets/crow-mascot.js"></script>
-<script src="assets/course_m2.js"></script>
-<script src="assets/shell.js"></script>
+<script src="assets/crow-mascot.js?v=3b0dd91d"></script>
+<script src="assets/course_m2.js?v=1e094034"></script>
+<script src="assets/shell.js?v=945775b2"></script>
 <script>
 (function(){
   function esc(s){
@@ -3800,6 +3844,6 @@ Y = 50 + 390 = 440</div></div></li>
   }
 })();
 </script>
-<script src="assets/lms-app.js"></script>
+<script src="assets/lms-app.js?v=b0244a84"></script>
 </body>
 </html>

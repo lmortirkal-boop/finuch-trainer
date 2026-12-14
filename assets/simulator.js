@@ -2176,6 +2176,24 @@
       var m = tab.getAttribute('data-module');
       tab.classList.toggle('done', Boolean(map[m]));
     });
+
+    var crowHost = document.getElementById('sim-crow-wrap');
+    if (crowHost && window.FinuchCrow && typeof window.FinuchCrow.bubble === 'function') {
+      var pct = state.progressPct || 0;
+      var mood = pct >= 80 ? 'happy' : (pct > 0 ? 'exam' : 'neutral');
+      var msg = pct >= 100
+        ? 'Все 5 модулей лаборатории пройдены на 100%! Баланс сходится, можно к экзамену.'
+        : (state.activeModule === 'm2'
+          ? 'В каждой строке матрицы П/С/Н держи равенство Активы = Обязательства + Капитал.'
+          : (state.activeModule === 'm3'
+            ? 'Двигай ползунки CVP и смотри, как меняется точка безубыточности и запас прочности.'
+            : (state.activeModule === 'm4'
+              ? 'Сверяй БДДС с цепными подстановками: у нас всегда Факт минус План!'
+              : (state.activeModule === 'm5'
+                ? 'Фильтруй План счетов № 94н по типу счета и сравни 4 стратегии кейса «Академия Керамики».'
+                : 'Заноси проводки по 11 операциям — Т-счета, ОСВ, Баланс и ОФР пересчитываются в реальном времени!'))));
+      crowHost.innerHTML = window.FinuchCrow.bubble(mood, msg, 48);
+    }
   }
 
   function parseModuleHash() {

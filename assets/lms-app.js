@@ -404,10 +404,12 @@
   function renderCrowImg(size, extraClass) {
     var sz = Number(size) || 56;
     if (window.FinuchCrow && typeof window.FinuchCrow.svg === 'function') {
-      return window.FinuchCrow.svg({ mood: 'happy', size: sz, interactive: true, className: extraClass || '' });
+      return window.FinuchCrow.svg('happy', sz, { interactive: true, className: extraClass || '' });
     }
     return '';
   }
+
+  var EXTRA_VIEWS = { plan: true, questions: true, judge: true, cheat: true };
 
   /* ===================== URL & HISTORY ROUTER ===================== */
   function parseRouteFromLocation() {
@@ -439,17 +441,22 @@
     if (viewParam === 'course' || viewParam === 'program') {
       return { view: 'course' };
     }
+    if (viewParam && EXTRA_VIEWS[viewParam]) {
+      return { view: viewParam };
+    }
     // Support legacy hash deep-links gracefully
     var hash = (location.hash || '').replace(/^#/, '');
     if (hash) {
+      if (hash === 'plan') return { view: 'plan' };
+      if (hash === 'judge' || hash === 'v1-1' || hash === 'kr' || hash === 'traps' || hash === 'm2-traps') return { view: 'judge' };
+      if (hash === 'theory' || hash === 'questions-bank' || /^q(t\d|case|kr1)/.test(hash)) return { view: 'questions' };
+      if (hash === 'cheat' || hash === 'cheat-sheet' || hash === 'm2-exam' || /^ex-/.test(hash)) return { view: 'cheat', tab: (hash === 'm2-exam' || /^ex-/.test(hash)) ? 'exam' : 'cheat' };
       if (hash === 'th1' || /^t1-/.test(hash)) return { view: 'topic', topic: '1', step: /^t1-/.test(hash) ? 2 : 1 };
       if (hash === 'th21' || /^t21-/.test(hash)) return { view: 'topic', topic: '2.1', step: /^t21-/.test(hash) ? 2 : 1 };
       if (hash === 'th22' || /^t22-/.test(hash)) return { view: 'topic', topic: '2.2', step: /^t22-/.test(hash) ? 2 : 1 };
       if (hash === 'th23' || /^t23-/.test(hash)) return { view: 'topic', topic: '2.3', step: /^t23-/.test(hash) ? 2 : 1 };
       var m2Match = hash.match(/^m2-t([3-7])/);
       if (m2Match) return { view: 'topic', topic: m2Match[1], step: 1 };
-      if (hash === 'theory' || hash === 'questions-bank') return { view: 'topic', topic: getLms().getState().currentTopic || '1', step: 3 };
-      if (hash === 'cheat' || hash === 'cheat-sheet') return { view: 'topic', topic: getLms().getState().currentTopic || '1', step: 4 };
     }
     return { view: 'home' };
   }
@@ -460,6 +467,8 @@
       base = 'index.html?topic=' + encodeURIComponent(route.topic) + '&step=' + (route.step || 1);
     } else if (route && route.view === 'course') {
       base = 'index.html?view=course';
+    } else if (route && route.view && EXTRA_VIEWS[route.view]) {
+      base = 'index.html?view=' + encodeURIComponent(route.view);
     }
     return withEmbed(base);
   }
@@ -471,6 +480,8 @@
       normalized = { view: 'topic', topic: route.topic, step: route.step || 1 };
     } else if (route && (route.view === 'course' || route.view === 'program')) {
       normalized = { view: 'course' };
+    } else if (route && route.view && EXTRA_VIEWS[route.view]) {
+      normalized = { view: route.view, tab: route.tab || '' };
     } else {
       normalized = { view: 'home' };
     }
@@ -630,9 +641,58 @@
   }
 
   /* ===================== VIEW 0: DASHBOARD — «Главная» (Синий лист) ===================== */
+  var VIDEO_CHAPTERS = [
+    { sec: 0,  label: '0:00 Введение' },
+    { sec: 9,  label: '0:09 Главная' },
+    { sec: 16, label: '0:16 Карта курса' },
+    { sec: 34, label: '0:34 Практика' }
+  ];
+
+  function bindHomeVideoChapters(mount) {
+    var vid = mount.querySelector('#lms-home-video');
+    var btns = mount.querySelectorAll('[data-vid-seek]');
+    if (!vid || !btns.length) return;
+
+    function highlight(sec) {
+      var activeIdx = 0;
+      for (var i = 0; i < VIDEO_CHAPTERS.length; i++) {
+        if (sec >= VIDEO_CHAPTERS[i].sec - 0.3) activeIdx = i;
+      }
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].setAttribute('aria-pressed', j === activeIdx ? 'true' : 'false');
+      }
+    }
+
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function (e) {
+        var sec = Number(e.currentTarget.getAttribute('data-vid-seek') || 0);
+        highlight(sec);
+        try {
+          if (vid.readyState >= 1) {
+            vid.currentTime = sec;
+            vid.play().catch(function () {});
+          } else {
+            var onMeta = function () {
+              vid.removeEventListener('loadedmetadata', onMeta);
+              try { vid.currentTime = sec; } catch (_) {}
+              vid.play().catch(function () {});
+            };
+            vid.addEventListener('loadedmetadata', onMeta);
+            vid.load();
+          }
+        } catch (_) {}
+      });
+    }
+
+    vid.addEventListener('timeupdate', function () {
+      highlight(vid.currentTime || 0);
+    });
+  }
+
   function renderDashboard(mount) {
     var lms = getLms();
     var st = lms.getState();
+    var prog = lms.getProgress();
     var path = computePathStates(st);
 
     var curId = path.nowId || '1';
@@ -670,7 +730,15 @@
       );
     }).join('');
 
+    var liveToolBadges = {
+      'simulator.html': (prog.simulator ? prog.simulator.pct : 0) + '% · М1–М5',
+      'trainer.html': (prog.solver ? prog.solver.done : 0) + '/' + (prog.solver ? prog.solver.total : 16) + ' · ' + (prog.grade ? prog.grade.examPts : 0) + '/80 б.',
+      'prokachka.html': (prog.prokachka ? prog.prokachka.stars : 0) + '/' + (prog.prokachka ? prog.prokachka.maxStars : 138) + ' зв.',
+      'cvm.html': (prog.cvm ? prog.cvm.done : 0) + '/10 шагов'
+    };
+
     var toolsHtml = PRACTICE_TOOLS.map(function (tl) {
+      var badge = liveToolBadges[tl.href] || '';
       return (
         '<a class="lms-tool-row" href="' + withEmbed(tl.href) + '">' +
           '<span class="lms-tool-ico" aria-hidden="true">' + tl.icon + '</span>' +
@@ -678,9 +746,37 @@
             '<b>' + esc(tl.title) + '</b>' +
             '<small>' + esc(tl.meta) + '</small>' +
           '</span>' +
+          (badge ? '<span class="lms-tool-badge lms-mono">' + esc(badge) + '</span>' : '') +
           '<span class="lms-tool-arr" aria-hidden="true">→</span>' +
         '</a>'
       );
+    }).join('');
+
+    var planDone = prog.plan ? prog.plan.done : 0;
+    var planTotal = prog.plan ? prog.plan.total : 24;
+    var qaTotalEl = document.getElementById('index-qa-count');
+    var qaTotal = qaTotalEl ? (qaTotalEl.textContent || '302') : '302';
+
+    var refRowsHtml = [
+      { view: 'plan',      title: 'План подготовки по курсу',           meta: '6 этапов М1 + Модуль 2 · чеклист с сохранением',        badge: planDone + '/' + planTotal },
+      { view: 'questions', title: 'Банк контрольных вопросов',          meta: 'Темы 1–7 с живым поиском и самопроверкой',              badge: qaTotal + ' вопр.' },
+      { view: 'judge',     title: 'Управленческое суждение и кейс 15 б.', meta: 'Метод 5 шагов, комплексный кейс и типовые ошибки',    badge: 'Кейс + М1' },
+      { view: 'cheat',     title: 'Памятка ФСБУ 4/2023 и экзамен 80 б.',  meta: 'Формы БФО, План счетов № 94н и разбор 10 задач',      badge: 'ФСБУ + 80 б.' }
+    ].map(function (item) {
+      return (
+        '<a class="lms-tool-row" href="' + buildRouteUrl({ view: item.view }) + '" data-lms-go-view="' + item.view + '">' +
+          '<span class="lms-tool-copy">' +
+            '<b>' + esc(item.title) + '</b>' +
+            '<small>' + esc(item.meta) + '</small>' +
+          '</span>' +
+          '<span class="lms-tool-badge lms-mono">' + esc(item.badge) + '</span>' +
+          '<span class="lms-tool-arr" aria-hidden="true">→</span>' +
+        '</a>'
+      );
+    }).join('');
+
+    var chaptersHtml = VIDEO_CHAPTERS.map(function (ch, idx) {
+      return '<button type="button" class="lms-vid-chap" data-vid-seek="' + ch.sec + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '">' + esc(ch.label) + '</button>';
     }).join('');
 
     mount.innerHTML =
@@ -708,13 +804,14 @@
               '<section class="lms-card lms-video-card" aria-label="Гид по порталу">' +
                 '<div class="lms-card-head">' +
                   '<h2>Гид по порталу</h2>' +
-                  '<span class="lms-card-frac lms-mono">50 сек</span>' +
+                  '<span class="lms-card-frac lms-mono">52 сек</span>' +
                 '</div>' +
                 '<div class="lms-video-body">' +
                   '<p class="lms-card-sub">Как устроены 3D-карта курса, симулятор проводок, тренажер на 80 баллов и деловая игра ЦВМ.</p>' +
-                  '<video class="lms-guide-video" controls playsinline preload="metadata" poster="assets/guide-poster.png">' +
+                  '<video id="lms-home-video" class="lms-guide-video" controls playsinline preload="metadata" poster="assets/guide-poster.png">' +
                     '<source src="assets/guide.mp4" type="video/mp4">' +
                   '</video>' +
+                  '<div class="lms-vid-chaps" role="group" aria-label="Таймкоды видео-гида">' + chaptersHtml + '</div>' +
                 '</div>' +
               '</section>' +
 
@@ -725,18 +822,31 @@
                 '</div>' +
                 '<div class="lms-plan-list">' + planRowsHtml + '</div>' +
               '</section>' +
+
+              '<section class="lms-card lms-tools-card" aria-label="База курса и материалы">' +
+                '<div class="lms-card-head">' +
+                  '<h2>База курса и материалы</h2>' +
+                  '<span class="lms-card-frac lms-mono">4 раздела</span>' +
+                '</div>' +
+                '<div class="lms-tools-list">' + refRowsHtml + '</div>' +
+              '</section>' +
             '</div>' +
 
             '<div class="lms-home-side">' +
-              '<section class="lms-card lms-where-card" aria-label="Где ты в курсе">' +
+              '<section class="lms-card lms-where-card" aria-label="Сводка ФиУУ">' +
                 '<div class="lms-where-head">' +
-                  renderCrowImg(52, 'lms-crow-badge') +
+                  renderCrowImg(56, 'lms-crow-badge') +
                   '<div class="lms-where-title">' +
-                    '<h2>Где ты в курсе</h2>' +
-                    '<span class="lms-where-count lms-mono">' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем</span>' +
+                    '<h2>Сводка ФиУУ</h2>' +
+                    '<span class="lms-where-count lms-mono">' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем · ' + (prog.overall || 0) + '%</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="lms-where-body">' +
+                  '<div class="lms-sum-kpis">' +
+                    '<div class="lms-sum-kpi"><b class="lms-mono">' + (prog.prokachka ? prog.prokachka.stars : 0) + '/' + (prog.prokachka ? prog.prokachka.maxStars : 138) + '</b><span>Звезды</span></div>' +
+                    '<div class="lms-sum-kpi"><b class="lms-mono">' + (prog.trainer ? prog.trainer.known : 0) + '/' + (prog.trainer ? prog.trainer.total : 324) + '</b><span>Карточки</span></div>' +
+                    '<div class="lms-sum-kpi"><b class="lms-mono">' + (prog.prokachka ? prog.prokachka.xp : 0) + '</b><span>Опыт XP</span></div>' +
+                  '</div>' +
                   renderMeterHtml(TOPIC_ORDER, path.states, 'Прогресс: ' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем') +
                   '<div class="lms-where-mods">' +
                     '<div class="lms-where-mod">' +
@@ -746,6 +856,10 @@
                     '<div class="lms-where-mod">' +
                       '<span>Модуль 2 · Управленческий учет (Экзамен 40%)</span>' +
                       '<b class="lms-mono">' + m2Done + '/4</b>' +
+                    '</div>' +
+                    '<div class="lms-where-mod">' +
+                      '<span>План подготовки (чеклист)</span>' +
+                      '<b class="lms-mono">' + planDone + '/' + planTotal + '</b>' +
                     '</div>' +
                   '</div>' +
                 '</div>' +
@@ -764,6 +878,8 @@
           '</div>' +
         '</div>' +
       '</div>';
+
+    bindHomeVideoChapters(mount);
   }
 
   /* ===================== VIEW 1: COURSE — «Мой курс» (3D-тропа) ===================== */
@@ -834,6 +950,14 @@
               '</a>' +
             '</div>' +
           '</section>' +
+
+          '<nav class="lms-subbar" aria-label="Материалы курса">' +
+            '<a class="lms-subbar-btn is-active" href="' + buildRouteUrl({ view: 'course' }) + '" data-lms-go-view="course">3D-карта (9 тем)</a>' +
+            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'plan' }) + '" data-lms-go-view="plan">План · ' + (prog.plan ? prog.plan.done : 0) + '/' + (prog.plan ? prog.plan.total : 24) + '</a>' +
+            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'questions' }) + '" data-lms-go-view="questions">Вопросы · 302</a>' +
+            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'judge' }) + '" data-lms-go-view="judge">Суждение и кейс 15 б.</a>' +
+            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'cheat' }) + '" data-lms-go-view="cheat">Памятка ФСБУ и экзамен</a>' +
+          '</nav>' +
 
           '<div class="lms-duo" aria-label="Маршрут курса">' +
             modulesHtml +
@@ -1082,7 +1206,59 @@
 
       mountTopicQuestions(topic, stage);
     } else if (step === 4) {
+      // Collect up to 3 topic questions for an interactive self-check mini-quiz right on Step 4
+      var quizItems = [];
+      var pool = document.getElementById('lms-content-pool') || document;
+      var qaRoot = pool.querySelector('#questions-bank') || pool.querySelector('#theory');
+      var qHeading = qaRoot ? qaRoot.querySelector('#' + topic.qaId) : document.getElementById(topic.qaId);
+      if (qHeading) {
+        var qCur = qHeading.nextElementSibling;
+        while (qCur && !qCur.classList.contains('qa-topic') && qCur.tagName !== 'H3' && quizItems.length < 3) {
+          if (qCur.classList.contains('qa')) {
+            var qEl = qCur.querySelector('.q');
+            var aEl = qCur.querySelector('.qa-ans-body');
+            if (qEl && aEl) {
+              quizItems.push({ q: qEl.textContent.trim(), a: aEl.innerHTML });
+            }
+          }
+          qCur = qCur.nextElementSibling;
+        }
+      }
+      if (quizItems.length < 3 && window.FINUCH_M2 && Array.isArray(window.FINUCH_M2.cards) && topic.m2Key) {
+        var m2List = window.FINUCH_M2.cards.filter(function (c) { return c[0] === topic.m2Key; });
+        for (var qi = 0; qi < m2List.length && quizItems.length < 3; qi++) {
+          quizItems.push({ q: m2List[qi][1], a: '<p class="a">' + esc(m2List[qi][2]) + '</p>' });
+        }
+      }
+
+      var quizHtml = '';
+      if (quizItems.length) {
+        quizHtml =
+          '<section class="lms-mini-quiz" aria-label="Блиц-проверка по теме">' +
+            '<div class="lms-mq-head">' +
+              '<div><h3>Блиц-проверка: ' + esc(topic.num) + '</h3><p>Вспомни ответ устно, открой эталон и оцени себя по 3 контрольным точкам.</p></div>' +
+              '<span class="lms-mq-score lms-mono" id="lms-mq-score">0 / ' + quizItems.length + '</span>' +
+            '</div>' +
+            '<div class="lms-mq-list">' +
+              quizItems.map(function (it, idx) {
+                return (
+                  '<div class="lms-mq-item" data-mq-idx="' + idx + '">' +
+                    '<p class="lms-mq-q"><b>' + (idx + 1) + '.</b> ' + esc(it.q) + '</p>' +
+                    '<details class="qa-ans"><summary>Показать эталон</summary><div class="qa-ans-body">' + it.a +
+                      '<div class="lms-mq-rate">' +
+                        '<button type="button" class="lms-mq-btn is-ok" data-mq-mark="ok">Знаю ✓</button>' +
+                        '<button type="button" class="lms-mq-btn is-retry" data-mq-mark="retry">Повторить</button>' +
+                      '</div>' +
+                    '</div></details>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</section>';
+      }
+
       var cardsHtml =
+        quizHtml +
         '<div class="lms-action-grid">' +
           '<a class="lms-action-card" href="' + withEmbed(topic.simHref) + '">' +
             '<b>' + esc(topic.simTitle) + '</b>' +
@@ -1110,6 +1286,22 @@
           '</div>' +
         '</div>';
       stage.innerHTML = cardsHtml;
+
+      var mqMarks = {};
+      stage.querySelectorAll('[data-mq-mark]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.lms-mq-item');
+          if (!item) return;
+          var idx = item.getAttribute('data-mq-idx');
+          var val = btn.getAttribute('data-mq-mark');
+          mqMarks[idx] = val;
+          item.classList.toggle('is-ok', val === 'ok');
+          item.classList.toggle('is-retry', val === 'retry');
+          var okCnt = Object.keys(mqMarks).filter(function (k) { return mqMarks[k] === 'ok'; }).length;
+          var sc = document.getElementById('lms-mq-score');
+          if (sc) sc.textContent = okCnt + ' / ' + quizItems.length;
+        });
+      });
 
       var cheatNode = document.getElementById('cheat-sheet') || document.getElementById('cheat');
       if (cheatNode && cheatNode.closest('#lms-content-pool')) {
@@ -1160,6 +1352,155 @@
     }
   }
 
+  /* ===================== VIEW 3: DIRECT REFERENCE VIEWS (Plan / Questions / Judge / Cheat) ===================== */
+  function renderSubbarHtml(activeView, prog) {
+    var planDone = prog.plan ? prog.plan.done : 0;
+    var planTotal = prog.plan ? prog.plan.total : 24;
+    var items = [
+      { view: 'course',    label: '3D-карта (9 тем)' },
+      { view: 'plan',      label: 'План · ' + planDone + '/' + planTotal },
+      { view: 'questions', label: 'Вопросы · 302' },
+      { view: 'judge',     label: 'Суждение и кейс 15 б.' },
+      { view: 'cheat',     label: 'Памятка ФСБУ и экзамен' }
+    ];
+    return '<nav class="lms-subbar" aria-label="Материалы курса">' +
+      items.map(function (it) {
+        return '<a class="lms-subbar-btn' + (activeView === it.view ? ' is-active' : '') + '" href="' + buildRouteUrl({ view: it.view }) + '" data-lms-go-view="' + it.view + '">' + esc(it.label) + '</a>';
+      }).join('') +
+    '</nav>';
+  }
+
+  function renderExtraView(mount, viewName, activeTab) {
+    var lms = getLms();
+    var prog = lms.getProgress();
+    var pool = document.getElementById('lms-content-pool') || document;
+
+    mount.innerHTML =
+      '<div class="lms-home">' +
+        '<div class="lms-page lms-page-ref">' +
+          renderSubbarHtml(viewName, prog) +
+          '<div class="lms-ref-stage" id="lms-ref-stage"></div>' +
+        '</div>' +
+      '</div>';
+
+    var stage = document.getElementById('lms-ref-stage');
+
+    if (viewName === 'plan') {
+      var planSec = pool.querySelector('#plan') || document.getElementById('plan');
+      if (planSec) {
+        borrowNode(planSec, stage);
+        var KEY = 'finuchet-plan';
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+        var boxes = stage.querySelectorAll('.plan input[type="checkbox"]');
+        var progEl = stage.querySelector('#progress');
+        function syncPlanProgress() {
+          var done = 0;
+          for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) done++;
+          if (progEl) progEl.textContent = 'Отмечено этапов: ' + done + ' из ' + boxes.length + ' (' + Math.round((done / Math.max(1, boxes.length)) * 100) + '%)';
+          var subPlan = mount.querySelector('.lms-subbar-btn[data-lms-go-view="plan"]');
+          if (subPlan) subPlan.textContent = 'План · ' + done + '/' + boxes.length;
+        }
+        for (var i = 0; i < boxes.length; i++) {
+          var b = boxes[i];
+          b.checked = !!saved[b.id];
+          if (!b.dataset.planBound) {
+            b.dataset.planBound = '1';
+            b.addEventListener('change', function (ev) {
+              var cb = ev.currentTarget;
+              var cur = {};
+              try { cur = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+              cur[cb.id] = cb.checked;
+              try { localStorage.setItem(KEY, JSON.stringify(cur)); } catch (e) {}
+              syncPlanProgress();
+              try { window.dispatchEvent(new Event('finuch:progress')); } catch (e) {}
+            });
+          }
+        }
+        syncPlanProgress();
+      }
+    } else if (viewName === 'questions') {
+      var searchWrap = document.createElement('div');
+      searchWrap.className = 'lms-qa-search-bar';
+      searchWrap.innerHTML =
+        '<input type="search" id="lms-qa-search" class="lms-qa-search-inp" placeholder="Поиск по базе из 302 вопросов (например: НДС, ФИФО, амортизация, CVP, ОДДС)...">' +
+        '<span class="lms-qa-search-cnt lms-mono" id="lms-qa-search-cnt">Все вопросы</span>';
+      stage.appendChild(searchWrap);
+
+      var theorySec = pool.querySelector('#theory') || document.getElementById('theory');
+      if (theorySec) {
+        borrowNode(theorySec, stage);
+      }
+
+      var searchInp = stage.querySelector('#lms-qa-search');
+      var searchCnt = stage.querySelector('#lms-qa-search-cnt');
+      if (searchInp) {
+        var qaNodes = Array.prototype.slice.call(stage.querySelectorAll('.qa'));
+        if (searchCnt) searchCnt.textContent = qaNodes.length + ' вопр.';
+        searchInp.addEventListener('input', function () {
+          var q = (searchInp.value || '').trim().toLowerCase();
+          var shown = 0;
+          for (var i = 0; i < qaNodes.length; i++) {
+            var match = !q || (qaNodes[i].textContent || '').toLowerCase().indexOf(q) !== -1;
+            qaNodes[i].hidden = !match;
+            if (match) shown++;
+          }
+          if (searchCnt) searchCnt.textContent = shown + ' из ' + qaNodes.length;
+        });
+      }
+    } else if (viewName === 'judge') {
+      var judgeSec = pool.querySelector('#judge') || document.getElementById('judge');
+      var trapsSec = pool.querySelector('#m2-traps') || document.getElementById('m2-traps');
+      if (judgeSec) borrowNode(judgeSec, stage);
+      if (trapsSec && trapsSec.children.length > 0) borrowNode(trapsSec, stage);
+    } else if (viewName === 'cheat') {
+      var curTab = activeTab === 'exam' ? 'exam' : 'cheat';
+      var tabBar = document.createElement('div');
+      tabBar.className = 'lms-ref-tabs';
+      tabBar.innerHTML =
+        '<button type="button" class="lms-ref-tab" data-ref-tab="cheat" aria-pressed="' + (curTab === 'cheat' ? 'true' : 'false') + '">Памятка ФСБУ 4/2023 и План счетов</button>' +
+        '<button type="button" class="lms-ref-tab" data-ref-tab="exam" aria-pressed="' + (curTab === 'exam' ? 'true' : 'false') + '">Тренировочный экзамен (80 б. · 10 задач)</button>';
+      stage.appendChild(tabBar);
+
+      var pCheat = document.createElement('div');
+      pCheat.id = 'lms-ref-pane-cheat';
+      var pExam = document.createElement('div');
+      pExam.id = 'lms-ref-pane-exam';
+      stage.appendChild(pCheat);
+      stage.appendChild(pExam);
+
+      var cheatNode = pool.querySelector('#cheat-sheet') || document.getElementById('cheat-sheet') || document.getElementById('cheat');
+      var examNode = pool.querySelector('#m2-exam') || document.getElementById('m2-exam');
+      if (cheatNode) borrowNode(cheatNode, pCheat);
+      if (examNode) borrowNode(examNode, pExam);
+
+      function syncRefTabs(t) {
+        pCheat.hidden = (t !== 'cheat');
+        pExam.hidden = (t !== 'exam');
+        tabBar.querySelectorAll('[data-ref-tab]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-ref-tab') === t ? 'true' : 'false');
+        });
+      }
+      syncRefTabs(curTab);
+      tabBar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-ref-tab]');
+        if (b) syncRefTabs(b.getAttribute('data-ref-tab'));
+      });
+    }
+
+    // Wrap bare wide tables for 375px safety
+    var tables = stage.querySelectorAll('table');
+    for (var ti = 0; ti < tables.length; ti++) {
+      var tbl = tables[ti];
+      if (!tbl.closest('.tbl-wrap, .tbl, .psn-wrap')) {
+        var tw = document.createElement('div');
+        tw.className = 'tbl-wrap';
+        tbl.parentNode.insertBefore(tw, tbl);
+        tw.appendChild(tbl);
+      }
+    }
+  }
+
   /* ===================== MASTER RENDER & DELEGATED EVENTS ===================== */
   function render(route) {
     var mount = document.getElementById('lms-root');
@@ -1171,6 +1512,8 @@
       renderTopicRoute(mount, r.topic, r.step || 1);
     } else if (r.view === 'course') {
       renderCoursePath(mount);
+    } else if (r.view && EXTRA_VIEWS[r.view]) {
+      renderExtraView(mount, r.view, r.tab || '');
     } else {
       renderDashboard(mount);
     }
@@ -1236,7 +1579,21 @@
         e.preventDefault();
         closeAllPeeks(false);
         var v = goView.getAttribute('data-lms-go-view');
-        navigate({ view: v === 'course' ? 'course' : 'home' });
+        navigate({ view: (v === 'course' || EXTRA_VIEWS[v]) ? v : 'home' });
+        return;
+      }
+
+      // Smooth in-page scroll for anchor links inside rendered content (e.g. #t1-1, #q21)
+      var anc = target.closest('a[href^="#"]');
+      if (anc) {
+        var rawId = (anc.getAttribute('href') || '').slice(1);
+        if (rawId) {
+          var anchorEl = mount.querySelector('#' + rawId) || document.getElementById(rawId);
+          if (anchorEl && mount.contains(anchorEl)) {
+            e.preventDefault();
+            anchorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       }
     });
 

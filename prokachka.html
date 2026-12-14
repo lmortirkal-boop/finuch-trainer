@@ -8,10 +8,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230F2D69'/%3E%3Cpath fill='%23FFF' d='M27.3 15.6c0 2.6-1.9 3.6-2.9 3.8v.1c1 .1 3.7 1.3 3.7 4.7 0 2.9-2.2 5.4-5.9 5.4h-8.5V10.4h7.9c3.7 0 5.7 2.2 5.7 5.2ZM16 12.1v15.8h5.7c2.4 0 3.7-1.6 3.7-3.9 0-2.5-1.5-3.7-3.6-3.7h-2.9v-1.8h2.6c1.9 0 3.1-1.2 3.1-3.2 0-1.9-1.2-3.2-3.4-3.2H16Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,700&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/theme.css?v=bdc8ad2a">
   <style>
-/* Prokachka «Синий лист» 2-Column Layout & Focus Lesson UI (tokens from assets/theme.css) */
+/* Prokachka «Синий лист» 2-Column Layout & Focus Lesson UI (tokens from assets/theme.css?v=bdc8ad2a) */
 .pk-wrap {
   width: 100%;
   max-width: 1220px;
@@ -179,28 +179,28 @@
   background: transparent;
 }
 
-/* Module Sections & 2-Column Tactile Node Grid */
+/* Signature 3D Zigzag Duolingo-Style Path in «Синий лист» Palette */
 .pk-mod {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   min-width: 0;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 .pk-mod-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 2px;
+  padding: 0 4px;
 }
 .pk-mod-title {
   margin: 0;
   font-family: var(--f-display);
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--ink-h);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .pk-mod-count {
   flex: none;
@@ -211,128 +211,129 @@
   color: var(--muted);
   white-space: nowrap;
 }
-.pk-mod-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  min-width: 0;
-}
-
-/* Clean «Синий лист» Node Row-Card (zero nested frames inside) */
-.pk-node {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
-  min-height: 76px;
-  padding: 14px 15px;
-  border-radius: 12px;
+.pk-path-canvas {
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line-2) 60%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--paper);
   border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--f-body);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease-out;
+  border-radius: 16px;
+  padding: 28px 16px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  overflow: hidden;
+  min-width: 0;
 }
-.pk-node:active {
-  transform: scale(0.99);
+.pk-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(var(--px, 0px));
+  max-width: 240px;
+  text-align: center;
 }
-@media (hover: hover) {
-  .pk-node:hover {
-    border-color: var(--go);
-    background: var(--surface-alt);
-    transform: translateY(-1px);
+@media (max-width: 520px) {
+  .pk-step {
+    transform: translateX(calc(var(--px, 0px) * 0.52));
+    max-width: 200px;
   }
 }
-.pk-node.next-target {
-  border-color: var(--go);
-  box-shadow: inset 0 0 0 1px var(--go);
-}
-.pk-node.topic-focus {
-  border-color: var(--go);
-  box-shadow: 0 0 0 3px var(--go-soft);
-}
-.pk-node-ico {
-  flex: none;
-  width: 36px;
-  height: 36px;
+.pk-step-bub {
+  padding: 4px 12px;
   border-radius: 10px;
+  background: var(--paper);
+  border: 2px solid var(--go);
+  color: var(--go);
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(15, 113, 184, 0.14);
+}
+.pk-node {
+  appearance: none;
   border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  max-width: 100%;
+}
+.pk-orb {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--go-soft);
-  color: var(--go-text);
-  margin-top: 1px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #2d8fd5 0%, #0f71b8 100%);
+  box-shadow: 0 6px 0 #094f82, 0 10px 20px rgba(15, 113, 184, 0.22);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  transition: transform 120ms ease, box-shadow 120ms ease;
 }
-.pk-node-ico svg {
-  width: 18px;
-  height: 18px;
+.pk-node.m2 .pk-orb {
+  background: linear-gradient(180deg, #3b6fd8 0%, #1d4ed8 100%);
+  box-shadow: 0 6px 0 #1e3a8a, 0 10px 20px rgba(29, 78, 216, 0.2);
 }
-.pk-node.m2 .pk-node-ico {
-  background: var(--vio-s);
-  color: var(--vio);
+.pk-node.is-started:not(.is-mastered) .pk-orb {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 6px 0 #92400e, 0 10px 20px rgba(217, 119, 6, 0.22);
 }
-.pk-node.is-started:not(.is-mastered) .pk-node-ico {
-  background: var(--amb-s);
-  color: var(--amb);
+.pk-node.is-mastered .pk-orb {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 6px 0 #065f46, 0 10px 20px rgba(5, 150, 105, 0.22);
 }
-.pk-node.is-mastered .pk-node-ico {
-  background: var(--ok-s);
-  color: var(--ok);
+.pk-node.next-target .pk-orb {
+  outline: 4px solid color-mix(in srgb, var(--go) 28%, transparent);
+  outline-offset: 4px;
 }
-.pk-node-body {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  gap: 2px;
+.pk-node.topic-focus .pk-orb {
+  outline: 4px solid var(--amb);
+  outline-offset: 4px;
 }
-.pk-node-top {
-  display: flex;
+.pk-node:hover .pk-orb {
+  transform: translateY(-2px);
+}
+.pk-node:active .pk-orb {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #094f82;
+}
+.pk-orb svg {
+  width: 28px;
+  height: 28px;
+}
+.pk-node-stars {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.pk-node-num {
-  font-family: var(--f-mono);
-  font-size: 11.5px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  line-height: 1.2;
-}
-.pk-node-tag {
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.pk-node-tag.is-next {
-  color: var(--go-text);
-}
-.pk-node-tag.is-done {
-  color: var(--ok);
+  gap: 3px;
+  margin-top: 2px;
 }
 .pk-node-name {
-  font-size: 14.5px;
+  font-family: var(--f-display);
+  font-size: 14px;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--ink-h);
-  overflow-wrap: break-word;
 }
 .pk-node-sub {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
   color: var(--muted);
-  overflow-wrap: break-word;
 }
-.pk-node-stars {
+.pk-banner-crow {
   flex: none;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 2px;
-  padding-top: 2px;
 }
 .pk-star {
   width: 15px;
@@ -1260,9 +1261,9 @@
     </div></div>
   </section>
 
-  <script src="assets/crow-mascot.js"></script>
-  <script src="assets/course_m2.js"></script>
-  <script src="assets/shell.js"></script>
+  <script src="assets/crow-mascot.js?v=3b0dd91d"></script>
+  <script src="assets/course_m2.js?v=1e094034"></script>
+  <script src="assets/shell.js?v=945775b2"></script>
   <script>
 const THEORY=[
 
@@ -1860,23 +1861,24 @@ const MODE_META={
  }
 };
 
-function renderNodeCard(p,l,i,nextIdx){
+var ZIGZAG = [0, 54, 78, 36, -36, -78, -54, 0];
+
+function renderNodeCard(p,l,i,nextIdx,localIdx){
  const st=S.best[p+':'+l.id]||0;
  const isNext=(i===nextIdx && st<3);
  const isTopic=(focusTopicId && l.id===focusTopicId);
  const subTxt=l.sub||(l.ex?l.ex.length+' заданий':'Разбор ситуации · 2 шага');
- const numTxt=String(i+1).padStart(2,'0');
- const tagHtml=isNext?'<span class="pk-node-tag is-next">Далее</span>':(st===3?'<span class="pk-node-tag is-done">Пройдено</span>':'');
  const starsHtml=[1,2,3].map(k=>`<span class="pk-star${k<=st?' is-lit':''}" aria-hidden="true">${ICON.starCur}</span>`).join('');
- return `<button type="button" class="pk-node node ${st===3?'is-mastered':st>0?'is-started':''} ${l.m===2?'m2':''} ${isNext?'next-target':''} ${isTopic?'topic-focus':''}" data-l="${i}" data-id="${esc(l.id)}">
-  <span class="pk-node-ico" aria-hidden="true">${ICON[p]}</span>
-  <span class="pk-node-body">
-   <span class="pk-node-top"><span class="pk-node-num">${numTxt}</span>${tagHtml}</span>
+ const px=ZIGZAG[(localIdx||0)%ZIGZAG.length];
+ return `<div class="pk-step" style="--px:${px}px">
+  ${isNext?'<span class="pk-step-bub">Далее</span>':''}
+  <button type="button" class="pk-node node ${st===3?'is-mastered':st>0?'is-started':''} ${l.m===2?'m2':''} ${isNext?'next-target':''} ${isTopic?'topic-focus':''}" data-l="${i}" data-id="${esc(l.id)}">
+   <span class="pk-orb" aria-hidden="true">${ICON[p]}</span>
+   <span class="pk-node-stars" aria-label="Звезд: ${st} из 3">${starsHtml}</span>
    <span class="pk-node-name">${esc(l.name)}</span>
    <span class="pk-node-sub">${esc(subTxt)}</span>
-  </span>
-  <span class="pk-node-stars" aria-label="Звезд: ${st} из 3">${starsHtml}</span>
- </button>`;
+  </button>
+ </div>`;
 }
 
 function renderModuleBlock(p,title,items,nextIdx){
@@ -1888,7 +1890,7 @@ function renderModuleBlock(p,title,items,nextIdx){
    <h3 class="pk-mod-title">${title}</h3>
    <span class="pk-mod-count">${modStars} / ${modMax} зв.</span>
   </div>
-  <div class="pk-mod-grid">${items.map(x=>renderNodeCard(p,x.l,x.i,nextIdx)).join('')}</div>
+  <div class="pk-path-canvas">${items.map((x,li)=>renderNodeCard(p,x.l,x.i,nextIdx,li)).join('')}</div>
  </section>`;
 }
 
@@ -1924,15 +1926,17 @@ function renderHome(){
  }
  const crowSlot=$('#pk-crow-slot');
  if(crowSlot){
-  crowSlot.innerHTML=(window.FinuchCrow&&typeof window.FinuchCrow.svg==='function')?window.FinuchCrow.svg({mood:'happy',size:54,interactive:true}):'';
+  crowSlot.innerHTML=(window.FinuchCrow&&typeof window.FinuchCrow.svg==='function')?window.FinuchCrow.svg(meta.mood||'happy',56,{interactive:true}):'';
  }
  const crowTip=$('#pk-crow-tip');
  if(crowTip)crowTip.textContent=allDone?'Раздел закрыт на максимум! Можно освежить задачи со свежими числами.':meta.tip;
 
  const m1Items=[],m2Items=[];
  L.forEach((l,i)=>{if(l.m===2)m2Items.push({l,i});else m1Items.push({l,i});});
+ const bannerCrow=(window.FinuchCrow&&typeof window.FinuchCrow.svg==='function')?'<div class="pk-banner-crow">'+window.FinuchCrow.svg(meta.mood||'happy',58,{interactive:true})+'</div>':'';
 
  let h=`<div class="pk-banner" data-no-gloss>
+  ${bannerCrow}
   <div class="pk-banner-txt">
    <h2 class="pk-banner-title">${meta.title}</h2>
    <p class="pk-banner-desc">${meta.desc}</p>

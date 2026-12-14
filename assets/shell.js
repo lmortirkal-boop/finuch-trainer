@@ -463,6 +463,15 @@
     { key: 'cvm', href: 'cvm.html', label: 'ЦВМ', icon: ICONS.cvm }
   ];
 
+  var VIEW_TITLES = {
+    course: 'Мой курс',
+    program: 'Мой курс',
+    plan: 'План подготовки (24 шага)',
+    judge: 'Управленческое суждение и кейс',
+    questions: 'Банк вопросов (302)',
+    cheat: 'Памятка ФСБУ и План счетов'
+  };
+
   function activeNavKey() {
     var page = currentPage();
     if (page === 'simulator.html') return 'sim';
@@ -472,7 +481,7 @@
     var params = getSearchParams();
     var viewParam = params.get('view');
     var topicParam = params.get('topic');
-    if (viewParam === 'course' || viewParam === 'program' || Boolean(topicParam)) {
+    if (Boolean(topicParam) || (viewParam && VIEW_TITLES[viewParam])) {
       return 'course';
     }
     return 'home';
@@ -528,6 +537,35 @@
     }
   }
 
+  function syncSummaryBadges() {
+    var prog = getProgress();
+    var btns = document.querySelectorAll('.fsh-top-summary');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].innerHTML = '<span class="fsh-sum-lbl">Сводка · </span>' + prog.overall + '%';
+    }
+  }
+
+  function renderTopbarRight(extraHtml) {
+    var prog = getProgress();
+    var cur = activeTheme();
+    var icon = cur === 'dark' ? ICON_SUN : ICON_MOON;
+    var title = cur === 'dark' ? 'Включить светлую тему' : 'Включить темную тему';
+    return (
+      '<div class="lms-topbar-r">' +
+        (extraHtml || '') +
+        '<button type="button" class="fsh-top-btn fsh-top-summary" data-fsh-open-summary="1" title="Открыть общую сводку прогресса ФиУУ"><span class="fsh-sum-lbl">Сводка · </span>' + prog.overall + '%</button>' +
+        '<button type="button" class="fsh-top-icon" data-finuch-theme-toggle="icon" aria-label="' + title + '" title="' + title + '">' + icon + '</button>' +
+      '</div>'
+    );
+  }
+
+  function bindTopbarActions(bar) {
+    var sumBtn = bar.querySelector('[data-fsh-open-summary]');
+    if (sumBtn) sumBtn.addEventListener('click', openSummaryModal);
+    var tBtn = bar.querySelector('[data-finuch-theme-toggle="icon"]');
+    if (tBtn) tBtn.addEventListener('click', toggleTheme);
+  }
+
   function syncTopbar() {
     var bar = document.getElementById('fsh-topbar');
     if (!bar) return;
@@ -547,27 +585,30 @@
           '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
           '<span class="lms-topbar-title">' + meta.num + ' · ' + meta.short + '</span>' +
         '</div>' +
-        '<div class="lms-topbar-r"></div>';
+        renderTopbarRight('');
       var backCourse = bar.querySelector('.lms-topbar-back[data-nav-key="course"]');
       if (backCourse) backCourse.addEventListener('click', onShellLinkClick);
-    } else if (page === 'index.html' && (viewParam === 'course' || viewParam === 'program')) {
+      bindTopbarActions(bar);
+    } else if (page === 'index.html' && viewParam && VIEW_TITLES[viewParam]) {
       bar.classList.add('lms-topbar-tool');
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
           '<a class="lms-topbar-back" data-nav-key="home" href="' + homeHref + '">← Главная</a>' +
           '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
-          '<span class="lms-topbar-title">Мой курс</span>' +
+          '<span class="lms-topbar-title">' + VIEW_TITLES[viewParam] + '</span>' +
         '</div>' +
-        '<div class="lms-topbar-r"></div>';
+        renderTopbarRight('');
       var backHome = bar.querySelector('.lms-topbar-back[data-nav-key="home"]');
       if (backHome) backHome.addEventListener('click', onShellLinkClick);
+      bindTopbarActions(bar);
     } else if (page === 'index.html') {
       bar.classList.remove('lms-topbar-tool');
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
-          '<span class="lms-topbar-ctx">Финансовый и управленческий учет · ВШБ НИУ ВШЭ</span>' +
+          '<span class="lms-topbar-ctx">ФиУУ · ВШБ НИУ ВШЭ</span>' +
         '</div>' +
-        '<div class="lms-topbar-r"></div>';
+        renderTopbarRight('');
+      bindTopbarActions(bar);
     } else {
       var info = TOOL_PAGES[page] || { title: 'ФиУУ · ВШЭ', ctx: '' };
       bar.classList.add('lms-topbar-tool');
@@ -577,10 +618,9 @@
           '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
           '<span class="lms-topbar-title">' + info.title + '</span>' +
         '</div>' +
-        '<div class="lms-topbar-r">' +
-          '<span class="lms-topbar-meta lms-mono" id="fsh-tool-meta"></span>' +
-        '</div>';
+        renderTopbarRight('<span class="lms-topbar-meta lms-mono" id="fsh-tool-meta"></span>');
       syncToolBarMeta();
+      bindTopbarActions(bar);
     }
   }
 
@@ -605,6 +645,7 @@
     syncTopbar();
     syncRailPocket();
     syncToolBarMeta();
+    syncSummaryBadges();
   }
 
   function syncThemeButtons() {
@@ -616,8 +657,98 @@
       var b = btns[i];
       b.setAttribute('aria-label', title);
       b.setAttribute('title', title);
-      b.innerHTML = (cur === 'dark' ? ICON_SUN : ICON_MOON) + '<span>' + label + '</span>';
+      if (b.getAttribute('data-finuch-theme-toggle') === 'icon') {
+        b.innerHTML = (cur === 'dark' ? ICON_SUN : ICON_MOON);
+      } else {
+        b.innerHTML = (cur === 'dark' ? ICON_SUN : ICON_MOON) + '<span>' + label + '</span>';
+      }
     }
+  }
+
+  /* ===================== LIVE SUMMARY MODAL («Сводка ФиУУ») ===================== */
+  function renderSummaryBody() {
+    var st = getState();
+    var p = getProgress();
+    var curId = (st.currentTopic && TOPIC_META[st.currentTopic]) ? st.currentTopic : '1';
+    var nextStep = getNextStepForTopic(st, curId);
+    var continueHref = withEmbed('index.html?topic=' + encodeURIComponent(curId) + '&step=' + nextStep);
+    var examPct = Math.min(100, Math.round((p.grade.examPts / 80) * 100));
+    var solvePct = Math.min(100, Math.round((p.solver.done / Math.max(1, p.solver.total)) * 100));
+    var cvmPct = Math.min(100, Math.round((p.cvm.done / 10) * 100));
+
+    function barRow(label, meta, pct, href) {
+      return (
+        '<a class="fsh-sum-row" href="' + withEmbed(href) + '">' +
+          '<div class="fsh-sum-row-top"><span>' + label + '</span><em class="lms-mono">' + meta + '</em></div>' +
+          '<div class="fsh-sum-bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>' +
+        '</a>'
+      );
+    }
+
+    return (
+      '<div class="fsh-sum-kpis">' +
+        '<div class="fsh-sum-kpi"><b class="lms-mono">' + p.prokachka.stars + '/' + p.prokachka.maxStars + '</b><span>Звезды</span></div>' +
+        '<div class="fsh-sum-kpi"><b class="lms-mono">' + p.trainer.known + '/' + p.trainer.total + '</b><span>Карточки</span></div>' +
+        '<div class="fsh-sum-kpi"><b class="lms-mono">' + p.prokachka.xp + '</b><span>Опыт XP</span></div>' +
+      '</div>' +
+      '<div class="fsh-sum-rows">' +
+        barRow('Курс · Темы 1–7', p.doneTopics + '/' + p.totalTopics + ' тем (' + p.topicsPct + '%)', p.topicsPct, 'index.html?view=course') +
+        barRow('План подготовки (чеклист)', p.plan.done + '/' + p.plan.total + ' шагов', p.plan.pct, 'index.html?view=plan') +
+        barRow('Прокачка по темам', p.prokachka.pct + '% · ' + p.prokachka.stars + ' зв.', p.prokachka.pct, 'prokachka.html') +
+        barRow('Симулятор учета (М1–М5)', p.simulator.pct + '%', p.simulator.pct, 'simulator.html') +
+        barRow('16 задач КР1 и экзамена', p.solver.done + '/' + p.solver.total + ' задач', solvePct, 'trainer.html#solve') +
+        barRow('Итоговый экзамен (80 б.)', p.grade.examPts + '/80 б.', examPct, 'trainer.html#exam') +
+        barRow('Деловая игра ЦВМ', p.cvm.done + '/10 шагов', cvmPct, 'cvm.html') +
+      '</div>' +
+      '<div class="fsh-sum-actions">' +
+        '<a class="lms-cta-btn" href="' + continueHref + '">Продолжить с текущего места →</a>' +
+        '<button type="button" class="lms-sec-btn" data-fsh-from-sum-rates="1">Оценка ВШЭ 2026 и ставки</button>' +
+      '</div>'
+    );
+  }
+
+  function openSummaryModal() {
+    var existing = document.getElementById('fsh-summary-modal');
+    if (existing) {
+      var body = existing.querySelector('#fsh-summary-body');
+      if (body) body.innerHTML = renderSummaryBody();
+      existing.hidden = false;
+      var rb = existing.querySelector('[data-fsh-from-sum-rates]');
+      if (rb) rb.onclick = function () { closeSummaryModal(); openRatesModal(); };
+      var closeBtn = existing.querySelector('.lms-modal-close');
+      if (closeBtn) closeBtn.focus();
+      return;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'lms-modal-backdrop';
+    wrap.id = 'fsh-summary-modal';
+    wrap.innerHTML =
+      '<div class="lms-modal" role="dialog" aria-modal="true" aria-labelledby="fsh-summary-title">' +
+        '<div class="lms-modal-head">' +
+          '<h2 id="fsh-summary-title">Сводка ФиУУ</h2>' +
+          '<button type="button" class="lms-modal-close" aria-label="Закрыть сводку">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div id="fsh-summary-body">' + renderSummaryBody() + '</div>' +
+      '</div>';
+
+    wrap.addEventListener('click', function (e) {
+      if (e.target === wrap || e.target.closest('.lms-modal-close')) {
+        closeSummaryModal();
+      } else if (e.target.closest('[data-fsh-from-sum-rates]')) {
+        closeSummaryModal();
+        openRatesModal();
+      }
+    });
+    document.body.appendChild(wrap);
+    var cbtn = wrap.querySelector('.lms-modal-close');
+    if (cbtn) cbtn.focus();
+  }
+
+  function closeSummaryModal() {
+    var m = document.getElementById('fsh-summary-modal');
+    if (m) m.hidden = true;
   }
 
   /* ===================== GRADING & TAX RATES 2026 MODAL ===================== */
@@ -765,6 +896,9 @@
           '</div>' +
           '<button type="button" class="fsh-rail-btn" id="fsh-rates-btn" title="Оценка и ставки 2026">' +
             ICON_INFO + '<span>Оценка и ставки 2026</span>' +
+          '</button>' +
+          '<button type="button" class="fsh-rail-btn" id="fsh-theme-toggle" title="Переключить тему">' +
+            ICON_MOON + '<span>Темная тема</span>' +
           '</button>' +
         '</div>';
 
@@ -1436,7 +1570,9 @@
     toggleTheme: toggleTheme,
     getProgress: getProgress,
     refreshProgress: function () { syncNav(); },
-    toggleAside: function () {},
+    toggleAside: openSummaryModal,
+    openSummaryModal: openSummaryModal,
+    closeSummaryModal: closeSummaryModal,
     openRatesModal: openRatesModal,
     closeRatesModal: closeRatesModal,
     syncNav: syncNav,
@@ -1449,13 +1585,15 @@
     if (e.key === 'Escape') {
       var m = document.getElementById('fsh-rates-modal');
       if (m && !m.hidden) closeRatesModal();
+      var sm = document.getElementById('fsh-summary-modal');
+      if (sm && !sm.hidden) closeSummaryModal();
     }
   });
   window.addEventListener('popstate', syncNav);
   window.addEventListener('finuch:nav', syncNav);
-  window.addEventListener('finuch:lms-change', function () { syncRailPocket(); syncToolBarMeta(); });
-  window.addEventListener('finuch:progress', function () { syncRailPocket(); syncToolBarMeta(); });
-  window.addEventListener('storage', function () { syncRailPocket(); syncToolBarMeta(); });
+  window.addEventListener('finuch:lms-change', function () { syncRailPocket(); syncToolBarMeta(); syncSummaryBadges(); });
+  window.addEventListener('finuch:progress', function () { syncRailPocket(); syncToolBarMeta(); syncSummaryBadges(); });
+  window.addEventListener('storage', function () { syncRailPocket(); syncToolBarMeta(); syncSummaryBadges(); });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', buildShell);

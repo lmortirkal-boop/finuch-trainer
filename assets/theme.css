@@ -38,7 +38,7 @@
 
   /* ---------- шрифты ---------- */
   --s-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --s-read: "Literata", Georgia, "Times New Roman", serif;
+  --s-read: var(--s-ui);
   --s-num: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
   /* ---------- совместимые алиасы для всех страниц портала ---------- */
@@ -290,16 +290,16 @@ td.n, th.n, .num, .tabular, .lms-mono {
   font-weight: 400;
 }
 
-/* Reading typography for study notes */
+/* Reading typography for study notes (strictly Manrope sans-serif, zero serif) */
 .kblock > p,
 .kblock > ul > li,
 .kblock > ol > li,
 .kblock .kv dd,
 .lms-step-body p {
-  font-family: var(--f-read);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  max-width: 66ch;
+  font-family: var(--s-ui);
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  max-width: 68ch;
   text-wrap: pretty;
 }
 @media (max-width: 640px) {
@@ -4149,6 +4149,423 @@ abbr.fsh-term {
   font-weight: 500;
   line-height: 1.45;
   color: var(--ink-2);
+}
+
+/* ===================== RESTORED SEMINAR FEATURES (v6 «Синий лист») ===================== */
+/* Hide Step-2 task instructions on Step-1 pure theory view */
+.lms-mode-theory .howto {
+  display: none !important;
+}
+
+/* Topbar Summary & Theme Toggle Controls (desktop + 375px safe) */
+.lms-topbar-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+.fsh-top-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-h);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 32px;
+  font: 700 12px/1 var(--s-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.fsh-top-btn:hover {
+  border-color: var(--go);
+  background: var(--go-soft);
+  color: var(--go-text);
+}
+.fsh-top-icon {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.fsh-top-icon:hover {
+  border-color: var(--go);
+  color: var(--go);
+}
+.fsh-top-icon svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 640px) {
+  .lms-topbar-meta { display: none; }
+  .fsh-sum-lbl { display: none; }
+  .fsh-top-btn { padding: 5px 8px; font-size: 11.5px; }
+  .lms-topbar-title {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.2 !important;
+    font-size: 12.5px !important;
+  }
+  .lms-topbar-back {
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Live Summary Modal («Сводка ФиУУ») */
+.fsh-sum-kpis,
+.lms-sum-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fsh-sum-kpi,
+.lms-sum-kpi {
+  background: var(--surface-alt);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.fsh-sum-kpi b,
+.lms-sum-kpi b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-h);
+  white-space: nowrap;
+}
+.fsh-sum-kpi span,
+.lms-sum-kpi span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fsh-sum-rows {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.fsh-sum-row {
+  display: grid;
+  gap: 5px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--surface-alt);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 140ms ease;
+}
+.fsh-sum-row:hover {
+  background: var(--go-soft);
+}
+.fsh-sum-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.fsh-sum-row-top em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--go-text);
+  white-space: nowrap;
+}
+.fsh-sum-bar {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fsh-sum-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--go);
+}
+.fsh-sum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Video Guide Interactive Timestamp Chapters */
+.lms-vid-chaps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .lms-vid-chaps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.lms-vid-chap {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 8px 8px;
+  font: 700 12px/1.2 var(--s-ui);
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.lms-vid-chap:hover {
+  border-color: var(--go);
+}
+.lms-vid-chap[aria-pressed="true"] {
+  background: var(--s-deep);
+  border-color: var(--s-deep);
+  color: #ffffff;
+}
+
+/* Live Progress Badges inside Home Tools & Reference Rows */
+.lms-tool-badge {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--go-text);
+  background: var(--go-soft);
+  padding: 3px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .lms-tool-badge { display: none; }
+}
+
+/* Course Reference Sub-Navigation Bar */
+.lms-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.lms-subbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font: 700 13px/1.2 var(--s-ui);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.lms-subbar-btn:hover {
+  border-color: var(--go);
+}
+.lms-subbar-btn.is-active {
+  background: var(--s-deep);
+  border-color: var(--s-deep);
+  color: #ffffff;
+}
+
+/* Direct Reference Views (Plan / Questions / Judge / Cheat) */
+.lms-page-ref {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.lms-ref-stage {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.lms-ref-stage section.theme {
+  padding-top: 8px;
+}
+.lms-qa-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.lms-qa-search-inp {
+  flex: 1 1 240px;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font: 500 14px/1.3 var(--s-ui);
+}
+.lms-qa-search-inp:focus-visible {
+  outline: 2px solid var(--go);
+  border-color: var(--go);
+}
+.lms-qa-search-cnt {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lms-ref-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lms-ref-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font: 700 13.5px/1.2 var(--s-ui);
+  cursor: pointer;
+}
+.lms-ref-tab[aria-pressed="true"] {
+  background: var(--go);
+  border-color: var(--go);
+  color: #ffffff;
+}
+
+/* Step 4 Interactive Mini-Quiz */
+.lms-mini-quiz {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.lms-mq-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lms-mq-head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-h);
+}
+.lms-mq-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lms-mq-score {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--go-soft);
+  color: var(--go-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.lms-mq-list {
+  display: grid;
+  gap: 10px;
+}
+.lms-mq-item {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 2px;
+  background: transparent;
+  display: grid;
+  gap: 8px;
+}
+.lms-mq-item.is-ok {
+  background: var(--ok-s);
+  padding: 12px 12px;
+  border-radius: 8px;
+  border-top-color: transparent;
+}
+.lms-mq-item.is-retry {
+  background: var(--amb-s);
+  padding: 12px 12px;
+  border-radius: 8px;
+  border-top-color: transparent;
+}
+.lms-mq-q {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-h);
+}
+.lms-mq-rate {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.lms-mq-btn {
+  appearance: none;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: 700 12.5px/1.2 var(--s-ui);
+  cursor: pointer;
+}
+.lms-mq-btn.is-ok:hover {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.lms-mq-btn.is-retry:hover {
+  border-color: var(--amb);
+  color: var(--amb);
+}
+
+/* Remove duplicate inner 1px borders inside article.task (zero nested boxes) */
+article.task .tbl,
+article.task .method,
+article.task .answer,
+.kblock .tbl {
+  border: 0 !important;
+}
+
+/* Simulator Crow Strip (soft tinted speech bubble, zero extra white 1px box) */
+.sim-crow-strip {
+  margin-top: 2px;
+}
+.sim-crow-strip .crow-speech {
+  margin: 0;
+}
+.sim-crow-strip .crow-bbl {
+  background: var(--go-soft) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+.sim-crow-strip .crow-bbl::before {
+  background: var(--go-soft) !important;
+  border: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
