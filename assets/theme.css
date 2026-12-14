@@ -866,14 +866,21 @@ body.focus {
   padding-bottom: 0 !important;
 }
 
-/* Unified Single-Row Top Bar across ALL Pages */
+/* Unified Fixed Single-Row Top Bar across ALL Pages (never scrolls away inside #finuch-shell) */
+body.fsh-on {
+  padding-top: 52px;
+}
+body.fsh-on.focus {
+  padding-top: 0 !important;
+}
 .lms-topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 35;
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 28px;
+  left: var(--rail-w, 252px);
+  right: 0;
+  z-index: 40;
+  height: 52px;
+  padding: 8px 28px;
   background: var(--s-sheet);
   border-bottom: 1px solid var(--s-line);
   border-radius: 0;
@@ -885,9 +892,13 @@ body.focus {
   min-width: 0;
   box-sizing: border-box;
 }
+html.is-embed .lms-topbar {
+  left: 0;
+}
 @media (max-width: 900px) {
   .lms-topbar {
-    padding: 10px 14px;
+    left: 0;
+    padding: 8px 14px;
     gap: 8px 10px;
   }
 }
@@ -3283,7 +3294,7 @@ html.is-embed body.fsh-on nav.modes {
 }
 .lms-route-header {
   position: sticky;
-  top: 44px;
+  top: 52px;
   z-index: 32;
   width: 100%;
   background: var(--s-sheet);
@@ -3292,10 +3303,10 @@ html.is-embed body.fsh-on nav.modes {
 }
 @media (max-width: 900px) {
   .lms-route-header {
-    top: 44px;
+    top: 52px;
   }
   html.is-embed .lms-route-header {
-    top: 44px;
+    top: 52px;
   }
 }
 .lms-route-header-in {
@@ -3938,21 +3949,29 @@ details.qa-ans[open] > summary::before {
 .solver-inputs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 10px 14px;
+  gap: 12px 14px;
+  align-items: stretch;
   min-width: 0;
 }
 .solver-field {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 5px;
+  grid-template-rows: 1fr auto auto;
+  align-items: end;
+  gap: 6px;
   min-width: 0;
 }
 .solver-field label {
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--ink);
   min-width: 0;
   overflow-wrap: break-word;
+  align-self: end;
+}
+.solver-field .solver-hint {
+  align-self: start;
 }
 .solver-field input,
 .solver-field select {
@@ -4568,6 +4587,153 @@ article.task .answer,
   border: 0 !important;
 }
 
+/* ===================== LIVE VYSHKA CROW EYES, BLINK & ANIMATIONS ===================== */
+.crow-svg { overflow: visible; display: block; }
+.crow-dark-halo { opacity: 0; transition: opacity 160ms ease-out; }
+[data-theme="dark"] .crow-dark-halo { opacity: 1; }
+.crow-torso {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: crowBreath 3.2s ease-out infinite;
+}
+.crow-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: scaleY(0.01);
+  opacity: 0;
+  animation: crowBlink 4.2s ease-out infinite;
+}
+.crow-mood-neutral .crow-pupils,
+.crow-mood-thinking .crow-pupils,
+.crow-mood-exam .crow-pupils {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: crowGlance 4.4s ease-out infinite;
+}
+.crow-svg.crow-gazing .crow-pupils,
+.crow-mood-oops .crow-pupils { animation: none; }
+.crow-pupil-l,
+.crow-pupil-r {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 120ms ease-out;
+}
+.crow-mood-oops .crow-pupil-l { animation: crowEyeOopsL 2.4s ease-out infinite; }
+.crow-mood-oops .crow-pupil-r { animation: crowEyeOopsR 2.4s ease-out infinite; }
+.crow-mood-neutral .crow-wing-r,
+.crow-mood-thinking .crow-wing-r {
+  transform-box: fill-box;
+  transform-origin: 12% 18%;
+  animation: crowWingIdle 3.4s ease-out infinite;
+}
+.crow-mood-happy .crow-rig {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: crowHappyHop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+.crow-mood-happy .crow-wing-l {
+  transform-box: fill-box;
+  transform-origin: 92% 45%;
+  animation: crowFlapL 2.2s ease-out infinite;
+}
+.crow-mood-happy .crow-wing-r {
+  transform-box: fill-box;
+  transform-origin: 8% 45%;
+  animation: crowFlapR 2.2s ease-out infinite;
+}
+.crow-mood-oops .crow-rig {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: crowOopsShake 280ms cubic-bezier(0.23, 1, 0.32, 1) 1;
+}
+.crow-tassel {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: crowTasselSwing 2.6s ease-out infinite;
+}
+.crow-steam-1 { animation: crowSteamRise 2.4s ease-out infinite; }
+.crow-steam-2 { animation: crowSteamRise 2.4s ease-out 1.1s infinite; }
+.crow-spark-1 { transform-box: fill-box; transform-origin: 50% 50%; animation: crowSpark 2.2s ease-out infinite; }
+.crow-spark-2 { transform-box: fill-box; transform-origin: 50% 50%; animation: crowSpark 2.2s ease-out 0.9s infinite; }
+.crow-alert { transform-box: fill-box; transform-origin: 50% 80%; animation: crowAlertBob 2.2s ease-out infinite; }
+.crow-facing-right .crow-alert { animation-name: crowAlertBobR; }
+.crow-qmark { transform-box: fill-box; transform-origin: 50% 80%; animation: crowSpark 2.8s ease-out infinite; }
+
+@keyframes crowBreath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.015); }
+}
+@keyframes crowBlink {
+  0%, 88%, 94%, 100% { transform: scaleY(0.01); opacity: 0; }
+  90%, 92% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes crowGlance {
+  0%, 20%, 100% { transform: translate(0, 0); }
+  30%, 44% { transform: translate(-2.6px, -0.5px); }
+  54%, 64% { transform: translate(0, 0); }
+  74%, 88% { transform: translate(2.8px, -0.8px); }
+}
+@keyframes crowEyeOopsL {
+  0%, 18%, 100% { transform: translate(0, 0); }
+  35%, 65% { transform: translate(-2.6px, -3.4px); }
+  80% { transform: translate(0.6px, 0.8px); }
+}
+@keyframes crowEyeOopsR {
+  0%, 18%, 100% { transform: translate(0, 0); }
+  35%, 65% { transform: translate(2.6px, 3.4px); }
+  80% { transform: translate(-0.6px, -0.8px); }
+}
+@keyframes crowWingIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes crowFlapL {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  55% { transform: rotate(5deg); }
+}
+@keyframes crowFlapR {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(12deg); }
+  55% { transform: rotate(-5deg); }
+}
+@keyframes crowTasselSwing {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(9deg); }
+  75% { transform: rotate(-6deg); }
+}
+@keyframes crowSteamRise {
+  0% { transform: translateY(3px); opacity: 0.2; }
+  45% { transform: translateY(-4px); opacity: 0.9; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+@keyframes crowSpark {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+}
+@keyframes crowAlertBob {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  50% { transform: rotate(-16deg) translateY(-3px); }
+}
+@keyframes crowAlertBobR {
+  0%, 100% { transform: rotate(10deg) translateY(0); }
+  50% { transform: rotate(16deg) translateY(-3px); }
+}
+@keyframes crowHappyHop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-12px) scale(0.96, 1.05); }
+  75% { transform: translateY(2px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes crowOopsShake {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-6px) rotate(-2.5deg); }
+  55% { transform: translateX(5px) rotate(2deg); }
+  80% { transform: translateX(-3px) rotate(-1deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .crow-blink { opacity: 0 !important; transform: scaleY(0.01) !important; }
 }

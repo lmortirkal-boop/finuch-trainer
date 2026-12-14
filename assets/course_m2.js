@@ -1020,7 +1020,7 @@ window.FINUCH_M2 = {
       "num": "3",
       "title": "БФО, интерпретация, анализ и интегрированная отчетность",
       "summary": "ФСБУ 4/2023 (с отчетности за 2025 г.), сдача до 31 марта в ИФНС, полная vs упрощенная БФО, ОФР по функциям и характеру затрат, правила сворачивания статей и выбора места раскрытия (ОФР vs пояснения), косвенный ОДДС, пояснения (условные факты, связанные стороны, сегменты 10%/75%, СПОД), горизонтальный/вертикальный/тренд-анализ, ликвидность А1–А4/П1–П4 (включая нюанс долгосрочной ДЗ, ДБП и резервов ВШЭ), ROA/ROS/ROFA/ROE и ИО/ESG (IIRC 6 капиталов, GRI/SASB/ISSB, 7 принципов, заверение, кейс «Норникель»).",
-      "diagramSvg": "<svg viewBox='0 0 680 184' width='100%' role='img' aria-label='Схема анализа ликвидности баланса А1-А4 и косвенного ОДДС' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='326' height='172' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='28' font-size='13' font-weight='700' fill='currentColor'>Баланс абсолютно ликвиден (4 пары)</text><rect x='18' y='40' width='142' height='28' rx='6' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='89' y='58' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>А1 (ДС+КФВ) ≥ П1</text><rect x='176' y='40' width='142' height='28' rx='6' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='247' y='58' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>А2 (КДЗ) ≥ П2</text><rect x='18' y='78' width='142' height='28' rx='6' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='89' y='96' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>А3 (Запасы+ДДЗ) ≥ П3</text><rect x='176' y='78' width='142' height='28' rx='6' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='247' y='96' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>А4 (ВНА) ≤ П4 (СК+ДБП)</text><text x='18' y='132' font-size='11' fill='currentColor' opacity='0.82'>Нюанс ВШЭ (слайды 38–39): долгосрочная ДЗ (&gt;12 мес.)</text><text x='18' y='148' font-size='11' fill='currentColor' opacity='0.82'>включается в А3; ДБП и резервы расходов — в П4.</text><text x='18' y='166' font-size='11' font-weight='600' fill='#2E7D32'>А1–А3 ≥ П1–П3 ⇒ у фирмы есть СОС (А4 ≤ П4)</text><rect x='348' y='6' width='326' height='172' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='360' y='28' font-size='13' font-weight='700' fill='currentColor'>Косвенный ОДДС (операционный поток)</text><rect x='360' y='44' width='88' height='36' rx='6' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='404' y='66' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>ЧП (ОФР)</text><text x='456' y='66' font-size='14' font-weight='700' fill='#2E7D32'>+</text><rect x='470' y='44' width='92' height='36' rx='6' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='516' y='66' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>Амортизация</text><text x='570' y='66' font-size='14' font-weight='700' fill='#D97706'>±</text><rect x='584' y='44' width='78' height='36' rx='6' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='623' y='66' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>ΔРезервы</text><rect x='360' y='96' width='146' height='34' rx='6' fill='#B91C1C' fill-opacity='0.10' stroke='#B91C1C'/><text x='433' y='117' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>− ΔДЗ − ΔЗапасы</text><rect x='516' y='96' width='146' height='34' rx='6' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='589' y='117' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>+ ΔКЗ (+ отсрочки)</text><text x='360' y='152' font-size='10.5' fill='currentColor' opacity='0.82'>Рост оборотных активов отвлекает деньги (−),</text><text x='360' y='168' font-size='10.5' font-weight='700' fill='currentColor'>рост КЗ удерживает их (+). Итог потока = ОДП.</text></svg>",
+      "diagramSvg": "<svg viewBox='0 0 720 192' width='100%' role='img' aria-label='Схема анализа ликвидности баланса А1-А4 и косвенного ОДДС' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='346' height='180' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='28' font-size='13' font-weight='700' fill='currentColor'>Баланс абсолютно ликвиден (4 пары)</text><rect x='18' y='40' width='156' height='28' rx='6' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='96' y='58' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>А1 (ДС+КФВ) ≥ П1</text><rect x='184' y='40' width='156' height='28' rx='6' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='262' y='58' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>А2 (КДЗ) ≥ П2</text><rect x='18' y='78' width='156' height='28' rx='6' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='96' y='96' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>А3 (Запасы+ДДЗ) ≥ П3</text><rect x='184' y='78' width='156' height='28' rx='6' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='262' y='96' text-anchor='middle' font-size='9.5' font-weight='700' fill='currentColor'>А4 (ВНА) ≤ П4 (СК+ДБП)</text><text x='18' y='132' font-size='9.5' fill='currentColor' opacity='0.82'>Нюанс ВШЭ (сл. 38–39): долгосрочная ДЗ (&gt;12 мес.)</text><text x='18' y='148' font-size='9.5' fill='currentColor' opacity='0.82'>включается в А3; ДБП и резервы расходов — в П4.</text><text x='18' y='168' font-size='10.5' font-weight='600' fill='#2E7D32'>А1–А3 ≥ П1–П3 ⇒ у фирмы есть СОС (А4 ≤ П4)</text><rect x='368' y='6' width='346' height='180' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='380' y='28' font-size='13' font-weight='700' fill='currentColor'>Косвенный ОДДС (операционный поток)</text><rect x='380' y='44' width='90' height='36' rx='6' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='425' y='66' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>ЧП (ОФР)</text><text x='477' y='66' font-size='14' font-weight='700' fill='#2E7D32'>+</text><rect x='492' y='44' width='100' height='36' rx='6' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='542' y='66' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>Амортизация</text><text x='599' y='66' font-size='14' font-weight='700' fill='#D97706'>±</text><rect x='614' y='44' width='88' height='36' rx='6' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='658' y='66' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>ΔРезервы</text><rect x='380' y='96' width='156' height='34' rx='6' fill='#B91C1C' fill-opacity='0.10' stroke='#B91C1C'/><text x='458' y='117' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>− ΔДЗ − ΔЗапасы</text><rect x='546' y='96' width='156' height='34' rx='6' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='624' y='117' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>+ ΔКЗ (+ отсрочки)</text><text x='380' y='152' font-size='10.5' fill='currentColor' opacity='0.82'>Рост оборотных активов отвлекает деньги (−),</text><text x='380' y='168' font-size='10.5' font-weight='700' fill='currentColor'>рост КЗ удерживает их (+). Итог потока = ОДП.</text></svg>",
       "formulas": [
         {
           "name": "Баланс абсолютно ликвиден",
@@ -1049,18 +1049,18 @@ window.FINUCH_M2 = {
         },
         {
           "name": "Горизонтальный, вертикальный и тренд-анализ",
-          "expr": "ΔАбс = С₁ − С₀; Δ% = (С₁ − С₀)/С₀ × 100%; Доля = С / База × 100%; Тренд = С_t / С_баз × 100%",
+          "expr": "ΔАбс = С₁ − С₀; Δ% = (С₁ − С₀) / С₀ × 100%; Доля = С / База × 100%; Тренд = С(t) / С(баз.) × 100%",
           "note": "Для Баланса база вертикального анализа — Валюта баланса; для ОФР — Выручка."
         },
         {
           "name": "Рентабельность (ROA, ROS, ROE, ROFA)",
-          "expr": "ROA = ЧП/Аср; ROS = Пр_прод/Выр; ROE = ЧП/СКср; ROFA = ЧП/ОСср",
+          "expr": "ROA = Чистая прибыль / Средние активы; ROS = Прибыль от продаж / Выручка; ROE = ЧП / Средний СК; ROFA = ЧП / Средние ОС",
           "note": "Эффект финансового рычага проявляется через превышение ROE над ROA при умеренном долге."
         },
         {
           "name": "Финансовая устойчивость",
-          "expr": "К_авт = СК/Б; К_рычага = ЗК/СК; К_покр = СК/ЗК; К_зав = ЗК/Б",
-          "note": "Для устойчивой компании доля собственного капитала (К_авт) обычно ≥ 0,5."
+          "expr": "Автономия = СК / Баланс; Плечо = ЗК / СК; Покрытие = СК / ЗК; Зависимость = ЗК / Баланс",
+          "note": "Для устойчивой компании доля собственного капитала (коэффициент автономии) обычно не ниже 0,5."
         },
         {
           "name": "Отчетные сегменты (правило 10% и 75%)",
@@ -1184,7 +1184,7 @@ window.FINUCH_M2 = {
       "num": "4",
       "title": "Техника финансового учета, двойная запись, Т-счета и ОСВ",
       "summary": "Алгоритм измерения (идентификация, оценка, классификация), Т-счета (А/П/АП/Заб), синтетический и аналитический учет, 4 типа балансовых операций, Оборотно-сальдовая ведомость (3 пары равенств и ошибки, невидимые ОСВ), План счетов №94н (Разделы I–VIII + 001–011), реформация баланса (90/91 → 99 → 84), типовые проводки и учет НДС (22% в 2026 г.).",
-      "diagramSvg": "<svg viewBox='0 0 680 188' width='100%' role='img' aria-label='Схема Т-счетов и реформации баланса 90/91 -> 99 -> 84' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='290' height='176' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='28' font-size='13' font-weight='700' fill='currentColor'>Механика Т-счетов (Дт | Кт)</text><rect x='18' y='40' width='126' height='126' rx='8' fill='#0052CC' fill-opacity='0.08' stroke='#0052CC'/><text x='81' y='58' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Активный (А)</text><line x1='81' y1='64' x2='81' y2='156' stroke='currentColor' stroke-opacity='0.3'/><text x='49' y='80' text-anchor='middle' font-size='11' font-weight='700' fill='#2E7D32'>Дт (+)</text><text x='49' y='96' text-anchor='middle' font-size='10.5' fill='currentColor'>Сн, Ск</text><text x='113' y='80' text-anchor='middle' font-size='11' font-weight='700' fill='#B91C1C'>Кт (−)</text><text x='113' y='96' text-anchor='middle' font-size='10.5' fill='currentColor'>Списание</text><text x='81' y='146' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>Ск = Сн + Дт − Кт</text><rect x='156' y='40' width='128' height='126' rx='8' fill='#D97706' fill-opacity='0.09' stroke='#D97706'/><text x='220' y='58' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Пассивный (П)</text><line x1='220' y1='64' x2='220' y2='156' stroke='currentColor' stroke-opacity='0.3'/><text x='188' y='80' text-anchor='middle' font-size='11' font-weight='700' fill='#B91C1C'>Дт (−)</text><text x='188' y='96' text-anchor='middle' font-size='10.5' fill='currentColor'>Погашение</text><text x='252' y='80' text-anchor='middle' font-size='11' font-weight='700' fill='#2E7D32'>Кт (+)</text><text x='252' y='96' text-anchor='middle' font-size='10.5' fill='currentColor'>Сн, Ск</text><text x='220' y='146' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>Ск = Сн + Кт − Дт</text><rect x='310' y='6' width='364' height='176' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='324' y='28' font-size='13' font-weight='700' fill='currentColor'>Цикл закрытия года (реформация 31.12)</text><rect x='324' y='44' width='104' height='46' rx='7' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='376' y='64' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Сч. 90 Продажи</text><text x='376' y='80' text-anchor='middle' font-size='10.5' fill='currentColor'>Выр − С/с − НДС</text><rect x='324' y='100' width='104' height='46' rx='7' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='376' y='120' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Сч. 91 Прочие</text><text x='376' y='136' text-anchor='middle' font-size='10.5' fill='currentColor'>% и курсовые</text><path d='M432 67 L458 90 M432 123 L458 98' stroke='currentColor' stroke-width='2' fill='none'/><rect x='460' y='64' width='90' height='60' rx='8' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='505' y='86' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Сч. 99</text><text x='505' y='102' text-anchor='middle' font-size='10' fill='currentColor'>Приб./убытки</text><text x='505' y='116' text-anchor='middle' font-size='8.5' fill='#B91C1C'>− Налог (Дт99 Кт68)</text><path d='M552 94 L570 94' stroke='currentColor' stroke-width='2' fill='none'/><rect x='572' y='64' width='92' height='60' rx='8' fill='#2E7D32' fill-opacity='0.14' stroke='#2E7D32'/><text x='618' y='86' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Сч. 84</text><text x='618' y='102' text-anchor='middle' font-size='10' fill='currentColor'>НП/Убыток</text><text x='618' y='116' text-anchor='middle' font-size='8' fill='currentColor'>31.12 сальдо=0</text><text x='324' y='162' font-size='10.5' fill='currentColor' opacity='0.82'>На 01.01 сч. 90, 91 и 99 обнуляются;</text><text x='324' y='176' font-size='10.5' fill='currentColor' opacity='0.82'>итоговая прибыль или убыток перетекает в сч. 84.</text></svg>",
+      "diagramSvg": "<svg viewBox='0 0 720 192' width='100%' role='img' aria-label='Схема Т-счетов и реформации баланса 90/91 -> 99 -> 84' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='306' height='180' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='28' font-size='13' font-weight='700' fill='currentColor'>Механика Т-счетов (Дт | Кт)</text><rect x='18' y='40' width='136' height='130' rx='8' fill='#0052CC' fill-opacity='0.08' stroke='#0052CC'/><text x='86' y='58' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Активный (А)</text><line x1='86' y1='64' x2='86' y2='130' stroke='currentColor' stroke-opacity='0.3'/><text x='52' y='82' text-anchor='middle' font-size='11' font-weight='700' fill='#2E7D32'>Дт (+)</text><text x='52' y='99' text-anchor='middle' font-size='10' fill='currentColor'>Сн, Ск</text><text x='120' y='82' text-anchor='middle' font-size='11' font-weight='700' fill='#B91C1C'>Кт (−)</text><text x='120' y='99' text-anchor='middle' font-size='10' fill='currentColor'>Списание</text><text x='86' y='152' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>Ск = Сн + Дт − Кт</text><rect x='164' y='40' width='136' height='130' rx='8' fill='#D97706' fill-opacity='0.09' stroke='#D97706'/><text x='232' y='58' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Пассивный (П)</text><line x1='232' y1='64' x2='232' y2='130' stroke='currentColor' stroke-opacity='0.3'/><text x='198' y='82' text-anchor='middle' font-size='11' font-weight='700' fill='#B91C1C'>Дт (−)</text><text x='198' y='99' text-anchor='middle' font-size='9.2' fill='currentColor'>Погашение</text><text x='266' y='82' text-anchor='middle' font-size='11' font-weight='700' fill='#2E7D32'>Кт (+)</text><text x='266' y='99' text-anchor='middle' font-size='10' fill='currentColor'>Сн, Ск</text><text x='232' y='152' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>Ск = Сн + Кт − Дт</text><rect x='324' y='6' width='390' height='180' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='338' y='28' font-size='13' font-weight='700' fill='currentColor'>Цикл закрытия года (реформация 31.12)</text><rect x='338' y='44' width='112' height='46' rx='7' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='394' y='64' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>Сч. 90 Продажи</text><text x='394' y='80' text-anchor='middle' font-size='10' fill='currentColor'>Выр − С/с − НДС</text><rect x='338' y='100' width='112' height='46' rx='7' fill='#0052CC' fill-opacity='0.12' stroke='#0052CC'/><text x='394' y='120' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>Сч. 91 Прочие</text><text x='394' y='136' text-anchor='middle' font-size='10' fill='currentColor'>% и курсовые</text><path d='M454 67 L478 90 M454 123 L478 98' stroke='currentColor' stroke-width='2' fill='none'/><rect x='480' y='62' width='110' height='64' rx='8' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='535' y='83' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Сч. 99</text><text x='535' y='99' text-anchor='middle' font-size='10' fill='currentColor'>Приб./убытки</text><text x='535' y='115' text-anchor='middle' font-size='9' font-weight='600' fill='#EF4444'>− Налог (99/68)</text><path d='M592 94 L608 94' stroke='currentColor' stroke-width='2' fill='none'/><rect x='610' y='62' width='94' height='64' rx='8' fill='#2E7D32' fill-opacity='0.14' stroke='#2E7D32'/><text x='657' y='83' text-anchor='middle' font-size='12' font-weight='700' fill='currentColor'>Сч. 84</text><text x='657' y='99' text-anchor='middle' font-size='10' fill='currentColor'>НП/Убыток</text><text x='657' y='115' text-anchor='middle' font-size='9' fill='currentColor'>31.12 сальдо=0</text><text x='338' y='164' font-size='10.5' fill='currentColor' opacity='0.82'>На 01.01 сч. 90, 91 и 99 обнуляются;</text><text x='338' y='178' font-size='10.5' fill='currentColor' opacity='0.82'>итоговая прибыль или убыток перетекает в сч. 84.</text></svg>",
       "formulas": [
         {
           "name": "Активный Т-счет",
@@ -1213,7 +1213,7 @@ window.FINUCH_M2 = {
         },
         {
           "name": "НДС к уплате в бюджет",
-          "expr": "НДС_бюджет = Исходящий НДС (Кт 68) − Входящий НДС к вычету (Дт 68 ← Кт 19)",
+          "expr": "НДС к уплате в бюджет = Исходящий НДС (Кт 68) − Входящий НДС к вычету (Дт 68 ← Кт 19)",
           "note": "Равен 22% от добавленной стоимости (наценки) компании."
         }
       ],
@@ -1291,8 +1291,8 @@ window.FINUCH_M2 = {
             "Разделите покупку (Дт 41 / Дт 19 Кт 60), продажу (Дт 62 Кт 90.1 и начисление НДС Дт 90.3 Кт 68) и вычет входного НДС (Дт 68 Кт 19)."
           ],
           "steps": [
-            "А1) Сч. 60 (пассивный): 27 000 = 30 000 + Об_Кт − 8 000 → Об_Кт = 27 000 + 8 000 − 30 000 = 5 000 руб.",
-            "А2) Сч. 10 (активный): 7 000 = 14 000 + Об_Дт − 11 000 → Об_Дт = 7 000 + 11 000 − 14 000 = 4 000 руб.",
+            "А1) Сч. 60 (пассивный): 27 000 = 30 000 + Оборот по Кт − 8 000. Отсюда оборот по Кт = 27 000 + 8 000 − 30 000 = 5 000 руб.",
+            "А2) Сч. 10 (активный): 7 000 = 14 000 + Оборот по Дт − 11 000. Отсюда оборот по Дт = 7 000 + 11 000 − 14 000 = 4 000 руб.",
             "Б1) Покупка (НДС 22% извлечь): без НДС = 5 310 / 1,22 = 4 352 руб., входящий НДС = 5 310 × 22/122 = 958 руб. (Дт 41 Кт 60 = 4 352; Дт 19 Кт 60 = 958).",
             "Б2) Продажа: без НДС = 6 637 / 1,22 = 5 440 руб., исходящий НДС = 1 197 руб. (Дт 62 Кт 90.1 = 6 637; Дт 90.3 Кт 68 = 1 197).",
             "Б3) Вычет НДС (Дт 68 Кт 19 = 958) и уплата в бюджет: 1 197 − 958 = 239 руб. (Дт 68 Кт 51 = 239)."
@@ -1331,12 +1331,12 @@ window.FINUCH_M2 = {
         },
         {
           "name": "Оценка центра инвестиций: ROI и Остаточная прибыль (RI)",
-          "expr": "ROI = Прибыль ЦО / Инвест. капитал;  RI = Прибыль ЦО − (К_треб × Инвест. капитал)",
+          "expr": "ROI = Прибыль центра / Вложенный капитал;  RI = Прибыль центра − (Требуемая ставка × Вложенный капитал)",
           "note": "RI устраняет конфликт целей ROI: проект с доходностью между WACC и текущим ROI повышает RI и выгоден компании."
         },
         {
           "name": "Полная себестоимость изделия",
-          "expr": "С/с_полн = С/с_произв + Управленческие (26) + Коммерческие (44)",
+          "expr": "Полная с/с = Производственная с/с + Управленческие (сч. 26) + Коммерческие (сч. 44)",
           "note": "В производственную с/с входят прямые МЗ, прямая ЗП + взносы 30%, ОПР за вычетом возвратных отходов."
         }
       ],
@@ -1441,7 +1441,7 @@ window.FINUCH_M2 = {
             "Примените единый стандарт курса (Факт − План): (+) означает неблагоприятный перерасход, (−) означает экономию.",
             "Вычислите ΔСтавки = Tф × (Rф − Rн) — эффект изменения часовой ставки на фактических часах.",
             "Вычислите ΔПроизв = Rн × (Tф − Tн) — перерасход или экономию рабочего времени по нормативной ставке.",
-            "Проверьте баланс: ΔСтавки + ΔПроизв должно строго равняться Факт_ФОТ − План_ФОТ."
+            "Проверьте баланс: сумма отклонений по ставке и производительности должна строго равняться разнице фактического и планового ФОТ."
           ],
           "steps": [
             "1) Плановые затраты = 200 × 600 = 120 000 руб.; Фактические = 220 × 580 = 127 600 руб.",
@@ -1460,37 +1460,37 @@ window.FINUCH_M2 = {
       "num": "6",
       "title": "CVP-анализ, точка безубыточности и современные методы костинга",
       "summary": "Маржинальная прибыль (MP), точка безубыточности в единицах и деньгах, целевая прибыль, запас прочности (%), оптимизация в условиях ограничивающего ресурса (узкого места), сравнение Абсорпшен vs Директ-костинга (влияние изменения остатков запасов на ОФР), ABC-костинг по драйверам операций, Таргет-костинг и Кайдзен-костинг.",
-      "diagramSvg": "<svg viewBox='0 0 680 184' width='100%' role='img' aria-label='График CVP безубыточности и разница Абсорпшен против Директ-костинга' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='328' height='172' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='26' font-size='13' font-weight='700' fill='currentColor'>График CVP и точка безубыточности</text><line x1='40' y1='150' x2='310' y2='150' stroke='currentColor' stroke-opacity='0.5'/><line x1='40' y1='150' x2='40' y2='38' stroke='currentColor' stroke-opacity='0.5'/><line x1='40' y1='106' x2='300' y2='106' stroke='#D97706' stroke-dasharray='4,3' stroke-width='1.5'/><text x='46' y='101' font-size='10.5' fill='#D97706' font-weight='700'>FC (постоянные)</text><line x1='40' y1='150' x2='295' y2='42' stroke='#2E7D32' stroke-width='2.4'/><text x='255' y='48' font-size='11' font-weight='700' fill='#2E7D32'>Выручка TR</text><line x1='40' y1='106' x2='295' y2='62' stroke='#B91C1C' stroke-width='2.2'/><text x='236' y='78' font-size='11' font-weight='700' fill='#B91C1C'>Затраты TC</text><circle cx='185' cy='89' r='4.5' fill='#0052CC'/><line x1='185' y1='89' x2='185' y2='150' stroke='#0052CC' stroke-dasharray='3,3'/><text x='154' y='165' text-anchor='middle' font-size='10.5' font-weight='700' fill='#0052CC'>Q_ТБ = FC / MPуд</text><text x='272' y='165' text-anchor='middle' font-size='10' fill='#2E7D32'>Запас прочн.</text><rect x='348' y='6' width='326' height='172' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='360' y='26' font-size='13' font-weight='700' fill='currentColor'>Абсорпшен vs Директ и Узкое место</text><rect x='360' y='38' width='302' height='62' rx='7' fill='#0052CC' fill-opacity='0.09' stroke='#0052CC'/><text x='368' y='56' font-size='10.5' font-weight='700' fill='currentColor'>OP_Abs − OP_Dir = ΔЗапасов × Пост_ОПР/шт.</text><text x='368' y='74' font-size='9' fill='currentColor'>• Производство &gt; Продаж → Абсорпшен ВЫШЕ</text><text x='368' y='90' font-size='9' fill='currentColor'>• Производство &lt; Продаж → Директ ВЫШЕ</text><rect x='360' y='110' width='302' height='56' rx='7' fill='#2E7D32' fill-opacity='0.10' stroke='#2E7D32'/><text x='372' y='128' font-size='11.5' font-weight='700' fill='#2E7D32'>Дефицит мощности (Bottleneck)</text><text x='372' y='145' font-size='10.5' fill='currentColor'>Ранжируем по MP на 1 час узкого места,</text><text x='372' y='159' font-size='10.5' fill='currentColor'>а НЕ по маржинальной прибыли на 1 шт.!</text></svg>",
+      "diagramSvg": "<svg viewBox='0 0 680 184' width='100%' role='img' aria-label='График CVP безубыточности и разница Абсорпшен против Директ-костинга' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='328' height='172' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='26' font-size='13' font-weight='700' fill='currentColor'>График CVP и точка безубыточности</text><line x1='40' y1='150' x2='310' y2='150' stroke='currentColor' stroke-opacity='0.5'/><line x1='40' y1='150' x2='40' y2='38' stroke='currentColor' stroke-opacity='0.5'/><line x1='40' y1='106' x2='300' y2='106' stroke='#D97706' stroke-dasharray='4,3' stroke-width='1.5'/><text x='46' y='101' font-size='10.5' fill='#D97706' font-weight='700'>Постоянные (FC)</text><line x1='40' y1='150' x2='295' y2='42' stroke='#2E7D32' stroke-width='2.4'/><text x='255' y='48' font-size='11' font-weight='700' fill='#2E7D32'>Выручка TR</text><line x1='40' y1='106' x2='295' y2='62' stroke='#B91C1C' stroke-width='2.2'/><text x='236' y='78' font-size='11' font-weight='700' fill='#B91C1C'>Затраты TC</text><circle cx='185' cy='89' r='4.5' fill='#0052CC'/><line x1='185' y1='89' x2='185' y2='150' stroke='#0052CC' stroke-dasharray='3,3'/><text x='150' y='165' text-anchor='middle' font-size='10' font-weight='700' fill='#0052CC'>ТБ = Пост. / Маржа</text><text x='272' y='165' text-anchor='middle' font-size='10' fill='#2E7D32'>Запас прочн.</text><rect x='348' y='6' width='326' height='172' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='360' y='26' font-size='13' font-weight='700' fill='currentColor'>Абсорпшен vs Директ и Узкое место</text><rect x='360' y='38' width='302' height='62' rx='7' fill='#0052CC' fill-opacity='0.09' stroke='#0052CC'/><text x='368' y='56' font-size='9' font-weight='700' fill='currentColor'>Абсорпшен − Директ = ΔЗапасов × Пост. ОПР/ед.</text><text x='368' y='74' font-size='9' fill='currentColor'>• Выпуск &gt; Продаж → Абсорпшен ВЫШЕ</text><text x='368' y='90' font-size='9' fill='currentColor'>• Выпуск &lt; Продаж → Директ ВЫШЕ</text><rect x='360' y='110' width='302' height='56' rx='7' fill='#2E7D32' fill-opacity='0.10' stroke='#2E7D32'/><text x='372' y='128' font-size='11.5' font-weight='700' fill='#2E7D32'>Дефицит мощности (узкое место)</text><text x='372' y='145' font-size='10.5' fill='currentColor'>Ранжируем по марже на 1 час узкого места,</text><text x='372' y='159' font-size='10.5' fill='currentColor'>а НЕ по маржинальной прибыли на 1 шт.!</text></svg>",
       "formulas": [
         {
           "name": "Маржинальная прибыль (MP)",
-          "expr": "MP = SR − VC;  MPуд = P − VCуд",
-          "note": "Показывает вклад продаж в покрытие постоянных затрат FC и формирование операционной прибыли OP."
+          "expr": "Общая маржа = Выручка − Переменные;  Маржа на ед. = Цена − Переменные на ед.",
+          "note": "Показывает вклад продаж в покрытие постоянных затрат и формирование операционной прибыли."
         },
         {
-          "name": "Точка безубыточности (ТБ / BEP)",
-          "expr": "Q_ТБ = FC / (P − VCуд);  SR_ТБ = Q_ТБ × P = FC / (MPуд / P)",
-          "note": "При дробном Q_ТБ для выхода «в плюс» количество единиц округляется вверх."
+          "name": "Точка безубыточности (ТБ)",
+          "expr": "ТБ (в шт.) = Постоянные затраты / Маржа на ед.;  Выручка в ТБ = ТБ (шт.) × Цена",
+          "note": "Если получилась дробь, для выхода «в плюс» количество единиц всегда округляют вверх."
         },
         {
           "name": "Объем для целевой прибыли",
-          "expr": "Q_цел = (FC + OP_цел) / (P − VCуд)",
-          "note": "Позволяет оценить достижимость плановой прибыли при заданных мощностях."
+          "expr": "Целевой объем = (Постоянные затраты + Целевая прибыль) / Маржа на ед.",
+          "note": "Позволяет оценить, хватит ли мощностей цеха для достижения плановой прибыли."
         },
         {
           "name": "Запас прочности (Margin of Safety)",
-          "expr": "ЗП_% = (Q_план − Q_ТБ) / Q_план × 100%;  ЗП_руб = (Q_план − Q_ТБ) × P",
-          "note": "На сколько % может упасть спрос до появления убытка."
+          "expr": "Запас прочности (%) = (План продаж − ТБ) / План продаж × 100%;  в рублях = (План − ТБ) × Цена",
+          "note": "Показывает, на сколько процентов могут упасть продажи до появления убытка."
         },
         {
-          "name": "Ограничивающий ресурс (Узкое место / Bottleneck)",
-          "expr": "MP_ресурса = (P − VCуд) / Расход_узкого_ресурса_на_ед.",
-          "note": "При дефиците маш.-часов или сырья приоритет отдается продукту с максимальной MP на единицу дефицитного ресурса."
+          "name": "Ограничивающий ресурс (Узкое место)",
+          "expr": "Маржа на ед. ресурса = (Цена − Переменные на ед.) / Расход дефицитного ресурса на 1 шт.",
+          "note": "При дефиците машино-часов или сырья приоритет отдается продукту с максимальной маржой на единицу узкого ресурса."
         },
         {
           "name": "Разница Абсорпшен vs Директ",
-          "expr": "OP_Abs − OP_Dir = ΔЗапасов × (Пост_ОПР / Q_произв)",
-          "note": "При росте запасов прибыль по Абсорпшен ВЫШЕ, при распродаже запасов — НИЖЕ, при ΔЗапасов=0 — равна."
+          "expr": "Прибыль (Абсорпшен) − Прибыль (Директ) = Изменение запасов × (Постоянные ОПР / Выпуск)",
+          "note": "При росте запасов прибыль по Абсорпшен выше, при распродаже запасов — ниже, если запасы не менялись — одинакова."
         },
         {
           "name": "Таргет-костинг",
@@ -1506,15 +1506,15 @@ window.FINUCH_M2 = {
           "method": [
             "Соберите все месячные постоянные расходы (FC), независимые от числа проданных чашек.",
             "Переведите все переменные компоненты в цену за 1 чашку (включая перевод граммов в кг) и найдите VCуд и MPуд = P − VCуд.",
-            "Разделите FC на MPуд — получите Q_ТБ (для целых чашек округлите вверх).",
-            "Для целевой прибыли прибавьте OP_цел к FC в числителе и снова разделите на MPуд."
+            "Разделите постоянные расходы на маржу с одной чашки — получите точку безубыточности (для целых чашек округлите вверх).",
+            "Для целевой прибыли прибавьте желаемую прибыль к постоянным расходам и снова разделите на маржу с одной чашки."
           ],
           "steps": [
-            "1) FC = 120 000 + 100 000 + 15 000 + 15 000 + 10 000 + 15 000 = 275 000 руб./мес.",
-            "2) VCуд = (15/1000 × 2 000) + 15 + 10 + 40 = 30 + 15 + 10 + 40 = 95 руб./чашка.",
-            "3) MPуд = 300 − 95 = 205 руб./чашка.",
-            "4) Q_ТБ = 275 000 / 205 = 1 341,46 → 1 342 чашки; SR_ТБ = 1 341,46 × 300 = 402 439 руб. (или 402 600 руб. за 1 342 чашки).",
-            "5) Для прибыли 150 000: Q_цел = (275 000 + 150 000) / 205 = 2 073,17 → 2 074 чашки."
+            "1) Постоянные расходы в месяц: 120 000 + 100 000 + 15 000 + 15 000 + 10 000 + 15 000 = 275 000 руб.",
+            "2) Переменные на 1 чашку: зерно (15 / 1 000 × 2 000 = 30) + молоко 15 + сироп 10 + стакан 40 = 95 руб.",
+            "3) Маржинальная прибыль с 1 чашки: 300 − 95 = 205 руб.",
+            "4) Точка безубыточности: 275 000 / 205 = 1 341,46 — округляем вверх до 1 342 чашек (выручка 402 439 руб., или 402 600 руб. за целые чашки).",
+            "5) Объем для прибыли 150 000 руб.: (275 000 + 150 000) / 205 = 2 073,17 — округляем вверх до 2 074 чашек."
           ],
           "answer": "ТБ = 1 342 чашки (402 439 руб.); для прибыли 150 тыс. руб. нужно продать 2 074 чашки.",
           "trap": "Внимательно переводите граммы в килограммы (15 г = 0,015 кг × 2 000 = 30 руб.) и не забывайте округлять штучный объем вверх."
@@ -1532,7 +1532,7 @@ window.FINUCH_M2 = {
             "1) ЗП с отчислениями = 30 000 × 1,30 = 39 000 руб.",
             "2) FC = 39 000 + 30 000 + 7 000 = 76 000 руб.",
             "3) MPуд = 80 − 55 = 25 руб./кг.",
-            "4) Q_ТБ = 76 000 / 25 = 3 040 кг; SR_ТБ = 3 040 × 80 = 243 200 руб."
+            "4) Точка безубыточности: 76 000 / 25 = 3 040 кг; выручка в точке безубыточности = 3 040 × 80 = 243 200 руб."
           ],
           "answer": "ТБ = 3 040 кг картофеля (выручка 243 200 руб.).",
           "trap": "Не забудьте начислить 30% страховых взносов на оклад продавца (30 000 → 39 000 руб.), иначе ТБ будет занижена."
@@ -1545,7 +1545,7 @@ window.FINUCH_M2 = {
             "В Абсорпшен-костинге включите в себестоимость стула и переменные, и постоянные производственные затраты (деленные на объем выпуска 1 000 шт.).",
             "В Директ-костинге включите в себестоимость только переменные производственные затраты, а постоянные ОПР спишите целиком на период.",
             "Помните: переменные непроизводственные расходы уменьшают маржу в Директе (и вычитаются до OP в Абсорпшен), но никогда не сидят в запасах.",
-            "Сверьте разницу прибылей по экспресс-формуле: ΔЗапасов × Пост_ОПР/шт."
+            "Сверьте разницу прибылей по экспресс-формуле: изменение запасов × постоянные ОПР на 1 штуку."
           ],
           "steps": [
             "Выручка = 800 × 5 000 = 4 000 000 руб.",
@@ -1585,8 +1585,8 @@ window.FINUCH_M2 = {
           "steps": [
             "1) Проверяем мощность: на полный спрос нужно 800 + 600 = 1 400 м-ч., а доступно лишь 1 000 м-ч. (дефицит 400 м-ч.).",
             "2) MP на 1 машино-час: Товар А = 1 200 / 4 = 300 руб./м-ч.; Товар Б = 900 / 2 = 450 руб./м-ч. (приоритет у Б!).",
-            "3) Загружаем Б до предела спроса: 300 шт. × 2 м-ч. = 600 м-ч. (MP_Б = 300 × 900 = 270 000 руб.).",
-            "4) Остаток ресурса = 1 000 − 600 = 400 м-ч. → пускаем на А: 400 / 4 = 100 шт. (MP_А = 100 × 1 200 = 120 000 руб.).",
+            "3) Загружаем товар Б до предела спроса: 300 шт. × 2 м-ч. = 600 м-ч. (маржа по товару Б = 300 × 900 = 270 000 руб.).",
+            "4) Остаток ресурса = 1 000 − 600 = 400 м-ч. Направляем на товар А: 400 / 4 = 100 шт. (маржа по товару А = 100 × 1 200 = 120 000 руб.).",
             "5) Максимальная прибыль = (270 000 + 120 000) − 250 000 = 140 000 руб. (если бы выбрали А сначала: 200 шт. А + 100 шт. Б → MP = 330 000, OP = 80 000 руб., на 60 000 хуже!)."
           ],
           "answer": "Оптимальный план: 300 шт. Б + 100 шт. А; совокупная маржа = 390 000 руб., операционная прибыль = 140 000 руб.",
@@ -1599,22 +1599,22 @@ window.FINUCH_M2 = {
       "num": "7",
       "title": "Мастер-бюджет, гибкие бюджеты и анализ отклонений",
       "summary": "Последовательность операционных и финансовых бюджетов (Продажи → Производство → Закупки/Труд/ОПР → С/с → БДДС → Б-ОФР → Б-Баланс), график инкассации ДЗ, типы бюджетов (жесткий/гибкий, приростной/ZBB, скользящий), контроль с прямой и обратной связью, метод цепных подстановок (ΔQ, Δum, Δcm и Δlc по единому знаку «Факт − План»), отклонения планирования vs производственные и диагностика ложной экономии.",
-      "diagramSvg": "<svg viewBox='0 0 680 202' width='100%' role='img' aria-label='Каскад мастер-бюджета от продаж к БДДС, Б-ОФР и Б-Балансу' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='668' height='190' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='26' font-size='13' font-weight='700' fill='currentColor'>Каскад Мастер-бюджета (от продаж к финансовым бюджетам)</text><rect x='18' y='44' width='106' height='46' rx='7' fill='#0052CC' fill-opacity='0.14' stroke='#0052CC'/><text x='71' y='64' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>1. Продажи</text><text x='71' y='80' text-anchor='middle' font-size='10' fill='currentColor'>+ лаг ДЗ →</text><path d='M126 67 L146 67' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='148' y='44' width='120' height='46' rx='7' fill='#0052CC' fill-opacity='0.10' stroke='#0052CC'/><text x='208' y='64' text-anchor='middle' font-size='11.5' font-weight='700' fill='currentColor'>2. Производство</text><text x='208' y='80' text-anchor='middle' font-size='10' fill='currentColor'>Пр + Зк − Зн</text><path d='M270 67 L290 67' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='292' y='44' width='134' height='46' rx='7' fill='#0052CC' fill-opacity='0.10' stroke='#0052CC'/><text x='359' y='64' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>3. Ресурсы (МЗ/ФОТ)</text><text x='359' y='80' text-anchor='middle' font-size='10' fill='currentColor'>Закупки и ОПР</text><path d='M428 67 L448 67' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='450' y='38' width='106' height='36' rx='7' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='503' y='60' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>4а. БДДС (Кэш)</text><rect x='450' y='82' width='106' height='36' rx='7' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='503' y='104' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>4б. Б-ОФР</text><path d='M558 56 L580 74 M558 100 L580 82' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='582' y='52' width='80' height='54' rx='7' fill='#2E7D32' fill-opacity='0.16' stroke='#2E7D32'/><text x='622' y='76' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>5. Бюджет-</text><text x='622' y='92' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>ный Баланс</text><rect x='18' y='126' width='644' height='58' rx='7' fill='currentColor' fill-opacity='0.05' stroke='currentColor' stroke-opacity='0.18'/><text x='30' y='147' font-size='10.5' font-weight='700' fill='currentColor'>Контроль (Факт − План):  Гибкий бюджет = FC_план + VCуд × Qф  |  (+) перерасход, (−) экономия</text><text x='30' y='169' font-size='10.5' fill='currentColor' opacity='0.86'>Разложение отклонения:  Планирования (Пересм. − Исх.)  +  Операционное (Факт − Пересм.)</text></svg>",
+      "diagramSvg": "<svg viewBox='0 0 700 202' width='100%' role='img' aria-label='Каскад мастер-бюджета от продаж к БДДС, Б-ОФР и Б-Балансу' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='688' height='190' rx='10' fill='none' stroke='currentColor' stroke-opacity='0.22' stroke-width='1.5'/><text x='18' y='26' font-size='13' font-weight='700' fill='currentColor'>Каскад Мастер-бюджета (от продаж к финансовым бюджетам)</text><rect x='18' y='44' width='104' height='46' rx='7' fill='#0052CC' fill-opacity='0.14' stroke='#0052CC'/><text x='70' y='64' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>1. Продажи</text><text x='70' y='80' text-anchor='middle' font-size='10' fill='currentColor'>+ лаг ДЗ →</text><path d='M124 67 L142 67' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='144' y='44' width='120' height='46' rx='7' fill='#0052CC' fill-opacity='0.10' stroke='#0052CC'/><text x='204' y='64' text-anchor='middle' font-size='11' font-weight='700' fill='currentColor'>2. Производство</text><text x='204' y='80' text-anchor='middle' font-size='10' fill='currentColor'>Пр + Зк − Зн</text><path d='M266 67 L284 67' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='286' y='44' width='146' height='46' rx='7' fill='#0052CC' fill-opacity='0.10' stroke='#0052CC'/><text x='359' y='64' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>3. Ресурсы (МЗ/ФОТ)</text><text x='359' y='80' text-anchor='middle' font-size='10' fill='currentColor'>Закупки и ОПР</text><path d='M434 67 L452 67' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='454' y='38' width='110' height='36' rx='7' fill='#2E7D32' fill-opacity='0.12' stroke='#2E7D32'/><text x='509' y='60' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>4а. БДДС (Кэш)</text><rect x='454' y='82' width='110' height='36' rx='7' fill='#D97706' fill-opacity='0.14' stroke='#D97706'/><text x='509' y='104' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>4б. Б-ОФР</text><path d='M566 56 L588 74 M566 100 L588 82' stroke='currentColor' stroke-width='1.8' fill='none'/><rect x='590' y='52' width='90' height='54' rx='7' fill='#2E7D32' fill-opacity='0.16' stroke='#2E7D32'/><text x='635' y='76' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>5. Бюджет-</text><text x='635' y='92' text-anchor='middle' font-size='10.5' font-weight='700' fill='currentColor'>ный Баланс</text><rect x='18' y='126' width='662' height='58' rx='7' fill='currentColor' fill-opacity='0.05' stroke='currentColor' stroke-opacity='0.18'/><text x='30' y='147' font-size='9.5' font-weight='700' fill='currentColor'>Контроль (Факт − План): Гибкий = Постоянные + Перем. × Qф  |  (+) перерасход, (−) экономия</text><text x='30' y='169' font-size='10.5' fill='currentColor' opacity='0.86'>Разложение отклонения:  Планирования (Пересм. − Исх.)  +  Операционное (Факт − Пересм.)</text></svg>",
       "formulas": [
         {
           "name": "Бюджет производства",
-          "expr": "Производство = Продажи + Запас_ГП_конец − Запас_ГП_начало",
+          "expr": "Производство = Продажи + Запас ГП на конец − Запас ГП на начало",
           "note": "Запас на конец квартала обычно задается как % от продаж следующего квартала."
         },
         {
           "name": "Бюджет закупок материалов",
-          "expr": "Закупки = Потребность_пр-ва + Запас_мат_конец − Запас_мат_начало",
+          "expr": "Закупки = Потребность производства + Запас материалов на конец − Запас на начало",
           "note": "Считается сначала в натуральных единицах (кг/м), затем умножается на цену закупки."
         },
         {
           "name": "Гибкий бюджет",
-          "expr": "Затраты_гибк = FC_план + VCуд_план × Q_факт",
-          "note": "Сравнивать факт нужно с гибким бюджетом (на Q_факт), а не с жестким планом!"
+          "expr": "Гибкий бюджет = Плановые постоянные + Плановые переменные на ед. × Фактический объем",
+          "note": "Сравнивать фактические затраты нужно именно с гибким бюджетом (на фактический выпуск), а не с жестким планом."
         },
         {
           "name": "Цепные подстановки (Материалы: MC = Q × um × cm, Факт − План)",
@@ -1628,7 +1628,7 @@ window.FINUCH_M2 = {
         },
         {
           "name": "Отклонение планирования и производственное (Факт − План)",
-          "expr": "ΔПлан = Бюдж_пересм − Бюдж_исх;  ΔОпер = Факт − Бюдж_пересм",
+          "expr": "Отклонение планирования = Пересмотренный бюджет − Исходный;  Операционное = Факт − Пересмотренный",
           "note": "ΔПлан отражает внешние неконтролируемые сдвиги (рынок/инфляция), ΔОпер — реальную эффективность цеха. (+) — рост затрат (перерасход), (−) — экономия."
         }
       ],
@@ -1643,7 +1643,7 @@ window.FINUCH_M2 = {
             "Повторите ту же логику для 2-го и 3-го месяцев и сравните сумму кэша за квартал с выручкой ОФР."
           ],
           "steps": [
-            "Месяц 1: ДЗ_нач (500) + 67% × 985 (660) = 1 160 тыс. руб. (переходящая ДЗ = 325).",
+            "Месяц 1: начальная ДЗ (500) + 67% от выручки 985 (660) = 1 160 тыс. руб. (переходящая ДЗ = 325).",
             "Месяц 2: хвост 1-го мес. (325) + 67% × 1 341 (898,5) = 1 223,5 тыс. руб. (хвост 2-го = 442,5).",
             "Месяц 3: хвост 2-го мес. (442,5) + 67% × 1 262,5 (845,9) = 1 288,4 тыс. руб. (остаток ДЗ на конец кв. = 416,6)."
           ],
@@ -1661,12 +1661,12 @@ window.FINUCH_M2 = {
             "Шаг 4: Найдите конечный запас каждого материала (20% от ПОТРЕБНОСТИ ПРОИЗВОДСТВА следующего квартала) и рассчитайте Закупки = Потребность + ЗПк − ЗПн."
           ],
           "steps": [
-            "1) Бюджет продаж (млн руб.): Q1=50, Q2=75, Q3=60, Q4=90 → Итого 275 млн руб. (55 000 ед.).",
-            "2) Запас ГП на конец [Q1..Q4]: [1 500, 1 200, 1 800, 0]. Производство = Продажи + Зап_к − Зап_н: Q1 = 10 000+1 500−1 000 = 10 500; Q2 = 15 000+1 200−1 500 = 14 700; Q3 = 12 000+1 800−1 200 = 12 600; Q4 = 18 000+0−1 800 = 16 200.",
-            "3) Потребность А (×2 кг): [21 000, 29 400, 25 200, 32 400]. Конец А (20% след. кв.): [5 880, 5 040, 6 480, 0]. Закупки А: [21 880, 28 560, 26 640, 25 920] кг.",
-            "4) Потребность Б (×3 кг): [31 500, 44 100, 37 800, 48 600]. Конец Б (20% след. кв.): [8 820, 7 560, 9 720, 0]. Закупки Б: [33 320, 42 840, 39 960, 38 880] кг."
+            "1) Бюджет продаж: 1 кв. — 50 млн, 2 кв. — 75 млн, 3 кв. — 60 млн, 4 кв. — 90 млн. Всего за год 275 млн руб. (55 000 шт.).",
+            "2) Запас готовой продукции на конец квартала: 1 кв. — 1 500, 2 кв. — 1 200, 3 кв. — 1 800, 4 кв. — 0. По формуле (Продажи + Запас на конец − Запас на начало) производство составит: 1 кв. — 10 500, 2 кв. — 14 700, 3 кв. — 12 600, 4 кв. — 16 200 шт.",
+            "3) Потребность в материале А (по 2 кг): 21 000, 29 400, 25 200 и 32 400 кг. Запасы на конец (20% следующего кв.): 5 880, 5 040, 6 480 и 0 кг. Закупки А по кварталам: 21 880, 28 560, 26 640 и 25 920 кг.",
+            "4) Потребность в материале Б (по 3 кг): 31 500, 44 100, 37 800 и 48 600 кг. Запасы на конец: 8 820, 7 560, 9 720 и 0 кг. Закупки Б по кварталам: 33 320, 42 840, 39 960 и 38 880 кг."
           ],
-          "answer": "Производство: [10 500, 14 700, 12 600, 16 200] шт. Закупки А: [21 880, 28 560, 26 640, 25 920] кг. Закупки Б: [33 320, 42 840, 39 960, 38 880] кг.",
+          "answer": "Производство по кварталам: 10 500; 14 700; 12 600 и 16 200 шт. Закупки А: 21 880; 28 560; 26 640 и 25 920 кг. Закупки Б: 33 320; 42 840; 39 960 и 38 880 кг.",
           "trap": "Норматив запасов материалов (20%) считается от потребности ПРОИЗВОДСТВА следующего квартала, а не от его продаж!"
         },
         {
@@ -1679,7 +1679,7 @@ window.FINUCH_M2 = {
             "Переменные затраты (VC) пропорционально масштабируйте на фактический индекс объема (× 1,20) и сложите с FC."
           ],
           "steps": [
-            "1) Разделяем жесткий бюджет: FC = 30% × 1 000 000 = 300 000 руб.; VC_план = 700 000 руб.",
+            "1) Разделяем жесткий бюджет: постоянные затраты = 30% × 1 000 000 = 300 000 руб., плановые переменные = 700 000 руб.",
             "2) При росте объема на +20% постоянные не меняются (300 000), а переменные растут на 20%: 700 000 × 1,20 = 840 000 руб.",
             "3) Гибкий бюджет = 300 000 + 840 000 = 1 140 000 руб."
           ],
@@ -1762,7 +1762,7 @@ window.FINUCH_M2 = {
     [
       "t3",
       "Какова формула связи нераспределенной прибыли в Отчете об изменениях капитала (ОИК)?",
-      "НП_конец = НП_начало + Чистая прибыль − Дивиденды − Отчисления в резервный капитал.",
+      "Нераспределенная прибыль на конец = Начальный остаток + Чистая прибыль − Дивиденды − Отчисления в резервный капитал.",
       "ОИК"
     ],
     [
@@ -2115,7 +2115,7 @@ window.FINUCH_M2 = {
     ],
     [
       "t5",
-      "Почему в стандарт-костинге отклонение по цене умножают на Q_факт, а по количеству — на P_норм?",
+      "Почему в стандарт-костинге отклонение по цене умножают на фактический объем, а по количеству — на нормативную цену?",
       "Чтобы изолировать факторы: цена изменилась на всем фактически купленном объеме Qф, а перерасход/экономия материала оценивается по базовой плановой цене Pн без смешения с ценовым шоком.",
       "Отклонения"
     ],
@@ -2170,19 +2170,19 @@ window.FINUCH_M2 = {
     [
       "t6",
       "Запишите формулы точки безубыточности в натуральном и денежном выражении.",
-      "Q_ТБ = FC / (P − VCуд); SR_ТБ = Q_ТБ × P = FC / Доля_маржинальной_прибыли.",
+      "В штуках: Постоянные затраты / (Цена − Переменные на ед.). В деньгах: ТБ в штуках × Цена, или Постоянные затраты / Доля маржинальной прибыли в выручке.",
       "CVP"
     ],
     [
       "t6",
       "Как найти объем продаж для получения целевой операционной прибыли OP?",
-      "Q_цел = (FC + OP_цел) / (P − VCуд).",
+      "Целевой объем = (Постоянные затраты + Целевая прибыль) / (Цена − Переменные на ед.).",
       "CVP"
     ],
     [
       "t6",
       "Что такое запас прочности (маржа безопасности) и как он считается?",
-      "Запас прочности = (Q_факт/план − Q_ТБ) / Q_план × 100%. Показывает, на сколько процентов выручка может упасть до зоны убытков.",
+      "Запас прочности = (Плановый объем − Точка безубыточности) / Плановый объем × 100%. Показывает, на сколько процентов выручка может упасть до зоны убытков.",
       "CVP"
     ],
     [
@@ -2236,7 +2236,7 @@ window.FINUCH_M2 = {
     [
       "t6",
       "Как рассчитывается цена безубыточности при заданном объеме Q и затратах FC, VCуд?",
-      "P_ТБ = VCуд + FC / Q.",
+      "Цена безубыточности = Переменные затраты на единицу + Постоянные затраты / Объем продаж.",
       "CVP"
     ],
     [
@@ -2308,7 +2308,7 @@ window.FINUCH_M2 = {
     [
       "t7",
       "Запишите формулу влияния удельной материалоемкости (Δum) в модели MC = Q × um × cm.",
-      "ΔMC(Δum) = Q_факт × (um_факт − um_план) × cm_план. При порядке (Факт − План): (+) означает перерасход материала, (−) — экономию.",
+      "Отклонение по норме расхода = Фактический выпуск × (Фактическая норма − Плановая норма) × Плановая цена. При порядке (Факт − План): (+) означает перерасход материала, (−) — экономию.",
       "Формула"
     ],
     [
@@ -2658,7 +2658,7 @@ window.FINUCH_M2 = {
         "text": "ООО «ПромПрибор», данные на 31.12.2026 (тыс. руб., ФСБУ 4/2023): Касса 16, Готовая продукция и товары 42, Производственное оборудование 195, Накопленная амортизация ОС 60, ДЗ покупателей 128, Задолженность подотчетных лиц 17, Поставщики 132, Персонал по оплате труда 74, Проценты к получению 18, РБП (краткосрочные) 14, Здание цеха 140, Долгосрочный кредит 185, Сырье и материалы 84, Уставный капитал 150, Расчетный счет 79, Резерв по сомнительным долгам 25, НП прошлых лет 25, Выручка 460, Доходы от участия в других организациях 14, Себестоимость продаж 290, Коммерческие расходы 38, Управленческие расходы 54, Здание административного корпуса 85, Текущий налог на прибыль 20 (ставка 25%), Штрафы полученные 12, Расходы от списания ОС 22, Добавочный капитал 63, Доходы будущих периодов 18, Доход от реализации прочих активов 10, Расходы на оценочные резервы 14, Задолженность по налогам 71, Долгосрочные фин. вложения 58, Проценты к уплате 16, Резерв под обесценение фин. вложений 13. Дивиденды 18, РК = 10% ЧП.",
         "method": [
           "Отделите статьи ОФР от статей Баланса и рассчитайте ОФР сверху вниз до Чистой прибыли (ставка налога 25%).",
-          "Перенесите ЧП в раздел III Баланса: отчислите 10% в Резервный капитал и найдите НП_к = НП_н + ЧП − Дивиденды − Отчисления в РК.",
+          "Перенесите чистую прибыль в раздел III Баланса: отчислите 10% в резервный капитал и найдите нераспределенную прибыль на конец = Начальная НП + ЧП − Дивиденды − Отчисления в РК.",
           "Сформируйте Актив в нетто-оценке: вычтите амортизацию и резервы (02 из ОС, 63 из ДЗ, 59 из ФВ) прямо в разделах I–II.",
           "Разнесите Пассивы (III Капитал, IV Долгосрочный кредит, V КЗ + ДБП) и проверьте равенство валюты баланса 760 = 760."
         ],
@@ -2684,7 +2684,7 @@ window.FINUCH_M2 = {
         "part": "Ч.1 Финучет",
         "title": "Матрица влияния 3 ошибок (П / С / Н) — ООО «Лаборатория Света»",
         "maxPts": 6,
-        "text": "ООО «Лаборатория Света» (декабрь 2026 г.). Определите влияние ошибок на {Доходы, Расходы, Прибыль, Активы, Обязательства, Капитал} как П (завышено), С (занижено), Н (не влияет):\nОшибка 1: не начислена амортизация производственного оборудования за декабрь (продукция продана в декабре).\nОшибка 2: не начислены проценты за декабрь по банковскому кредиту (выплата процентов в январе).\nОшибка 3: не отражена выручка и дебиторская задолженность за оказанные в декабре проектные услуги (оплата в январе).",
+        "text": "ООО «Лаборатория Света» (декабрь 2026 г.). Определите влияние ошибок на Доходы, Расходы, Прибыль, Активы, Обязательства и Капитал как П (завышено), С (занижено) или Н (не влияет):\nОшибка 1: не начислена амортизация производственного оборудования за декабрь (продукция продана в декабре).\nОшибка 2: не начислены проценты за декабрь по банковскому кредиту (выплата процентов в январе).\nОшибка 3: не отражена выручка и дебиторская задолженность за оказанные в декабре проектные услуги (оплата в январе).",
         "method": [
           "Для каждой ошибки выпишите пропущенную проводку.",
           "Определите влияние на ОФР (Доходы, Расходы → Прибыль) и проверьте совпадение знака Капитала и Прибыли.",
@@ -2752,32 +2752,32 @@ window.FINUCH_M2 = {
       {
         "num": 9,
         "part": "Ч.2 Упручет",
-        "title": "CVP-анализ и целевая прибыль (ООО «УралСплав»: −15% стали, +25% труда)",
+        "title": "Точка безубыточности и целевая прибыль (ООО «УралСплав»: −15% стали, +25% труда)",
         "maxPts": 6,
-        "text": "ООО «УралСплав» выпускает промышленные клапаны. На 1 клапан: 10 кг стали × 140 руб., ЗП рабочих 500 руб., электроэнергия 70 руб., переменный сбыт 30 руб. Постоянные затраты в месяц: амортизация цеха 85 000 + прочие 25 000. Целевая прибыль = 160 000 руб., цена = 2 850 руб. 1) База: ТБ и Q_цел; 2) После снижения расхода стали на 15% и роста производительности труда на 25%.",
+        "text": "ООО «УралСплав» выпускает промышленные клапаны и продает их по 2 850 руб. за штуку. Переменные затраты на один клапан: 10 кг стали по 140 руб./кг, зарплата рабочих — 500 руб., электроэнергия — 70 руб., переменный сбыт — 30 руб. Постоянные расходы в месяц: амортизация цеха — 85 000 руб. и прочие расходы — 25 000 руб. Целевая прибыль — 160 000 руб. Найдите: 1) базовую точку безубыточности и объем продаж для целевой прибыли; 2) как изменятся эти показатели после снижения расхода стали на 15% и роста производительности труда на 25%.",
         "method": [
-          "Посчитайте базовые VCуд, FC (110 000) и MPуд = P − VCуд.",
-          "Найдите базовые Q_ТБ и Q_цел = (FC + OP_цел) / MPуд с округлением вверх.",
-          "Во 2-й части умножьте расход стали на 0,85, а удельную ЗП РАЗДЕЛИТЕ на 1,25 (рост производительности снижает трудоемкость как 1 / 1,25).",
-          "Пересчитайте новые VCуд, MPуд, ТБ и Q_цел."
+          "Посчитайте базовые переменные затраты на 1 клапан, постоянные расходы за месяц (110 000 руб.) и маржинальную прибыль с одной штуки (Цена − Переменные).",
+          "Найдите базовую точку безубыточности и объем для целевой прибыли = (Постоянные + Целевая прибыль) / Маржа на 1 шт., округляя вверх.",
+          "Во 2-й части умножьте расход стали на 0,85, а зарплату рабочих на единицу РАЗДЕЛИТЕ на 1,25 (рост производительности снижает трудоемкость как 1 / 1,25).",
+          "Пересчитайте новые переменные затраты, маржу на штуку, точку безубыточности и целевой объем."
         ],
-        "rubric": "3 б. — базовые ТБ и Q_цел; 3 б. — новые VCуд (деление на 1,25) и новые ТБ, Q_цел.",
-        "answer": "1) База: VC = 1 400 + 500 + 70 + 30 = 2 000, MP = 850, ТБ = 110 000 / 850 = 129,41 → 130 шт., Q_цел = 270 000 / 850 = 317,65 → 318 шт.\n2) После модернизации: сталь 8,5×140 = 1 190; ЗП = 500 / 1,25 = 400 → VC = 1 690, MP = 1 160 → Новая ТБ = 110 000 / 1 160 = 94,83 → 95 шт. (−35), Q_цел = 270 000 / 1 160 = 232,76 → 233 шт. (−85)."
+        "rubric": "3 б. — базовые точка безубыточности и целевой объем; 3 б. — новые переменные (с делением зарплаты на 1,25) и обновленные показатели.",
+        "answer": "1) Базовый вариант: постоянные расходы = 110 000 руб.; переменные на 1 клапан = 1 400 + 500 + 70 + 30 = 2 000 руб.; маржа с 1 шт. = 2 850 − 2 000 = 850 руб. Точка безубыточности = 110 000 / 850 = 129,41 (округляем вверх — 130 шт.). Объем для прибыли 160 тыс. = (110 000 + 160 000) / 850 = 317,65 (318 шт.).\n2) После модернизации: сталь 8,5 × 140 = 1 190 руб.; зарплата = 500 / 1,25 = 400 руб. Новые переменные = 1 690 руб., маржа = 1 160 руб./шт. Новая точка безубыточности = 110 000 / 1 160 = 94,83 (95 шт., меньше на 35 шт.). Новый целевой объем = 270 000 / 1 160 = 232,76 (233 шт., меньше на 85 шт.)."
       },
       {
         "num": 10,
         "part": "Ч.2 Упручет",
-        "title": "Операционные бюджеты и прогнозная валовая прибыль (ООО «ТехноКонтур», Q1–Q4)",
+        "title": "Операционные бюджеты и прогнозная валовая прибыль (ООО «ТехноКонтур», 1–4 кв.)",
         "maxPts": 15,
-        "text": "ООО «ТехноКонтур» планирует на 2027 г. продажи модульных электрощитов [6 000, 8 000, 10 000, 12 000] шт. по цене 5 000 руб. Запас ГП на конец квартала = 20% продаж следующего квартала (нач. Q1 = 800 шт., кон. Q4 = 0). Нормы расхода на 1 щит: 3 кг материала A (по 300 руб./кг) и 5 кг материала B (по 280 руб./кг); прямой труд и ОПР = 1 200 руб./шт. Начальные запасы на Q1: A = 4 000 кг, B = 6 000 кг; запас материалов на конец квартала = 20% потребности следующего квартала (кон. Q4 = 0).",
+        "text": "ООО «ТехноКонтур» планирует продавать модульные электрощиты по цене 5 000 руб. за штуку. План продаж на 2027 год по кварталам: 1 кв. — 6 000 шт., 2 кв. — 8 000 шт., 3 кв. — 10 000 шт., 4 кв. — 12 000 шт. Запас готовой продукции на конец каждого квартала равен 20% от продаж следующего квартала (начальный запас на 1 кв. — 800 шт., на конец 4 кв. — 0). На 1 щит требуется 3 кг материала A (по 300 руб./кг) и 5 кг материала B (по 280 руб./кг); прямой труд и ОПР — 1 200 руб./шт. Начальные запасы на 1 кв.: A — 4 000 кг, B — 6 000 кг; запас материалов на конец квартала — 20% потребности следующего квартала (на конец 4 кв. — 0).",
         "method": [
           "1) Составьте бюджет продаж по кварталам (шт. × 5 000 руб.) и просуммируйте за год.",
-          "2) Посчитайте конечные запасы ГП (20% от продаж следующего квартала) и Производство = Продажи + Зк − Зн.",
-          "3) Умножьте производство на 3 кг (A) и 5 кг (B) — это потребность цеха; найдите закупки A и B.",
-          "4) Рассчитайте нормативную с/с 1 щита (3×300 + 5×280 + 1 200 = 3 500 руб.) и прогнозную валовую прибыль за год."
+          "2) Посчитайте конечные запасы готовой продукции (20% от продаж следующего квартала) и выпуск = Продажи + Запас на конец − Запас на начало.",
+          "3) Умножьте производство на 3 кг (A) и 5 кг (B) — это потребность цеха; найдите закупки материалов A и B по кварталам.",
+          "4) Рассчитайте нормативную себестоимость 1 щита (3×300 + 5×280 + 1 200 = 3 500 руб.) и прогнозную валовую прибыль за год."
         ],
         "rubric": "3 б. — бюджет продаж; 4 б. — производственный бюджет; 6 б. — закупки A и B; 2 б. — прогнозная валовая прибыль.",
-        "answer": "1) Продажи (млн): 30, 40, 50, 60 → 180 млн руб. (36 000 шт.).\n2) Производство: [6 800, 8 400, 10 400, 9 600] → 35 200 шт.\n3) Закупки A (3 кг): [21 440, 26 400, 30 720, 23 040] кг. Закупки B (5 кг): [36 400, 44 000, 51 200, 38 400] кг.\n4) Нормативная с/с 1 щита = 3 500 руб., с/с продаж = 36 000 × 3 500 = 126 млн → Прогнозная валовая прибыль = 180 − 126 = 54 млн руб."
+        "answer": "1) Выручка по кварталам: 30, 40, 50 и 60 млн руб. — всего 180 млн руб. (36 000 шт.).\n2) Производство по кварталам: 6 800; 8 400; 10 400 и 9 600 шт. — итого 35 200 шт.\n3) Закупки материала A: 21 440; 26 400; 30 720 и 23 040 кг. Закупки материала B: 36 400; 44 000; 51 200 и 38 400 кг.\n4) Нормативная себестоимость 1 щита = 3 500 руб., себестоимость продаж = 36 000 × 3 500 = 126 млн руб. Прогнозная валовая прибыль = 180 − 126 = 54 млн руб."
       }
     ]
   },
