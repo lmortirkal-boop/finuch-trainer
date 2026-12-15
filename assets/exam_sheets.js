@@ -122,7 +122,7 @@
       s3: { company: 'ООО «НордВуд»', asset: 'станок с ЧПУ для основного мебельного цеха', dtExp: ['20', '25'], dtHint: '20', dateIn: '15 марта 2022', dateRev: '15 марта 2023', ps: 3600000, ls1: 300000, spi1: 10, yrs: 1, spi2: 6, ls2: 150000, q1: 'апрель 2022', q2: '31.12.2023', q3: '01.07.2024', mDec: 9, mJul: 15, methExp: 'vol', methWhy: 'Износ станка зависит от выработки (машино-часов), лучше пропорционально объему.' },
       s4: { company: 'ООО «МебельСнаб»', item: 'комплектов фурнитуры', batches: [['01.05 (остаток)', 100, 2000], ['10.05 (закупка)', 200, 2300], ['21.05 (закупка)', 100, 2400]], sold: 280, revGross: 1220000, comm: 90000, adm: 60000 },
       s5: [
-        { desc: 'Поступили материалы от поставщика на сумму 244 000 руб. (в т.ч. НДС 22% — 44 000 руб.). Укажите проводку на стоимость материалов БЕЗ НДС.', dt: ['10'], kt: ['60'], sum: 200000, why: 'Очищаем от НДС: 244 000 ÷ 1,22 = 200 000 руб. Приход материалов: Дт 10 Кт 60.' },
+        { desc: 'Поступили материалы от поставщика на сумму 244 000 руб. (в т.ч. НДС 22%). Укажите проводку на стоимость материалов БЕЗ НДС.', dt: ['10'], kt: ['60'], sum: 200000, why: 'Очищаем от НДС: 244 000 ÷ 1,22 = 200 000 руб. Приход материалов: Дт 10 Кт 60.' },
         { desc: 'Выделен входящий НДС 22% по поступившим материалам (из операции 1).', dt: ['19'], kt: ['60'], sum: 44000, why: 'НДС = 244 000 − 200 000 = 44 000 руб. Входящий НДС: Дт 19 Кт 60.' },
         { desc: 'Начислена аренда офиса за месяц на 122 000 руб. (в т.ч. НДС 22%). Укажите проводку на расход БЕЗ НДС.', dt: ['26'], kt: ['60', '76'], sum: 100000, why: '122 000 ÷ 1,22 = 100 000 руб. Аренда офиса — общехозяйственные расходы: Дт 26 Кт 60.' }
       ],
@@ -477,19 +477,22 @@
           explain: 'Слева складываем Внеоборотные активы (I) и Оборотные активы (II). Справа — Капитал (III), Долгосрочные (IV) и Краткосрочные обязательства (V). Внизу проверяем равенство Баланса.',
           hint: 'Итого I = ' + d2.os + ' + ' + d2.lfi + ' = ' + tot1 + '\nИтого II = ' + d2.inv + ' + ' + d2.ar + ' + ' + d2.sfi + ' + ' + d2.cash + ' = ' + tot2 + '\nБАЛАНС АКТИВ = ' + totA + '\nИтого III = ' + d2.uk + ' + ' + d2.dk + ' + ' + rkEnd + ' + ' + reEnd + ' = ' + tot3 + '\nИтого IV = ' + d2.ltLoan + ' + ' + d2.ono + ' = ' + tot4 + '; Итого V = ' + tot5 + '\nБАЛАНС ПАССИВ = ' + totP,
           keys: ['b_os', 'b_lfi', 'b_t1', 'b_inv', 'b_ar', 'b_sfi', 'b_cash', 'b_t2', 'b_totA', 'b_uk', 'b_dk', 'b_t3', 'b_t4', 'b_t5', 'b_totP'],
-          render: function (ci, ans) {
+          render: function (ci, ans, isExam) {
             var aV = parseNum(ans.b_totA), pV = parseNum(ans.b_totP);
-            var balMsg = !isNaN(aV) && !isNaN(pV)
+            var balMsg = !isExam && !isNaN(aV) && !isNaN(pV)
               ? (Math.abs(aV - pV) < 0.01 ? '<div class="exm-bal-check is-eq"><span>Баланс сошелся!</span><span>Актив ' + fmt(aV) + ' = Пассив ' + fmt(pV) + '</span></div>'
                 : '<div class="exm-bal-check is-neq"><span>Баланс не сходится на ' + fmt(Math.abs(aV - pV)) + '</span><span>Актив ' + fmt(aV) + ' ≠ Пассив ' + fmt(pV) + '</span></div>')
               : '';
+            var rkReCell = isExam
+              ? ((ans.b_rk || '—') + ' / ' + (ans.b_re || '—'))
+              : (fmt(rkEnd) + ' / ' + fmt(reEnd));
             return (
               '<div class="exm-sol-label">Бухгалтерский баланс на 31.12.2026 (тыс. руб.):</div>' +
               '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">АКТИВ</th><th style="width:125px">На 31.12</th><th class="ta-l">ПАССИВ</th><th style="width:125px">На 31.12</th></tr></thead><tbody>' +
                 '<tr class="is-sec"><td colspan="2">I. Внеоборотные активы</td><td colspan="2">III. Капитал и резервы</td></tr>' +
                 '<tr><td class="ta-l">Основные средства</td><td>' + ci('b_os', 'тыс.') + '</td><td class="ta-l">Уставный капитал</td><td>' + ci('b_uk', 'тыс.') + '</td></tr>' +
                 '<tr><td class="ta-l">Долгосрочные фин. вложения</td><td>' + ci('b_lfi', 'тыс.') + '</td><td class="ta-l">Добавочный капитал</td><td>' + ci('b_dk', 'тыс.') + '</td></tr>' +
-                '<tr class="is-total"><td class="ta-l">Итого по разделу I</td><td>' + ci('b_t1', 'тыс.') + '</td><td class="ta-l">Резервный капитал / НП (из шага 2)</td><td class="ta-r">' + fmt(rkEnd) + ' / ' + fmt(reEnd) + '</td></tr>' +
+                '<tr class="is-total"><td class="ta-l">Итого по разделу I</td><td>' + ci('b_t1', 'тыс.') + '</td><td class="ta-l">Резервный капитал / НП (из расчета выше)</td><td class="ta-r">' + esc(rkReCell) + '</td></tr>' +
                 '<tr class="is-sec"><td colspan="2">II. Оборотные активы</td><td colspan="2">Итог III и Обязательства</td></tr>' +
                 '<tr><td class="ta-l">Запасы</td><td>' + ci('b_inv', 'тыс.') + '</td><td class="ta-l"><b>Итого по разделу III</b></td><td>' + ci('b_t3', 'тыс.') + '</td></tr>' +
                 '<tr><td class="ta-l">Дебиторская задолженность</td><td>' + ci('b_ar', 'тыс.') + '</td><td class="ta-l"><b>IV. Долгосрочные обязательства</b></td><td>' + ci('b_t4', 'тыс.') + '</td></tr>' +
@@ -1103,19 +1106,25 @@
             hint: ps.map(function (pr) { return pr.name + ' (1 шт.): ' + pr.cm1 + ' + ' + pr.cm2 + ' + ' + pr.cw + ' + ' + pr.ce + ' + ' + pr.copr + ' = ' + fmt(pr.cTot); }).join('\n') +
                   '\nС/с продаж = ' + ps.map(function (pr) { return pr.sales + '×' + pr.cTot; }).join(' + ') + ' = ' + fmt(totCogs) + '\nВаловая прибыль = ' + fmt(totRev) + ' − ' + fmt(totCogs) + ' = ' + fmt(totGp) + ' руб.',
             keys: ['cu1', 'cu2', 'cu3', 'gp_cogs', 'gp_val'],
-            render: function (ci) {
+            render: function (ci, ans, isExam) {
+              var revDisp = isExam
+                ? (ans.sp_tot ? esc(ans.sp_tot) : '— (из Табл. 1)')
+                : ('<b>' + fmt(totRev) + '</b>');
+              var breakdownRows = isExam
+                ? ''
+                : ('<tr><td class="ta-l">' + esc(d10.mat1) + '</td><td class="ta-r">' + fmt(ps[0].cm1) + '</td><td class="ta-r">' + fmt(ps[1].cm1) + '</td><td class="ta-r">' + fmt(ps[2].cm1) + '</td></tr>' +
+                   '<tr><td class="ta-l">' + esc(d10.mat2) + '</td><td class="ta-r">' + fmt(ps[0].cm2) + '</td><td class="ta-r">' + fmt(ps[1].cm2) + '</td><td class="ta-r">' + fmt(ps[2].cm2) + '</td></tr>' +
+                   '<tr><td class="ta-l">' + esc(d10.wLbl) + ' + ' + esc(d10.eLbl) + '</td><td class="ta-r">' + fmt(ps[0].cw + ps[0].ce) + '</td><td class="ta-r">' + fmt(ps[1].cw + ps[1].ce) + '</td><td class="ta-r">' + fmt(ps[2].cw + ps[2].ce) + '</td></tr>' +
+                   '<tr><td class="ta-l">ОПР (' + fmt(d10.oprR) + ' × н-ч)</td><td class="ta-r">' + fmt(ps[0].copr) + '</td><td class="ta-r">' + fmt(ps[1].copr) + '</td><td class="ta-r">' + fmt(ps[2].copr) + '</td></tr>');
               return (
                 '<div class="exm-sol-label">Таблица 5. Бюджет себестоимости проданной продукции:</div>' +
                 '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Статья затрат (на 1 шт.)</th><th>' + esc(ps[0].name) + ',<br>руб./шт.</th><th>' + esc(ps[1].name) + ',<br>руб./шт.</th><th>' + esc(ps[2].name) + ',<br>руб./шт.</th></tr></thead><tbody>' +
-                  '<tr><td class="ta-l">' + esc(d10.mat1) + '</td><td class="ta-r">' + fmt(ps[0].cm1) + '</td><td class="ta-r">' + fmt(ps[1].cm1) + '</td><td class="ta-r">' + fmt(ps[2].cm1) + '</td></tr>' +
-                  '<tr><td class="ta-l">' + esc(d10.mat2) + '</td><td class="ta-r">' + fmt(ps[0].cm2) + '</td><td class="ta-r">' + fmt(ps[1].cm2) + '</td><td class="ta-r">' + fmt(ps[2].cm2) + '</td></tr>' +
-                  '<tr><td class="ta-l">' + esc(d10.wLbl) + ' + ' + esc(d10.eLbl) + '</td><td class="ta-r">' + fmt(ps[0].cw + ps[0].ce) + '</td><td class="ta-r">' + fmt(ps[1].cw + ps[1].ce) + '</td><td class="ta-r">' + fmt(ps[2].cw + ps[2].ce) + '</td></tr>' +
-                  '<tr><td class="ta-l">ОПР (' + fmt(d10.oprR) + ' × н-ч)</td><td class="ta-r">' + fmt(ps[0].copr) + '</td><td class="ta-r">' + fmt(ps[1].copr) + '</td><td class="ta-r">' + fmt(ps[2].copr) + '</td></tr>' +
+                  breakdownRows +
                   '<tr class="is-total"><td class="ta-l">Итого себестоимость 1 шт.</td><td>' + ci('cu1', 'руб.') + '</td><td>' + ci('cu2', 'руб.') + '</td><td>' + ci('cu3', 'руб.') + '</td></tr>' +
                 '</tbody></table></div>' +
                 '<div class="exm-sol-label">Расчет прогнозной валовой прибыли:</div>' +
                 '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Показатель</th><th style="width:200px">Сумма, руб.</th></tr></thead><tbody>' +
-                  '<tr><td class="ta-l">Выручка от реализации (из Таблицы 1)</td><td class="ta-r"><b>' + fmt(totRev) + '</b></td></tr>' +
+                  '<tr><td class="ta-l">Выручка от реализации (из Таблицы 1)</td><td class="ta-r">' + revDisp + '</td></tr>' +
                   '<tr><td class="ta-l">Себестоимость проданной продукции (Σ Продажи × с/с 1 шт.)</td><td>' + ci('gp_cogs', 'руб.') + '</td></tr>' +
                   '<tr class="is-total"><td class="ta-l">Прогнозная валовая прибыль</td><td>' + ci('gp_val', 'руб.') + '</td></tr>' +
                 '</tbody></table></div>'
@@ -1212,12 +1221,12 @@
             explain: 'Валовая = 280−200=80; Прибыль от продаж = 80−25−35=20. Дальше собираем ВСЕ прочие доходы (+6+18+15+10 = +49) и ВСЕ прочие расходы (−10−18−16 = −44) → До налога = 25; минус налог 5 = Чистая прибыль 20.',
             hint: 'Валовая = 80; От продаж = 20\nДо налога = 20 + 6 + 18 + 15 + 10 − 10 − 18 − 16 = 25\nЧистая прибыль = 25 − 5 = 20 тыс. руб.',
             keys: ['gp', 'ebit', 'ebt', 'ni'],
-            render: function (ci) {
+            render: function (ci, ans, isExam) {
               return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Строка ОФР</th><th style="width:165px">Сумма, тыс. руб.</th></tr></thead><tbody>' +
-                '<tr><td class="ta-l">Валовая прибыль (280 − 200)</td><td>' + ci('gp', 'тыс.') + '</td></tr>' +
-                '<tr><td class="ta-l">Прибыль от продаж (−25 − 35)</td><td>' + ci('ebit', 'тыс.') + '</td></tr>' +
-                '<tr><td class="ta-l">Прибыль до налогообложения (с прочими и %)</td><td>' + ci('ebt', 'тыс.') + '</td></tr>' +
-                '<tr class="is-total"><td class="ta-l">Чистая прибыль (минус налог 5)</td><td>' + ci('ni', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Валовая прибыль' + (isExam ? '' : ' (280 − 200)') + '</td><td>' + ci('gp', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Прибыль от продаж' + (isExam ? '' : ' (−25 − 35)') + '</td><td>' + ci('ebit', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Прибыль до налогообложения' + (isExam ? '' : ' (с прочими и %)') + '</td><td>' + ci('ebt', 'тыс.') + '</td></tr>' +
+                '<tr class="is-total"><td class="ta-l">Чистая прибыль' + (isExam ? '' : ' (минус налог 5)') + '</td><td>' + ci('ni', 'тыс.') + '</td></tr>' +
               '</tbody></table></div>';
             }
           },
@@ -1237,18 +1246,18 @@
             explain: 'ОС нетто = Станок 125 + Офис 65 + Заводоупр. 43 − Аморт. 23 = 210. ДФВ нетто = 32 − 9 = 23. Запасы+РБП = 20+67+10 = 97. ДЗ нетто = 120+12−30 = 102. Деньги = 20+78 = 98.',
             hint: 'Актив: I = 210 + 23 = 233; II = 97 + 102 + 98 = 297 → ИТОГО 530.\nПассив: III = 80+40+2,4+18,6 = 141; IV = 120; V = 120+87+50+12 = 269 → ИТОГО 530!',
             keys: ['os_n', 'dfv_n', 't1', 'inv', 'ar_n', 'cash', 't2', 'b_totA', 't3', 't4', 't5', 'b_totP'],
-            render: function (ci, ans) {
+            render: function (ci, ans, isExam) {
               var aV = parseNum(ans.b_totA), pV = parseNum(ans.b_totP);
-              var balMsg = !isNaN(aV) && !isNaN(pV) ? (Math.abs(aV - pV) < 0.05 ? '<div class="exm-bal-check is-eq"><span>Баланс сошелся!</span><span>530 = 530</span></div>' : '<div class="exm-bal-check is-neq"><span>Не сходится на ' + fmt(Math.abs(aV - pV)) + '</span><span>' + fmt(aV) + ' ≠ ' + fmt(pV) + '</span></div>') : '';
+              var balMsg = !isExam && !isNaN(aV) && !isNaN(pV) ? (Math.abs(aV - pV) < 0.05 ? '<div class="exm-bal-check is-eq"><span>Баланс сошелся!</span><span>530 = 530</span></div>' : '<div class="exm-bal-check is-neq"><span>Не сходится на ' + fmt(Math.abs(aV - pV)) + '</span><span>' + fmt(aV) + ' ≠ ' + fmt(pV) + '</span></div>') : '';
               return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">АКТИВ</th><th style="width:115px">На 31.12</th><th class="ta-l">ПАССИВ</th><th style="width:115px">На 31.12</th></tr></thead><tbody>' +
                 '<tr class="is-sec"><td colspan="2">I. Внеоборотные активы</td><td colspan="2">III–V. Капитал и обязательства</td></tr>' +
-                '<tr><td class="ta-l">ОС нетто (125+65+43−23)</td><td>' + ci('os_n', 'тыс.') + '</td><td class="ta-l"><b>Итого III. Капитал</b> (80+40+2,4+18,6)</td><td>' + ci('t3', 'тыс.') + '</td></tr>' +
-                '<tr><td class="ta-l">ДФВ нетто (32−9)</td><td>' + ci('dfv_n', 'тыс.') + '</td><td class="ta-l"><b>Итого IV. Долгосрочные</b> (кредит)</td><td>' + ci('t4', 'тыс.') + '</td></tr>' +
-                '<tr class="is-total"><td class="ta-l">Итого по разделу I</td><td>' + ci('t1', 'тыс.') + '</td><td class="ta-l"><b>Итого V. Краткосрочные</b> (120+87+50+12)</td><td>' + ci('t5', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Основные средства (нетто)' + (isExam ? '' : ' (125+65+43−23)') + '</td><td>' + ci('os_n', 'тыс.') + '</td><td class="ta-l"><b>Итого III. Капитал</b>' + (isExam ? '' : ' (80+40+2,4+18,6)') + '</td><td>' + ci('t3', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Долгосрочные фин. вложения (нетто)' + (isExam ? '' : ' (32−9)') + '</td><td>' + ci('dfv_n', 'тыс.') + '</td><td class="ta-l"><b>Итого IV. Долгосрочные</b>' + (isExam ? '' : ' (кредит)') + '</td><td>' + ci('t4', 'тыс.') + '</td></tr>' +
+                '<tr class="is-total"><td class="ta-l">Итого по разделу I</td><td>' + ci('t1', 'тыс.') + '</td><td class="ta-l"><b>Итого V. Краткосрочные</b>' + (isExam ? '' : ' (120+87+50+12)') + '</td><td>' + ci('t5', 'тыс.') + '</td></tr>' +
                 '<tr class="is-sec"><td colspan="4">II. Оборотные активы</td></tr>' +
-                '<tr><td class="ta-l">Запасы и РБП (20+67+10)</td><td>' + ci('inv', 'тыс.') + '</td><td class="ta-l" colspan="2" rowspan="3" style="color:#64748b">Проверка: III + IV + V = Баланс Пассив</td></tr>' +
-                '<tr><td class="ta-l">Дебиторка нетто (120+12−30)</td><td>' + ci('ar_n', 'тыс.') + '</td></tr>' +
-                '<tr><td class="ta-l">Деньги (20+78)</td><td>' + ci('cash', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Запасы и РБП' + (isExam ? '' : ' (20+67+10)') + '</td><td>' + ci('inv', 'тыс.') + '</td><td class="ta-l" colspan="2" rowspan="3" style="color:#64748b">Проверка: III + IV + V = Баланс Пассив</td></tr>' +
+                '<tr><td class="ta-l">Дебиторская задолженность (нетто)' + (isExam ? '' : ' (120+12−30)') + '</td><td>' + ci('ar_n', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Денежные средства' + (isExam ? '' : ' (20+78)') + '</td><td>' + ci('cash', 'тыс.') + '</td></tr>' +
                 '<tr class="is-total"><td class="ta-l">Итого по разделу II</td><td>' + ci('t2', 'тыс.') + '</td><td class="ta-l"></td><td></td></tr>' +
                 '<tr class="is-total"><td class="ta-l">БАЛАНС (АКТИВ)</td><td>' + ci('b_totA', 'тыс.') + '</td><td class="ta-l">БАЛАНС (ПАССИВ)</td><td>' + ci('b_totP', 'тыс.') + '</td></tr>' +
               '</tbody></table></div>' + balMsg;
@@ -1729,7 +1738,7 @@
       if (isExam) {
         var ciExam = makeCellRenderer(sheet, ans, examSubmitted);
         bodyHtml = sheet.steps.map(function (st) {
-          return '<div class="exm-step-block">' + st.render(ciExam, ans) + '</div>';
+          return '<div class="exm-step-block">' + st.render(ciExam, ans, true) + '</div>';
         }).join('');
       } else {
         var maxStep = Math.min(getUnlockedStep(sheet.id), sheet.steps.length - 1);
@@ -1763,7 +1772,7 @@
             stepsHtml +=
               '<section class="exm-step-block is-completed">' +
                 '<div style="display:flex;align-items:center;margin-bottom:4px"><b>' + esc(st.title) + '</b>' + (allStepOk ? '<span class="exm-done-badge">✓ Решено</span>' : '') + '</div>' +
-                st.render(ciStep, ans) +
+                st.render(ciStep, ans, false) +
               '</section>';
           } else {
             var fb = '';
@@ -1780,7 +1789,7 @@
                   '<p class="exm-guide-text">' + esc(st.explain) + '</p>' +
                   '<details class="exm-hint-drawer"><summary><span>Показать формулу с числами (если застрял)</span><span>▾</span></summary><div class="exm-hint-body">' + esc(st.hint) + '</div></details>' +
                 '</div>' +
-                st.render(ciStep, ans) +
+                st.render(ciStep, ans, false) +
                 fb +
                 '<div class="exm-step-actions">' +
                   '<button type="button" class="exm-btn-primary" id="exm-check-step">Проверить шаг</button>' +
