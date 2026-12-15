@@ -7,6 +7,10 @@
   var VALID_TOPICS = ['1', '2.1', '2.2', '2.3', '3', '4', '5', '6', '7'];
   var VALID_GOALS = { order: true, kr1: true, exam: true };
   var TOOL_PAGES = {
+    'exam.html': {
+      title: 'Экзамен на бланке',
+      ctx: '10 печатных листов · 100 б. · с нуля и 120 мин'
+    },
     'simulator.html': {
       title: 'Симулятор учета',
       ctx: 'Модули М1–М5 · Дт/Кт, ОСВ, CVP и БДДС'
@@ -438,6 +442,7 @@
 
   var ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>',
+    exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>',
     course: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>',
     sim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>',
     trainer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
@@ -447,6 +452,7 @@
 
   var RAIL_ITEMS = [
     { key: 'home', href: 'index.html', label: 'Главная', icon: ICONS.home },
+    { key: 'exam', href: 'exam.html', label: 'Экзамен', icon: ICONS.exam },
     { key: 'course', href: 'index.html?view=course', label: 'Мой курс', icon: ICONS.course },
     { key: 'sim', href: 'simulator.html', label: 'Симулятор', icon: ICONS.sim },
     { key: 'trainer', href: 'trainer.html', label: 'Тренажер', icon: ICONS.trainer },
@@ -456,11 +462,11 @@
 
   var MOBILE_ITEMS = [
     { key: 'home', href: 'index.html', label: 'Главная', icon: ICONS.home },
+    { key: 'exam', href: 'exam.html', label: 'Экзамен', icon: ICONS.exam },
     { key: 'course', href: 'index.html?view=course', label: 'Курс', icon: ICONS.course },
     { key: 'sim', href: 'simulator.html', label: 'Симул.', icon: ICONS.sim },
     { key: 'trainer', href: 'trainer.html', label: 'Тренаж.', icon: ICONS.trainer },
-    { key: 'prokachka', href: 'prokachka.html', label: 'Прокач.', icon: ICONS.prokachka },
-    { key: 'cvm', href: 'cvm.html', label: 'ЦВМ', icon: ICONS.cvm }
+    { key: 'prokachka', href: 'prokachka.html', label: 'Прокач.', icon: ICONS.prokachka }
   ];
 
   var VIEW_TITLES = {
@@ -474,6 +480,7 @@
 
   function activeNavKey() {
     var page = currentPage();
+    if (page === 'exam.html') return 'exam';
     if (page === 'simulator.html') return 'sim';
     if (page === 'trainer.html') return 'trainer';
     if (page === 'prokachka.html') return 'prokachka';
@@ -524,7 +531,9 @@
     if (!metaEl) return;
     var page = currentPage();
     var prog = getProgress();
-    if (page === 'trainer.html') {
+    if (page === 'exam.html') {
+      metaEl.textContent = '10 листов · 100 б.';
+    } else if (page === 'trainer.html') {
       metaEl.textContent = prog.solver.done + '/' + prog.solver.total + ' задач · ' + prog.grade.examPts + '/80 б.';
     } else if (page === 'prokachka.html') {
       metaEl.textContent = prog.prokachka.stars + '/' + prog.prokachka.maxStars + ' зв.';
@@ -697,6 +706,7 @@
         barRow('Прокачка по темам', p.prokachka.pct + '% · ' + p.prokachka.stars + ' зв.', p.prokachka.pct, 'prokachka.html') +
         barRow('Симулятор учета (М1–М5)', p.simulator.pct + '%', p.simulator.pct, 'simulator.html') +
         barRow('16 задач КР1 и экзамена', p.solver.done + '/' + p.solver.total + ' задач', solvePct, 'trainer.html#solve') +
+        barRow('Экзамен на бланке (10 листов)', 'Точные таблицы ВШЭ · 100 б.', examPct, 'exam.html') +
         barRow('Итоговый экзамен (80 б.)', p.grade.examPts + '/80 б.', examPct, 'trainer.html#exam') +
         barRow('Деловая игра ЦВМ', p.cvm.done + '/10 шагов', cvmPct, 'cvm.html') +
       '</div>' +

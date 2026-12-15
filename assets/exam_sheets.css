@@ -1,0 +1,1042 @@
+/* FinUU · Экзамен на бланке — точная верстка белых печатных таблиц ВШЭ + режим «С нуля» */
+
+.exm-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 24px 88px;
+  display: grid;
+  gap: 16px;
+}
+
+/* ---------- Верхняя панель управления экзаменом ---------- */
+.exm-head {
+  background: var(--s-sheet);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r-lg);
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  box-shadow: var(--s-shadow);
+}
+
+.exm-head-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exm-head-title h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  color: var(--s-ink);
+  letter-spacing: -0.01em;
+}
+
+.exm-head-title p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--s-ink-2);
+}
+
+.exm-score-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--s-sheet-2);
+  border: 0;
+  border-radius: var(--s-r);
+  padding: 8px 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exm-ring {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+.exm-score-item {
+  display: grid;
+  gap: 1px;
+}
+
+.exm-score-item span {
+  font-size: 0.72rem;
+  color: var(--s-muted);
+  font-weight: 600;
+}
+
+.exm-score-item b {
+  font-family: var(--s-num);
+  font-size: 1.02rem;
+  color: var(--s-ink);
+}
+
+.exm-score-item b.is-pass { color: var(--s-ok); }
+.exm-score-item b.is-high { color: var(--s-go); }
+.exm-score-item b.is-low  { color: var(--s-bad); }
+
+.exm-score-sep {
+  width: 1px;
+  height: 28px;
+  background: var(--s-line);
+}
+
+/* ---------- Панель режимов и настроек ---------- */
+.exm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.exm-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--s-sheet-2);
+  border: 0;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.exm-seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--s-ink-2);
+  font: 600 0.84rem/1.2 var(--s-ui);
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+  white-space: nowrap;
+}
+
+.exm-seg-btn:hover {
+  color: var(--s-ink);
+  background: var(--s-line);
+}
+
+.exm-seg-btn[aria-pressed="true"] {
+  background: var(--s-hero);
+  color: #ffffff;
+}
+
+.exm-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.exm-ctrl-btn {
+  border: 1px solid var(--s-line-2);
+  background: var(--s-sheet);
+  color: var(--s-ink);
+  font: 600 0.8rem/1.2 var(--s-ui);
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.exm-ctrl-btn:hover {
+  border-color: var(--s-go);
+  color: var(--s-go);
+}
+
+.exm-ctrl-btn.is-active {
+  background: var(--s-go-soft);
+  border-color: var(--s-go);
+  color: var(--s-go-hover);
+}
+
+.exm-timer-pill {
+  font-family: var(--s-num);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--s-warn-soft);
+  color: var(--s-warn);
+  border: 1px solid rgba(125, 83, 16, 0.25);
+}
+
+.exm-timer-pill.is-urgent {
+  background: var(--s-bad-soft);
+  color: var(--s-bad);
+}
+
+/* ---------- Навигатор по 10 листам буклета ---------- */
+.exm-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.exm-tab {
+  border: 1px solid transparent;
+  background: var(--s-sheet-2);
+  border-radius: 9px;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  transition: border-color 140ms ease, background 140ms ease;
+  min-width: 0;
+}
+
+.exm-tab:hover {
+  border-color: var(--s-line-2);
+  background: var(--s-sheet);
+}
+
+.exm-tab.is-active {
+  background: var(--s-hero);
+  border-color: var(--s-hero);
+  color: #ffffff;
+}
+
+.exm-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--s-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.exm-tab.is-active .exm-tab-top {
+  color: var(--s-on-deep-2);
+}
+
+.exm-tab-name {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--s-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exm-tab.is-active .exm-tab-name {
+  color: #ffffff;
+}
+
+.exm-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--s-line-2);
+  flex: none;
+}
+
+.exm-tab.is-done .exm-tab-dot { background: var(--s-ok); }
+.exm-tab.is-part .exm-tab-dot { background: #d98218; }
+.exm-tab.is-active .exm-tab-dot { background: var(--s-sky); }
+
+/* ---------- Основная двухколоночная сетка: Белый лист + Репетитор ---------- */
+.exm-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* ---------- БЕЛЫЙ БУМАЖНЫЙ БЛАНК ВШЭ (А4) ---------- */
+.exm-paper {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(13, 31, 49, 0.07), 0 14px 36px rgba(13, 31, 49, 0.08);
+  padding: 28px 32px 30px;
+  position: relative;
+  min-width: 0;
+  font-family: var(--s-ui);
+}
+
+/* В темной теме бланк остается читаемой светлой бумагой со спокойной яркостью */
+[data-theme="dark"] .exm-paper {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+.exm-paper-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.exm-paper-date {
+  font-family: var(--s-num);
+  font-size: 0.78rem;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.exm-paper-center {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.01em;
+}
+
+.exm-paper-var {
+  width: 28px;
+  height: 30px;
+  border: 1.5px solid #0f172a;
+  display: grid;
+  place-items: center;
+  font-family: var(--s-num);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  flex: none;
+}
+
+.exm-task-lead {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+
+.exm-task-lead strong {
+  font-weight: 800;
+}
+
+.exm-task-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: #1e293b;
+  display: grid;
+  gap: 4px;
+}
+
+.exm-sub-heading {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 16px 0 8px;
+}
+
+.exm-sol-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-style: italic;
+  color: #0f172a;
+  margin: 18px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exm-format-switch {
+  display: inline-flex;
+  gap: 4px;
+  font-style: normal;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.exm-format-btn {
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font: 600 0.76rem/1.2 var(--s-ui);
+  padding: 5px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.exm-format-btn[aria-pressed="true"] {
+  background: #0f2d52;
+  color: #ffffff;
+}
+
+/* ---------- ТОЧНЫЕ ЭКЗАМЕНАЦИОННЫЕ ТАБЛИЦЫ НА БЕЛОМ ЛИСТЕ ---------- */
+.exm-tbl-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0 14px;
+}
+
+.exm-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.exm-tbl th,
+.exm-tbl td {
+  border: 1px solid #1e293b;
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+
+.exm-tbl th {
+  background: #f1f5f9;
+  font-weight: 700;
+  text-align: center;
+  color: #0f172a;
+}
+
+.exm-tbl th.ta-l,
+.exm-tbl td.ta-l { text-align: left; }
+.exm-tbl th.ta-r,
+.exm-tbl td.ta-r { text-align: right; font-family: var(--s-num); font-variant-numeric: tabular-nums; }
+.exm-tbl th.ta-c,
+.exm-tbl td.ta-c { text-align: center; }
+
+.exm-tbl tr.is-total td {
+  background: #f8fafc;
+  font-weight: 800;
+}
+
+.exm-tbl tr.is-sec td {
+  background: #e2e8f0;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+.exm-tbl td.num-col {
+  width: 34px;
+  text-align: center;
+  font-family: var(--s-num);
+  font-weight: 800;
+  background: #f8fafc;
+  vertical-align: top;
+  padding-top: 10px;
+}
+
+/* Подсветка данных в условии, которые нужны для текущего шага */
+[data-hl].is-hl {
+  background: #fef08a !important;
+  transition: background 180ms ease;
+}
+
+/* ---------- Поля ввода прямо внутри ячеек таблицы (как синяя ручка на бланке) ---------- */
+.exm-cell-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.exm-in,
+.exm-sel {
+  width: 100%;
+  min-width: 72px;
+  border: 1px solid #cbd5e1;
+  background: #f8fbff;
+  color: #0b4a8c;
+  font-family: var(--s-num);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 8px;
+  border-radius: 4px;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.exm-sel {
+  font-family: var(--s-ui);
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+
+.exm-in.is-acct {
+  min-width: 58px;
+  text-align: center;
+}
+
+.exm-in:focus,
+.exm-sel:focus {
+  outline: none;
+  border-color: #0f6fb8;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(15, 111, 184, 0.22);
+}
+
+.exm-in.is-guided,
+.exm-sel.is-guided {
+  border-color: #0f6fb8;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 2px rgba(15, 111, 184, 0.3);
+}
+
+.exm-in.is-ok,
+.exm-sel.is-ok {
+  border-color: #116b57;
+  background: #e3f4ef;
+  color: #0c4d3e;
+}
+
+.exm-in.is-bad,
+.exm-sel.is-bad {
+  border-color: #9c3a2c;
+  background: #fbeae7;
+  color: #7f1d1d;
+}
+
+.exm-cell-q {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font: 700 0.72rem/1 var(--s-num);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.exm-cell-q:hover {
+  border-color: #0f6fb8;
+  color: #0f6fb8;
+  background: #e4eff8;
+}
+
+.exm-cell-note {
+  font-size: 0.74rem;
+  color: #475569;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.exm-cell-note.is-bad { color: #9c3a2c; font-weight: 600; }
+.exm-cell-note.is-ok  { color: #116b57; font-weight: 600; }
+
+/* Кнопки П / С / Н в бумажном бланке */
+.exm-psn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dotted #94a3b8;
+  font-size: 0.88rem;
+}
+
+.exm-psn-row.is-guided {
+  background: #e0f2fe;
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+
+.exm-psn-btns {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.exm-psn-btn {
+  width: 34px;
+  height: 30px;
+  border: 1px solid #64748b;
+  background: #ffffff;
+  color: #0f172a;
+  font: 800 0.84rem/1 var(--s-ui);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.exm-psn-btn[aria-pressed="true"] {
+  background: #0f2d52;
+  color: #ffffff;
+  border-color: #0f2d52;
+}
+
+.exm-psn-btn.is-ok {
+  background: #116b57 !important;
+  border-color: #116b57 !important;
+  color: #ffffff !important;
+}
+
+.exm-psn-btn.is-bad {
+  background: #9c3a2c !important;
+  border-color: #9c3a2c !important;
+  color: #ffffff !important;
+}
+
+/* Чекбоксы теории в бланке */
+.exm-theory-opts {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.exm-theory-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #f8fafc;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.exm-theory-opt.is-ok  { background: #e3f4ef; border-color: #116b57; }
+.exm-theory-opt.is-bad { background: #fbeae7; border-color: #9c3a2c; }
+
+/* Блок «Расчеты:» под таблицей (как на фото бланка) */
+.exm-calc-box {
+  margin: 6px 0 16px;
+  border: 1px dashed #94a3b8;
+  border-radius: 5px;
+  padding: 8px 10px;
+  background: #fbfdff;
+}
+
+.exm-calc-box summary {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+
+.exm-calc-box textarea {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 54px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: var(--s-num);
+  font-size: 0.82rem;
+  color: #0b4a8c;
+  background: #ffffff;
+  resize: vertical;
+}
+
+.exm-calc-ref {
+  margin-top: 6px;
+  padding: 7px 9px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  font-family: var(--s-num);
+  font-size: 0.79rem;
+  color: #1e293b;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* Живой индикатор равенства баланса */
+.exm-bal-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  font-size: 0.85rem;
+  font-family: var(--s-num);
+  margin: 10px 0 14px;
+}
+
+.exm-bal-check.is-ok  { background: #e3f4ef; border-color: #116b57; color: #0c4d3e; }
+.exm-bal-check.is-bad { background: #fbeae7; border-color: #9c3a2c; color: #7f1d1d; }
+
+/* Футер бланка */
+.exm-paper-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #cbd5e1;
+  flex-wrap: wrap;
+}
+
+.exm-page-num {
+  font-family: var(--s-num);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* ---------- ПРАВАЯ ПАНЕЛЬ-РЕПЕТИТОР («С нуля» / Проверка / Калькулятор / План счетов) ---------- */
+.exm-side {
+  position: sticky;
+  top: 72px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.exm-panel {
+  background: var(--s-sheet);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r-lg);
+  padding: 16px;
+  box-shadow: var(--s-shadow);
+  display: grid;
+  gap: 12px;
+}
+
+.exm-panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exm-panel-hdr h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--s-ink);
+}
+
+.exm-step-counter {
+  font-family: var(--s-num);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--s-go);
+  background: var(--s-go-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.exm-tutor-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--s-ink);
+  margin: 0;
+}
+
+.exm-tutor-text {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--s-ink-2);
+  margin: 0;
+}
+
+.exm-tutor-formula {
+  font-family: var(--s-num);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  background: var(--s-sheet-2);
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--s-ink);
+  white-space: pre-wrap;
+}
+
+.exm-btn-row {
+  display: grid;
+  gap: 8px;
+}
+
+.exm-btn-primary {
+  border: 0;
+  background: var(--s-go);
+  color: #ffffff;
+  font: 700 0.86rem/1.2 var(--s-ui);
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.exm-btn-primary:hover { background: var(--s-go-hover); }
+
+.exm-btn-sec {
+  border: 1px solid var(--s-line-2);
+  background: var(--s-sheet);
+  color: var(--s-ink);
+  font: 600 0.84rem/1.2 var(--s-ui);
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.exm-btn-sec:hover {
+  border-color: var(--s-go);
+  color: var(--s-go);
+}
+
+.exm-btn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Мини-калькулятор */
+.exm-calc-disp {
+  width: 100%;
+  font-family: var(--s-num);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border: 1px solid var(--s-line-2);
+  border-radius: 8px;
+  background: var(--s-sheet-2);
+  color: var(--s-ink);
+  text-align: right;
+}
+
+.exm-calc-res {
+  font-family: var(--s-num);
+  font-size: 0.86rem;
+  color: var(--s-ok);
+  font-weight: 700;
+  text-align: right;
+  min-height: 20px;
+}
+
+/* План счетов 94н шпаргалка */
+.exm-coa-list {
+  display: grid;
+  gap: 5px;
+  max-height: 240px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+}
+
+.exm-coa-row {
+  display: flex;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--s-sheet-2);
+  color: var(--s-ink);
+}
+
+.exm-coa-row b {
+  font-family: var(--s-num);
+  color: var(--s-go);
+  min-width: 36px;
+}
+
+/* Итоговый отчет экзамена 120 мин */
+.exm-report {
+  background: var(--s-sheet);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r-lg);
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  box-shadow: var(--s-shadow);
+}
+
+.exm-report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.exm-report-kpi {
+  background: var(--s-sheet-2);
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 3px;
+}
+
+.exm-report-kpi span { font-size: 0.76rem; color: var(--s-muted); }
+.exm-report-kpi b { font-family: var(--s-num); font-size: 1.35rem; color: var(--s-ink); }
+
+.exm-verdict-list {
+  display: grid;
+  gap: 6px;
+}
+
+.exm-verdict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+/* Баннер-инструкция для личного буклета */
+.exm-pack-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: var(--s-go-soft);
+  color: var(--s-hero);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ---------- Мобильные/веб паттерны Mobbin (Coursera, Codecademy, Circle) ---------- */
+.exm-prog-track {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--s-line);
+  overflow: hidden;
+  position: relative;
+}
+
+.exm-prog-fill {
+  height: 100%;
+  background: var(--s-go);
+  transition: width 220ms ease;
+}
+
+.exm-prog-fill.is-pass { background: var(--s-ok); }
+
+.exm-prog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--s-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.exm-sheet-pts-badge {
+  font-family: var(--s-num);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.exm-sheet-pts-badge.is-done {
+  background: #e3f4ef;
+  border-color: #116b57;
+  color: #0c4d3e;
+}
+
+/* Codecademy-style collapsible hint drawer ("Застрял? Показать формулу") */
+.exm-stuck {
+  border: 0;
+  background: #fef9e7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.exm-stuck summary {
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #7d5310;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exm-stuck summary::-webkit-details-marker { display: none; }
+
+.exm-stuck-body {
+  padding: 0 12px 11px;
+  display: grid;
+  gap: 8px;
+  color: #1e293b;
+}
+
+[data-theme="dark"] .exm-stuck {
+  background: #2b2412;
+  border-color: #6b5218;
+}
+
+[data-theme="dark"] .exm-stuck summary { color: #f6d580; }
+[data-theme="dark"] .exm-stuck-body { color: #e2e8f0; }
+
+/* ---------- Адаптив под планшет и телефон (375px) ---------- */
+@media (max-width: 1080px) {
+  .exm-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exm-side {
+    position: static;
+    order: -1;
+  }
+  .exm-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .exm-wrap {
+    padding: 12px 12px 96px;
+    gap: 12px;
+  }
+  .exm-head {
+    padding: 14px;
+  }
+  .exm-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exm-paper {
+    padding: 16px 14px 18px;
+  }
+  .exm-in,
+  .exm-sel {
+    font-size: 16px;
+    padding: 8px 8px;
+    min-height: 40px;
+  }
+  .exm-seg {
+    width: 100%;
+  }
+  .exm-seg-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+  .exm-score-box {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

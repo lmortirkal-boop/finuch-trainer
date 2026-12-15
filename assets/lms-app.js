@@ -254,6 +254,12 @@
 
   var PRACTICE_TOOLS = [
     {
+      href: 'exam.html',
+      title: 'Экзамен на бланке',
+      meta: '10 печатных листов · с нуля и 120 мин',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>'
+    },
+    {
       href: 'simulator.html',
       title: 'Симулятор учета',
       meta: '11 операций и рентген ОСВ',
@@ -730,6 +736,7 @@
     }).join('');
 
     var liveToolBadges = {
+      'exam.html': '10 листов · 100 б.',
       'simulator.html': (prog.simulator ? prog.simulator.pct : 0) + '% · М1–М5',
       'trainer.html': (prog.solver ? prog.solver.done : 0) + '/' + (prog.solver ? prog.solver.total : 16) + ' · ' + (prog.grade ? prog.grade.examPts : 0) + '/80 б.',
       'prokachka.html': (prog.prokachka ? prog.prokachka.stars : 0) + '/' + (prog.prokachka ? prog.prokachka.maxStars : 138) + ' зв.',
@@ -786,11 +793,11 @@
               '<h1>' + esc(curTopic.num + '. ' + curTopic.title) + '</h1>' +
               '<p class="lms-home-hero-desc">' + esc(heroDesc) + '</p>' +
               '<div class="lms-home-hero-actions">' +
-                '<a class="lms-hero-btn" href="' + curTopicHref + '"' +
+                '<a class="lms-hero-btn" href="' + withEmbed('exam.html') + '">Экзамен на бланке (10 листов) →</a>' +
+                '<a class="lms-hero-sec" href="' + curTopicHref + '"' +
                   ' data-lms-go-topic="' + esc(curTopic.id) + '" data-lms-go-step="' + curNextStep + '">' +
-                  (path.allDone ? 'Повторить тему →' : 'Продолжить тему →') +
+                  (path.allDone ? 'Повторить тему' : 'Продолжить курс') +
                 '</a>' +
-                '<a class="lms-hero-sec" href="' + courseHref + '" data-lms-go-view="course">Карта курса (9 тем)</a>' +
               '</div>' +
             '</div>' +
             '<div class="lms-home-hero-art">' +
