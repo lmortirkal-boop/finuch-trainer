@@ -532,7 +532,7 @@
     var page = currentPage();
     var prog = getProgress();
     if (page === 'exam.html') {
-      metaEl.textContent = '10 листов, 100 б.';
+      metaEl.textContent = '9 вариантов, 10 листов';
     } else if (page === 'trainer.html') {
       metaEl.textContent = prog.solver.done + '/' + prog.solver.total + ' задач, ' + prog.grade.examPts + '/80 б.';
     } else if (page === 'prokachka.html') {
