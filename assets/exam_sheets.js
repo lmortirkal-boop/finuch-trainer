@@ -59,17 +59,18 @@
     var m = String(v == null ? '' : v).trim().match(/\d{2}/);
     return m ? m[0] : String(v == null ? '' : v).trim().toLowerCase();
   }
-  function scoreToGrade(pts) {
-    if (pts >= 95) return 10;
-    if (pts >= 88) return 9;
-    if (pts >= 80) return 8;
-    if (pts >= 71) return 7;
-    if (pts >= 62) return 6;
-    if (pts >= 53) return 5;
-    if (pts >= 45) return 4;
-    if (pts >= 35) return 3;
-    if (pts >= 20) return 2;
-    if (pts > 0) return 1;
+  function scoreToGrade(pts, maxPts) {
+    var pct = maxPts && maxPts !== 100 ? (pts / maxPts) * 100 : pts;
+    if (pct >= 95) return 10;
+    if (pct >= 88) return 9;
+    if (pct >= 80) return 8;
+    if (pct >= 71) return 7;
+    if (pct >= 62) return 6;
+    if (pct >= 53) return 5;
+    if (pct >= 45) return 4;
+    if (pct >= 35) return 3;
+    if (pct >= 20) return 2;
+    if (pct > 0) return 1;
     return 0;
   }
   function fmtTimer(sec) {
@@ -95,14 +96,14 @@
         if (o && typeof o === 'object') {
           return {
             mode: o.mode === 'exam' ? 'exam' : 'learn',
-            variantId: o.variantId || 'v1',
+            variantId: o.variantId || 'demo',
             answers: o.answers && typeof o.answers === 'object' ? o.answers : {},
             unlocked: o.unlocked && typeof o.unlocked === 'object' ? o.unlocked : {}
           };
         }
       }
     } catch (e) {}
-    return { mode: 'learn', variantId: 'v1', answers: {}, unlocked: {} };
+    return { mode: 'learn', variantId: 'demo', answers: {}, unlocked: {} };
   }
   function saveStore(st) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
@@ -1128,6 +1129,407 @@
     return sheets;
   }
 
+  /* ===================== ОФИЦИАЛЬНЫЙ ДЕМО-ВАРИАНТ SMART LMS (80 б.) ===================== */
+  function buildOfficialDemoSheets() {
+    var psnRows = ['Доходы', 'Расходы', 'Прибыль', 'Активы', 'Обязательства', 'Капитал'];
+    return [
+      // Задача 1 (4 б.) — Запасы с конечным остатком
+      {
+        id: 's1', num: 1, page: '1', short: 'Запасы (средняя)', pts: 4, part: 'Часть 1. Финансовый учет',
+        title: 'Задача 1 (4 балла). Товары по средневзвешенной и прибыль от продаж (Демо Smart LMS)',
+        renderIntro: function () {
+          return (
+            '<p class="exm-task-lead">Торговая компания имела данные по счету «Товары» за август. Выручка = <b>20 286 руб. (в т.ч. НДС 20%)</b>, управленческие расходы = <b>1 957 руб.</b>, коммерческие = <b>2 438 руб.</b> (В демо-варианте 2024 года НДС 20%; на экзамене 2026 будет НДС 22%.)</p>' +
+            '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th>Дата</th><th class="ta-l">Движение по счету</th><th>Кол-во (шт.)</th><th>Учетная стоимость (руб./шт.)</th></tr></thead><tbody>' +
+              '<tr><td class="ta-c">01.08</td><td class="ta-l">Остаток начальный</td><td class="ta-r">146</td><td class="ta-r">19</td></tr>' +
+              '<tr><td class="ta-c">05.08</td><td class="ta-l">Поступило</td><td class="ta-r">120</td><td class="ta-r">12</td></tr>' +
+              '<tr><td class="ta-c">12.08</td><td class="ta-l">Поступило</td><td class="ta-r">132</td><td class="ta-r">13</td></tr>' +
+              '<tr><td class="ta-c">23.08</td><td class="ta-l">Поступило</td><td class="ta-r">145</td><td class="ta-r">14</td></tr>' +
+              '<tr><td class="ta-c">29.08</td><td class="ta-l">Поступило</td><td class="ta-r">228</td><td class="ta-r">13</td></tr>' +
+              '<tr class="is-total"><td class="ta-c">30.08</td><td class="ta-l">Остаток конечный</td><td class="ta-r">120</td><td class="ta-c">—</td></tr>' +
+            '</tbody></table></div>'
+          );
+        },
+        fields: [
+          { k: 'sold', exp: 651, tol: 0 }, { k: 'cogs', exp: 9224, tol: 5 },
+          { k: 'rev_net', exp: 16905, tol: 2 }, { k: 'ebit', exp: 3286, tol: 5 }
+        ],
+        steps: [
+          {
+            id: 'd1_1', title: '1. Найти проданное количество и себестоимость',
+            explain: 'Ловушка демо: дано НЕ проданное кол-во, а конечный остаток (120 шт.)! Сложи все поступления и нач. остаток (771 шт.), вычти 120 → продано 651 шт. Средняя цена = общая сумма 10 924 ÷ 771 = 14,1686 руб.',
+            hint: 'Доступно: 146+120+132+145+228 = 771 шт. на 10 924 руб.\nПродано = 771 − 120 = 651 шт.\nСебестоимость = (10 924 ÷ 771) × 651 = 9 224 руб.',
+            keys: ['sold', 'cogs'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Продано за август, шт.</td><td style="width:170px">' + ci('sold', 'шт.') + '</td></tr><tr class="is-total"><td class="ta-l">Себестоимость проданных товаров, руб.</td><td>' + ci('cogs', 'руб.') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd1_2', title: '2. Выручка без НДС и прибыль от продаж',
+            bridge: '↓ Выручка 20 286 включает НДС 20% → очищаем ÷ 1,20 и вычитаем с/с, упр. и комм. расходы',
+            explain: 'Выручка без НДС = 20 286 ÷ 1,20 = 16 905 руб. Прибыль от продаж = Выручка без НДС − Себестоимость − Управленческие (1 957) − Коммерческие (2 438).',
+            hint: '16 905 − 9 224 − 1 957 − 2 438 = 3 286 руб.',
+            keys: ['rev_net', 'ebit'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Выручка без НДС, руб.</td><td style="width:170px">' + ci('rev_net', 'руб.') + '</td></tr><tr class="is-total"><td class="ta-l">Прибыль от продаж, руб.</td><td>' + ci('ebit', 'руб.') + '</td></tr></tbody></table></div>';
+            }
+          }
+        ]
+      },
+      // Задача 2 (22 б.) — ОФР и Баланс с контр-статьями (530 = 530!)
+      {
+        id: 's2', num: 2, page: '2–4', short: 'ОФР и Баланс (22 б.)', pts: 22, part: 'Часть 1. Финансовый учет',
+        title: 'Задача 2 (22 балла). ОФР и Баланс с контр-статьями (34 строки · Демо Smart LMS)',
+        renderIntro: function () {
+          var rows = [
+            ['Касса', 20, 'Выручка', 280], ['Товары на складе', 20, 'Доход от совместной деят.', 6],
+            ['Станок', 125, 'Себестоимость продаж', 200], ['Амортизация ОС (контр!)', 23, 'Коммерческие расходы', 25],
+            ['Дебиторская задолж. покупателей', 120, 'Управленческие расходы', 35], ['Задолж. подотчетных лиц', 12, 'Здание заводоуправления', 43],
+            ['Задолж. перед поставщиками', 120, 'Текущий налог на прибыль', 5], ['Задолж. перед персоналом', 87, 'Доходы от наруш. договоров', 10],
+            ['Проценты к получению', 15, 'Расходы от продажи ОС', 18], ['Расходы будущих периодов', 10, 'Добавочный капитал', 40],
+            ['Здание офиса', 65, 'Доходы будущих периодов', 12], ['Долгосрочный банковский кредит', 120, 'Доходы от фин. вложений', 18],
+            ['Материалы', 67, 'Расходы по созд. резервов по СД', 16], ['Уставный капитал', 80, 'Задолженность по налогам', 50],
+            ['Расчетный счет', 78, 'Долгосрочные фин. вложения', 32], ['Резервы по сомнит. долгам (контр!)', 30, 'Проценты к уплате', 10],
+            ['Нераспределенная прибыль прошл. лет', 13, 'Резервы под обесц. ЦБ (контр!)', 9]
+          ];
+          return (
+            '<p class="exm-task-lead">Данные на 31.12 (тыс. руб.). Дивиденды выплачены на <b>12 тыс. руб.</b>, в резервный капитал направляется <b>12% чистой прибыли</b>. <b>Внимание:</b> в таблице есть 3 контр-статьи (Амортизация ОС, Резерв по сомн. долгам, Резерв под обесценение ЦБ) — их надо вычесть, чтобы получить нетто!</p>' +
+            '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Статья</th><th>Сумма</th><th class="ta-l">Статья</th><th>Сумма</th></tr></thead><tbody>' +
+              rows.map(function (r) { return '<tr><td class="ta-l">' + r[0] + '</td><td class="ta-r">' + r[1] + '</td><td class="ta-l">' + r[2] + '</td><td class="ta-r">' + r[3] + '</td></tr>'; }).join('') +
+            '</tbody></table></div>'
+          );
+        },
+        fields: [
+          { k: 'gp', exp: 80 }, { k: 'ebit', exp: 20 }, { k: 'ebt', exp: 25 }, { k: 'ni', exp: 20 },
+          { k: 'rk', exp: 2.4, tol: 0.1 }, { k: 're', exp: 18.6, tol: 0.1 },
+          { k: 'os_n', exp: 210 }, { k: 'dfv_n', exp: 23 }, { k: 't1', exp: 233 },
+          { k: 'inv', exp: 97 }, { k: 'ar_n', exp: 102 }, { k: 'cash', exp: 98 }, { k: 't2', exp: 297 }, { k: 'b_totA', exp: 530 },
+          { k: 't3', exp: 141 }, { k: 't4', exp: 120 }, { k: 't5', exp: 269 }, { k: 'b_totP', exp: 530 }
+        ],
+        steps: [
+          {
+            id: 'd2_ofr', title: '1. Отчет о финансовых результатах',
+            explain: 'Валовая = 280−200=80; Прибыль от продаж = 80−25−35=20. Дальше собираем ВСЕ прочие доходы (+6+18+15+10 = +49) и ВСЕ прочие расходы (−10−18−16 = −44) → До налога = 25; минус налог 5 = Чистая прибыль 20.',
+            hint: 'Валовая = 80; От продаж = 20\nДо налога = 20 + 6 + 18 + 15 + 10 − 10 − 18 − 16 = 25\nЧистая прибыль = 25 − 5 = 20 тыс. руб.',
+            keys: ['gp', 'ebit', 'ebt', 'ni'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Строка ОФР</th><th style="width:165px">Сумма, тыс. руб.</th></tr></thead><tbody>' +
+                '<tr><td class="ta-l">Валовая прибыль (280 − 200)</td><td>' + ci('gp', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Прибыль от продаж (−25 − 35)</td><td>' + ci('ebit', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Прибыль до налогообложения (с прочими и %)</td><td>' + ci('ebt', 'тыс.') + '</td></tr>' +
+                '<tr class="is-total"><td class="ta-l">Чистая прибыль (минус налог 5)</td><td>' + ci('ni', 'тыс.') + '</td></tr>' +
+              '</tbody></table></div>';
+            }
+          },
+          {
+            id: 'd2_cap', title: '2. Резервный капитал (12%) и Нераспределенная прибыль',
+            bridge: '↓ Из ЧП = 20 тыс. руб. отчисляем 12% в РК и 12 тыс. дивидендов',
+            explain: 'РК = 20 × 12% = 2,4 тыс. руб. Нераспределенная прибыль на 31.12 = нач. 13 + ЧП 20 − дивиденды 12 − РК 2,4 = 18,6 тыс. руб.',
+            hint: 'РК = 2,4; НП = 13 + 20 − 12 − 2,4 = 18,6 (УК 80 + ДК 40 + 2,4 + 18,6 = 141)',
+            keys: ['rk', 're'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Резервный капитал (12% от ЧП)</td><td style="width:165px">' + ci('rk', 'тыс.') + '</td></tr><tr><td class="ta-l">Нераспределенная прибыль на 31.12</td><td>' + ci('re', 'тыс.') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd2_bal', title: '3. Бухгалтерский баланс (нетто-оценка, 530 = 530)',
+            bridge: '↓ Вычитаем 3 контр-статьи: Амортизацию ОС (23), Резерв по ЦБ (9), Резерв по ДЗ (30)',
+            explain: 'ОС нетто = Станок 125 + Офис 65 + Заводоупр. 43 − Аморт. 23 = 210. ДФВ нетто = 32 − 9 = 23. Запасы+РБП = 20+67+10 = 97. ДЗ нетто = 120+12−30 = 102. Деньги = 20+78 = 98.',
+            hint: 'Актив: I = 210 + 23 = 233; II = 97 + 102 + 98 = 297 → ИТОГО 530.\nПассив: III = 80+40+2,4+18,6 = 141; IV = 120; V = 120+87+50+12 = 269 → ИТОГО 530!',
+            keys: ['os_n', 'dfv_n', 't1', 'inv', 'ar_n', 'cash', 't2', 'b_totA', 't3', 't4', 't5', 'b_totP'],
+            render: function (ci, ans) {
+              var aV = parseNum(ans.b_totA), pV = parseNum(ans.b_totP);
+              var balMsg = !isNaN(aV) && !isNaN(pV) ? (Math.abs(aV - pV) < 0.05 ? '<div class="exm-bal-check is-eq"><span>Баланс сошелся!</span><span>530 = 530</span></div>' : '<div class="exm-bal-check is-neq"><span>Не сходится на ' + fmt(Math.abs(aV - pV)) + '</span><span>' + fmt(aV) + ' ≠ ' + fmt(pV) + '</span></div>') : '';
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">АКТИВ</th><th style="width:115px">На 31.12</th><th class="ta-l">ПАССИВ</th><th style="width:115px">На 31.12</th></tr></thead><tbody>' +
+                '<tr class="is-sec"><td colspan="2">I. Внеоборотные активы</td><td colspan="2">III–V. Капитал и обязательства</td></tr>' +
+                '<tr><td class="ta-l">ОС нетто (125+65+43−23)</td><td>' + ci('os_n', 'тыс.') + '</td><td class="ta-l"><b>Итого III. Капитал</b> (80+40+2,4+18,6)</td><td>' + ci('t3', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">ДФВ нетто (32−9)</td><td>' + ci('dfv_n', 'тыс.') + '</td><td class="ta-l"><b>Итого IV. Долгосрочные</b> (кредит)</td><td>' + ci('t4', 'тыс.') + '</td></tr>' +
+                '<tr class="is-total"><td class="ta-l">Итого по разделу I</td><td>' + ci('t1', 'тыс.') + '</td><td class="ta-l"><b>Итого V. Краткосрочные</b> (120+87+50+12)</td><td>' + ci('t5', 'тыс.') + '</td></tr>' +
+                '<tr class="is-sec"><td colspan="4">II. Оборотные активы</td></tr>' +
+                '<tr><td class="ta-l">Запасы и РБП (20+67+10)</td><td>' + ci('inv', 'тыс.') + '</td><td class="ta-l" colspan="2" rowspan="3" style="color:#64748b">Проверка: III + IV + V = Баланс Пассив</td></tr>' +
+                '<tr><td class="ta-l">Дебиторка нетто (120+12−30)</td><td>' + ci('ar_n', 'тыс.') + '</td></tr>' +
+                '<tr><td class="ta-l">Деньги (20+78)</td><td>' + ci('cash', 'тыс.') + '</td></tr>' +
+                '<tr class="is-total"><td class="ta-l">Итого по разделу II</td><td>' + ci('t2', 'тыс.') + '</td><td class="ta-l"></td><td></td></tr>' +
+                '<tr class="is-total"><td class="ta-l">БАЛАНС (АКТИВ)</td><td>' + ci('b_totA', 'тыс.') + '</td><td class="ta-l">БАЛАНС (ПАССИВ)</td><td>' + ci('b_totP', 'тыс.') + '</td></tr>' +
+              '</tbody></table></div>' + balMsg;
+            }
+          }
+        ]
+      },
+      // Задача 3 (6 б.) — Проводки 385 200 с НДС 20% + 20% в производство
+      {
+        id: 's3', num: 3, page: '5', short: 'Проводки (385 200)', pts: 6, part: 'Часть 1. Финансовый учет',
+        title: 'Задача 3 (6 баллов). Проводки с НДС и отпуск 20% партии (Демо Smart LMS)',
+        renderIntro: function () {
+          return '<p class="exm-task-lead">1) Получена от поставщика партия рабочей одежды стоимостью <b>385 200 руб. (в т.ч. НДС 20%)</b>.<br>2) В отчетном периоде в производство отпущено <b>20% этой партии</b> материала.</p>';
+        },
+        fields: [
+          { k: 'p1_d', type: 'acct', exp: ['10'] }, { k: 'p1_k', type: 'acct', exp: ['60'] }, { k: 'p1_s', exp: 321000, tol: 5 },
+          { k: 'p2_d', type: 'acct', exp: ['19'] }, { k: 'p2_k', type: 'acct', exp: ['60'] }, { k: 'p2_s', exp: 64200, tol: 5 },
+          { k: 'p3_d', type: 'acct', exp: ['20'] }, { k: 'p3_k', type: 'acct', exp: ['10'] }, { k: 'p3_s', exp: 64200, tol: 5 }
+        ],
+        steps: [
+          {
+            id: 'd3_1', title: '1. Оприходование партии и выделение НДС',
+            explain: 'Очищаем 385 200 от НДС 20% (÷ 1,20 = 321 000 руб. → Дт 10 Кт 60). Сам НДС = 64 200 руб. (Дт 19 Кт 60).',
+            hint: '1) Дт 10 Кт 60 = 321 000 руб.\n2) Дт 19 Кт 60 = 64 200 руб.',
+            keys: ['p1_d', 'p1_k', 'p1_s', 'p2_d', 'p2_k', 'p2_s'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Операция</th><th style="width:78px">Дт</th><th style="width:78px">Кт</th><th style="width:140px">Сумма</th></tr></thead><tbody>' +
+                '<tr><td class="ta-l">1а. Оприходована спецодежда БЕЗ НДС</td><td>' + ci('p1_d', '10') + '</td><td>' + ci('p1_k', '60') + '</td><td>' + ci('p1_s', 'руб.') + '</td></tr>' +
+                '<tr><td class="ta-l">1б. Выделен входящий НДС 20%</td><td>' + ci('p2_d', '19') + '</td><td>' + ci('p2_k', '60') + '</td><td>' + ci('p2_s', 'руб.') + '</td></tr>' +
+              '</tbody></table></div>';
+            }
+          },
+          {
+            id: 'd3_2', title: '2. Отпуск 20% партии в производство',
+            bridge: '↓ 20% берем от чистой стоимости БЕЗ НДС (321 000), а не от 385 200!',
+            explain: 'Списываем в цех 20% от 321 000 = 64 200 руб.: Дт 20 Кт 10.',
+            hint: '321 000 × 20% = 64 200 руб. Проводка: Дт 20 Кт 10.',
+            keys: ['p3_d', 'p3_k', 'p3_s'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Операция</th><th style="width:78px">Дт</th><th style="width:78px">Кт</th><th style="width:140px">Сумма</th></tr></thead><tbody>' +
+                '<tr><td class="ta-l">2. Отпущено 20% партии в производство</td><td>' + ci('p3_d', '20') + '</td><td>' + ci('p3_k', '10') + '</td><td>' + ci('p3_s', 'руб.') + '</td></tr>' +
+              '</tbody></table></div>';
+            }
+          }
+        ]
+      },
+      // Задача 4 (6 б.) — Ошибки П/С/Н
+      {
+        id: 's4', num: 4, page: '6', short: 'Ошибки П/С/Н', pts: 6, part: 'Часть 1. Финансовый учет',
+        title: 'Задача 4 (6 баллов). Влияние ошибок на отчетность — П / С / Н (Демо Smart LMS)',
+        renderIntro: function () { return '<p class="exm-task-lead">Отметь <b>П</b> (завышено), <b>С</b> (занижено) или <b>Н</b> (не влияет) для 3 ошибок из официального демо-варианта.</p>'; },
+        fields: [
+          ['Н', 'С', 'П', 'П', 'Н', 'П'],
+          ['С', 'Н', 'С', 'Н', 'П', 'С'],
+          ['П', 'Н', 'П', 'Н', 'С', 'П']
+        ].reduce(function (acc, arr, ei) { arr.forEach(function (v, ri) { acc.push({ k: 'e' + ei + '_' + ri, type: 'psn', exp: v }); }); return acc; }, []),
+        steps: [
+          { d: 'Компания не начислила в расходы текущего периода абонентскую плату за ПО, учтенную ранее в составе РБП.', a: ['Н', 'С', 'П', 'П', 'Н', 'П'], w: 'Не списали РБП в расходы → Расходы занижены (С), Прибыль, Активы (РБП) и Капитал завышены (П).' },
+          { d: 'Компания не признала часть выручки, которая была ранее учтена в качестве предоплаты от заказчика.', a: ['С', 'Н', 'С', 'Н', 'П', 'С'], w: 'Аванс не перевели в выручку → Доходы, Прибыль и Капитал занижены (С), Обязательства завышены (П).' },
+          { d: 'Компания признала выручку в момент получения предоплаты за услуги, которые будут оказаны в будущем.', a: ['П', 'Н', 'П', 'Н', 'С', 'П'], w: 'Доходы, Прибыль и Капитал завышены (П), Обязательства (аванс) занижены (С).' }
+        ].map(function (er, ei) {
+          return {
+            id: 'de' + ei, title: 'Ошибка ' + (ei + 1) + ' из 3', explain: 'Разбери влияние ошибки ' + (ei + 1) + ' на 6 элементов отчетности.', hint: er.w + '\n' + psnRows.map(function (rn, ri) { return rn + ': ' + er.a[ri]; }).join(', '),
+            keys: psnRows.map(function (_, ri) { return 'e' + ei + '_' + ri; }),
+            render: function (ci) {
+              return '<p class="exm-task-lead"><b>Ошибка ' + (ei + 1) + ':</b> ' + er.d + '</p><div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Элемент</th><th style="width:160px">П / С / Н</th></tr></thead><tbody>' +
+                psnRows.map(function (rn, ri) { return '<tr><td class="ta-l">' + rn + '</td><td class="ta-c">' + ci('e' + ei + '_' + ri) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+            }
+          };
+        })
+      },
+      // Задача 5 (6 б.) — ОС 260 / 20 / 12 лет → 6 лет / 10
+      {
+        id: 's5', num: 5, page: '7', short: 'Амортизация ОС', pts: 6, part: 'Часть 1. Финансовый учет',
+        title: 'Задача 5 (6 баллов). Амортизация производственного оборудования с пересмотром (Демо Smart LMS)',
+        renderIntro: function () {
+          return '<p class="exm-task-lead">31.01.2022 поставлено на учет производственное оборудование: ПС = <b>260 тыс. руб.</b>, ЛС = <b>20 тыс. руб.</b>, СПИ = <b>12 лет</b> (линейный).<br>31.01.2023 пересмотрено: новый СПИ = <b>6 лет</b>, новая ЛС = <b>10 тыс. руб.</b></p>';
+        },
+        fields: [
+          { k: 'dt', type: 'acct', exp: ['20', '25'] }, { k: 'kt', type: 'acct', exp: ['02'] }, { k: 'mo1', exp: 1667, tol: 5 },
+          { k: 'acc_apr', exp: [31500, 29583], tol: 30 }, { k: 'nbv_aug', exp: [213167, 217639], tol: 30 }
+        ],
+        steps: [
+          {
+            id: 'd5_1', title: '1. Проводка за сентябрь 2022 (в рублях)',
+            explain: 'В месяц до пересмотра = (260 000 − 20 000) ÷ 144 мес. = 1 667 руб. Оборудование производственное → Дт 20 Кт 02.',
+            hint: '240 000 ÷ 144 = 1 667 руб. Дт 20 Кт 02.',
+            keys: ['dt', 'kt', 'mo1'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Операция</th><th style="width:76px">Дт</th><th style="width:76px">Кт</th><th style="width:140px">Сумма, руб.</th></tr></thead><tbody><tr><td class="ta-l">Амортизация за сентябрь 2022</td><td>' + ci('dt', '20') + '</td><td>' + ci('kt', '02') + '</td><td>' + ci('mo1', 'руб.') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd5_2', title: '2. Накопленная на 30.04.2023 и остаточная на 31.08.2023',
+            bridge: '↓ За 1-й год (фев 22 – янв 23) накоплено 20 000 руб., остаточная = 240 000 руб.',
+            explain: 'Оставшийся СПИ = 5 лет (60 мес.): новая ставка = (240 000 − 10 000) ÷ 60 = 3 833,33 руб./мес. На 30.04 (+3 мес.): 20 000 + 11 500 = 31 500. На 31.08 (+7 мес.): 260 000 − 46 833 = 213 167 руб. (Принимаются оба толкования: 5 или 6 оставшихся лет.)',
+            hint: 'На 30.04.23: 31 500 руб. (или 29 583 при 6 оставшихся годах)\nНа 31.08.23: 213 167 руб. (или 217 639)',
+            keys: ['acc_apr', 'nbv_aug'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Накопленная амортизация на 30.04.2023, руб.</td><td style="width:170px">' + ci('acc_apr', 'руб.') + '</td></tr><tr><td class="ta-l">Остаточная стоимость на 31.08.2023, руб.</td><td>' + ci('nbv_aug', 'руб.') + '</td></tr></tbody></table></div>';
+            }
+          }
+        ]
+      },
+      // Задача 6 (6 б.) — Кредит 730 тыс., 18 мес., 12%, в балансе ТЕЛО + ПРОЦЕНТЫ = 803 тыс.!
+      {
+        id: 's6', num: 6, page: '8', short: 'Кредит (803 тыс.)', pts: 6, part: 'Часть 1. Финансовый учет',
+        title: 'Задача 6 (6 баллов). Кредит 730 тыс. (проценты в конце срока → 803 тыс. в балансе!)',
+        renderIntro: function () {
+          return '<p class="exm-task-lead"><b>01.06.2023</b> получен долгосрочный кредит на <b>18 месяцев</b> в размере <b>730 000 руб.</b> под <b>12% годовых</b>. Проценты начисляются ежемесячно, а выплачиваются единовременно в конце срока вместе с телом.</p>';
+        },
+        fields: [
+          { k: 'c1_d', type: 'acct', exp: ['51'] }, { k: 'c1_k', type: 'acct', exp: ['67'] }, { k: 'c1_s', exp: 730000, tol: 10 },
+          { k: 'c2_d', type: 'acct', exp: ['91'] }, { k: 'c2_k', type: 'acct', exp: ['67'] }, { k: 'c2_s', exp: 51100, tol: 10 },
+          { k: 'bal_mar', exp: 803000, tol: 10 }, { k: 'bal_sec', type: 'select', exp: '5', optPairs: [['4', 'Раздел IV (Долгосрочные)'], ['5', 'Раздел V (Краткосрочные — осталось 8 мес. ≤ 12)']] }
+        ],
+        steps: [
+          {
+            id: 'd6_1', title: '1. Проводки на 01.06.2023 и 31.12.2023',
+            explain: '01.06: получен кредит (Дт 51 Кт 67 = 730 000). На 31.12 прошло ровно 7 месяцев (июнь–декабрь): 730 000 × 12% × 7/12 = 51 100 руб. (Дт 91 Кт 67).',
+            hint: '01.06.23: Дт 51 Кт 67 = 730 000\n31.12.23 (7 мес.): Дт 91 Кт 67 = 51 100 руб.',
+            keys: ['c1_d', 'c1_k', 'c1_s', 'c2_d', 'c2_k', 'c2_s'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th>Дата</th><th class="ta-l">Операция</th><th style="width:72px">Дт</th><th style="width:72px">Кт</th><th style="width:135px">Сумма, руб.</th></tr></thead><tbody>' +
+                '<tr><td class="ta-c">01.06.23</td><td class="ta-l">Получение кредита</td><td>' + ci('c1_d', '51') + '</td><td>' + ci('c1_k', '67') + '</td><td>' + ci('c1_s', 'руб.') + '</td></tr>' +
+                '<tr><td class="ta-c">31.12.23</td><td class="ta-l">Проценты за 7 мес. (июн–дек)</td><td>' + ci('c2_d', '91') + '</td><td>' + ci('c2_k', '67') + '</td><td>' + ci('c2_s', 'руб.') + '</td></tr>' +
+              '</tbody></table></div>';
+            }
+          },
+          {
+            id: 'd6_2', title: '2. Задолженность в балансе на 31.03.2024 (главная ловушка!)',
+            bridge: '↓ Проценты еще НЕ выплачены → они сидят в общей задолженности вместе с телом!',
+            explain: 'С 01.06.2023 по 31.03.2024 прошло ровно 10 месяцев → накоплено процентов 730 000 × 12% × 10/12 = 73 000 руб. Вся задолженность = 730 000 + 73 000 = 803 000 руб. И до погашения осталось 8 месяцев (≤ 12) → Раздел V!',
+            hint: '730 000 + 73 000 = 803 000 руб.; Раздел V (Краткосрочные).',
+            keys: ['bal_mar', 'bal_sec'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Общая задолженность в балансе на 31.03.2024, руб.</td><td style="width:190px">' + ci('bal_mar', 'руб.') + '</td></tr><tr><td class="ta-l">Раздел баланса на 31.03.2024</td><td>' + ci('bal_sec') + '</td></tr></tbody></table></div>';
+            }
+          }
+        ]
+      },
+      // Задача 7 (3 б.) — Нормативная ставка ОПР (Обувь)
+      {
+        id: 's7', num: 7, page: '9', short: 'Ставка ОПР (обувь)', pts: 3, part: 'Часть 2. Управленческий учет',
+        title: 'Задача 7 (3 балла). Нормативный коэффициент ОПР и себестоимость пары обуви (Демо Smart LMS)',
+        renderIntro: function () {
+          return '<p class="exm-task-lead">Затраты на 1 пару обуви: кожа и материалы = <b>4 500 руб.</b>, труд обувщиков = <b>9 500 руб.</b> Плановые ОПР = <b>75 000 руб.</b>, база распределения — плановая ЗП обувщиков = <b>28 500 руб.</b></p>';
+        },
+        fields: [{ k: 'k_opr', exp: [2.63, 263.16], tol: 0.05 }, { k: 'cost', exp: 39000, tol: 20 }],
+        steps: [
+          {
+            id: 'd7_1', title: '1. Коэффициент распределения ОПР',
+            explain: 'Делим плановые ОПР (75 000) на плановую базу ЗП (28 500) = 2,6316 руб. ОПР на каждый рубль зарплаты (или 263,16%).',
+            hint: '75 000 ÷ 28 500 = 2,63 (или 263,16%).',
+            keys: ['k_opr'],
+            render: function (ci) { return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Нормативный коэффициент ОПР (руб./руб. ЗП)</td><td style="width:170px">' + ci('k_opr', 'напр. 2,63') + '</td></tr></tbody></table></div>'; }
+          },
+          {
+            id: 'd7_2', title: '2. Нормативная себестоимость 1 пары обуви',
+            bridge: '↓ Умножаем ставку ОПР (75 000 / 28 500) на труд 1 пары (9 500) = ровно 25 000 руб. ОПР!',
+            explain: 'Складываем Материалы (4 500) + Труд (9 500) + ОПР на 1 пару (25 000) = 39 000 руб.',
+            hint: '4 500 + 9 500 + (75 000 ÷ 28 500) × 9 500 = 4 500 + 9 500 + 25 000 = 39 000 руб.',
+            keys: ['cost'],
+            render: function (ci) { return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr class="is-total"><td class="ta-l">Нормативная себестоимость 1 пары обуви, руб.</td><td style="width:170px">' + ci('cost', 'руб.') + '</td></tr></tbody></table></div>'; }
+          }
+        ]
+      },
+      // Задача 8 (6 б.) — Попередельная с продажей 50% после 2-го цеха!
+      {
+        id: 's8', num: 8, page: '10', short: 'Попередельная (50%)', pts: 6, part: 'Часть 2. Управленческий учет',
+        title: 'Задача 8 (6 баллов). ООО «Мебельный мир» — продажа половины полуфабрикатов после 2-го передела',
+        renderIntro: function () {
+          return '<p class="exm-task-lead">1-й передел: древесина <b>180 тыс.</b> + добавленные затраты <b>60 тыс.</b> 2-й передел: добавленные <b>40 тыс.</b> <b>Ловушка:</b> после 2-го передела <b>половина</b> каркасов продается на сторону, остальные идут в 3-й передел (добавленные <b>30 тыс.</b>).</p>';
+        },
+        fields: [{ k: 'p1', exp: 240 }, { k: 'p2', exp: 280 }, { k: 'p3', exp: 170 }],
+        steps: [
+          {
+            id: 'd8_1', title: '1. Передел 1 и Передел 2',
+            explain: 'Передел 1 = сырье 180 + обработка 60 = 240 тыс. Передел 2 = 240 + 40 = 280 тыс.',
+            hint: 'Передел 1 = 240 тыс.; Передел 2 = 280 тыс.',
+            keys: ['p1', 'p2'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr><td class="ta-l">Себестоимость полуфабриката 1-го передела, тыс. руб.</td><td style="width:165px">' + ci('p1', 'тыс.') + '</td></tr><tr><td class="ta-l">Себестоимость полуфабриката 2-го передела, тыс. руб.</td><td>' + ci('p2', 'тыс.') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd8_2', title: '2. Передел 3 (переходит только ПОЛОВИНА!)',
+            bridge: '↓ Половина (140 тыс.) ушла на продажу → в 3-й передел передаем только 280 ÷ 2 = 140 тыс.!',
+            explain: 'К половине стоимости 2-го передела (140 тыс.) добавляем затраты 3-го передела (30 тыс.) = 170 тыс. руб.',
+            hint: '280 ÷ 2 + 30 = 140 + 30 = 170 тыс. руб.',
+            keys: ['p3'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><tbody><tr class="is-total"><td class="ta-l">Себестоимость продукции 3-го передела, тыс. руб.</td><td style="width:165px">' + ci('p3', 'тыс.') + '</td></tr></tbody></table></div>';
+            }
+          }
+        ]
+      },
+      // Задача 9 (6 б.) — Двухсценарный CVP (МеталлТек)
+      {
+        id: 's9', num: 9, page: '11', short: 'CVP (2 сценария)', pts: 6, part: 'Часть 2. Управленческий учет',
+        title: 'Задача 9 (6 баллов). «МеталлТек» — CVP и сценарий снижения расхода стали на 20% + рост труда на 15%',
+        renderIntro: function () {
+          return '<p class="exm-task-lead">На 1 деталь: сталь <b>8 кг × 120 руб.</b>, труд <b>300 руб.</b>, энергия <b>50 руб.</b>, сбыт <b>30 руб.</b> Постоянные в месяц: амортизация <b>60 000</b> + прочие <b>15 000</b>. Целевая прибыль = <b>100 000 руб.</b>, цена = <b>2 200 руб.</b></p>';
+        },
+        fields: [
+          { k: 'be1', exp: [88, 87], tol: 1 }, { k: 'tgt1', exp: [204, 203], tol: 1 },
+          { k: 'be2', exp: [69, 68], tol: 1 }, { k: 'tgt2', exp: [161, 160], tol: 1 }
+        ],
+        steps: [
+          {
+            id: 'd9_1', title: '1. Базовый сценарий (ТБ и целевой объем)',
+            explain: 'Переменные = 8×120 + 300 + 50 + 30 = 1 340 руб. Постоянные = 75 000. МД = 2 200 − 1 340 = 860 руб. ТБ = 75 000 ÷ 860 ≈ 88 шт. Целевой = (75 000 + 100 000) ÷ 860 ≈ 204 шт.',
+            hint: 'ТБ = 87,2 → 88 шт.; Целевой = 203,5 → 204 шт.',
+            keys: ['be1', 'tgt1'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th>Точка безубыточности (база), шт.</th><th>Объем для прибыли 100 тыс. (база), шт.</th></tr></thead><tbody><tr><td>' + ci('be1', 'шт.') + '</td><td>' + ci('tgt1', 'шт.') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd9_2', title: '2. После внедрения технологий (−20% стали, +15% производительность труда)',
+            bridge: '↓ Ловушка: рост производительности труда на 15% означает ЗП = 300 ÷ 1,15 = 260,87 руб. (а не ×0,85)!',
+            explain: 'Новая сталь = 960 × 0,8 = 768 руб.; новый труд = 300 ÷ 1,15 = 260,87 руб. Итого переменные = 768 + 260,87 + 50 + 30 = 1 108,87 руб. → новый МД = 1 091,13 руб.',
+            hint: 'Новая ТБ = 75 000 ÷ 1 091,13 = 68,7 → 69 шт.\nНовый целевой = 175 000 ÷ 1 091,13 = 160,4 → 161 шт.',
+            keys: ['be2', 'tgt2'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th>Новая ТБ, шт.</th><th>Новый целевой объем, шт.</th></tr></thead><tbody><tr><td>' + ci('be2', 'шт.') + '</td><td>' + ci('tgt2', 'шт.') + '</td></tr></tbody></table></div>';
+            }
+          }
+        ]
+      },
+      // Задача 10 (15 б.) — СтройИнк Q1–Q4 (15% ГП, 25% Материалы X и Y!)
+      {
+        id: 's10', num: 10, page: '12–13', short: 'Бюджеты «СтройИнк»', pts: 15, part: 'Часть 2. Управленческий учет',
+        title: 'Задача 10 (15 баллов). «СтройИнк» — поквартальные бюджеты (15% ГП и 25% материалы!)',
+        renderIntro: function () {
+          return '<p class="exm-task-lead">Продажи по кварталам: Q1 — <b>8 000</b>, Q2 — <b>12 000</b>, Q3 — <b>10 000</b>, Q4 — <b>15 000 шт.</b> по цене <b>7 000 руб.</b> Конечный запас ГП = <b>15%</b> продаж след. квартала (нач. Q1 = <b>500 шт.</b>, Q4 = 0). Нормы на 1 шт.: <b>4 кг X</b> и <b>5 кг Y</b>; нач. Q1: X = <b>10 000 кг</b>, Y = <b>8 000 кг</b>; конечный запас материалов = <b>25%</b> потребности след. квартала (Q4 = 0).</p>';
+        },
+        fields: [
+          { k: 'r1', exp: 56 }, { k: 'r2', exp: 84 }, { k: 'r3', exp: 70 }, { k: 'r4', exp: 105 }, { k: 'rt', exp: 315 },
+          { k: 'p1', exp: 9300 }, { k: 'p2', exp: 11700 }, { k: 'p3', exp: 10750 }, { k: 'p4', exp: 12750 },
+          { k: 'bx1', exp: 38900 }, { k: 'bx2', exp: 45850 }, { k: 'bx3', exp: 45000 }, { k: 'bx4', exp: 38250 },
+          { k: 'by1', exp: 53125, tol: 5 }, { k: 'by2', exp: 57312, tol: 5 }, { k: 'by3', exp: 56250, tol: 5 }, { k: 'by4', exp: 47813, tol: 5 }
+        ],
+        steps: [
+          {
+            id: 'd10_1', title: '1. Прогноз продаж (млн руб.)',
+            explain: 'Умножаем продажи кварталов на 7 000 руб. и переводим в млн руб.: Q1 = 56, Q2 = 84, Q3 = 70, Q4 = 105, Итого = 315 млн руб.',
+            hint: '56 / 84 / 70 / 105 / Итого 315 млн руб.',
+            keys: ['r1', 'r2', 'r3', 'r4', 'rt'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th></th><th>1-й кв.</th><th>2-й кв.</th><th>3-й кв.</th><th>4-й кв.</th><th>Итого</th></tr></thead><tbody><tr><td class="ta-l"><b>Продажи, млн руб.</b></td><td>' + ci('r1', 'млн') + '</td><td>' + ci('r2', 'млн') + '</td><td>' + ci('r3', 'млн') + '</td><td>' + ci('r4', 'млн') + '</td><td>' + ci('rt', 'млн') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd10_2', title: '2. Производственный бюджет (норматив ГП = 15%)',
+            bridge: '↓ Конечный запас ГП = 15% продаж след. квартала: 1800 / 1500 / 2250 / 0',
+            explain: 'Выпуск = Продажи + Кон. запас (15% след. кв.) − Нач. запас.',
+            hint: 'Q1: 8000+1800−500 = 9 300\nQ2: 12000+1500−1800 = 11 700\nQ3: 10000+2250−1500 = 10 750\nQ4: 15000+0−2250 = 12 750',
+            keys: ['p1', 'p2', 'p3', 'p4'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th></th><th>1-й кв.</th><th>2-й кв.</th><th>3-й кв.</th><th>4-й кв.</th></tr></thead><tbody><tr class="is-total"><td class="ta-l">Планируемое производство, ед.</td><td>' + ci('p1', 'шт.') + '</td><td>' + ci('p2', 'шт.') + '</td><td>' + ci('p3', 'шт.') + '</td><td>' + ci('p4', 'шт.') + '</td></tr></tbody></table></div>';
+            }
+          },
+          {
+            id: 'd10_3', title: '3. Бюджет закупок материалов X и Y (норматив сырья = 25%!)',
+            bridge: '↓ Внимание: для сырья процент ДРУГОЙ — 25% потребности след. квартала (4 кг X и 5 кг Y на 1 шт.)!',
+            explain: 'Потребность X = Выпуск × 4 кг (37 200 / 46 800 / 43 000 / 51 000). Потребность Y = Выпуск × 5 кг (46 500 / 58 500 / 53 750 / 63 750). Закупка = Потребность + 25% след. кв. − Нач. запас.',
+            hint: 'Закупки X: 38 900 / 45 850 / 45 000 / 38 250 кг\nЗакупки Y: 53 125 / 57 312 / 56 250 / 47 813 кг',
+            keys: ['bx1', 'bx2', 'bx3', 'bx4', 'by1', 'by2', 'by3', 'by4'],
+            render: function (ci) {
+              return '<div class="exm-tbl-scroll"><table class="exm-tbl"><thead><tr><th class="ta-l">Закупки материалов, кг</th><th>1-й кв.</th><th>2-й кв.</th><th>3-й кв.</th><th>4-й кв.</th></tr></thead><tbody>' +
+                '<tr><td class="ta-l">Материал X (4 кг/шт.)</td><td>' + ci('bx1', 'кг') + '</td><td>' + ci('bx2', 'кг') + '</td><td>' + ci('bx3', 'кг') + '</td><td>' + ci('bx4', 'кг') + '</td></tr>' +
+                '<tr><td class="ta-l">Материал Y (5 кг/шт.)</td><td>' + ci('by1', 'кг') + '</td><td>' + ci('by2', 'кг') + '</td><td>' + ci('by3', 'кг') + '</td><td>' + ci('by4', 'кг') + '</td></tr>' +
+              '</tbody></table></div>';
+            }
+          }
+        ]
+      }
+    ];
+  }
+
   /* ===================== ПРОВЕРКА ПОЛЕЙ ===================== */
   function checkField(f, val) {
     if (val == null || String(val).trim() === '') return false;
@@ -1139,8 +1541,11 @@
     }
     var n = parseNum(val);
     if (isNaN(n)) return false;
-    var tol = f.tol != null ? f.tol : Math.max(0.5, Math.abs(f.exp) * 0.005);
-    return Math.abs(n - f.exp) <= tol;
+    var exps = Array.isArray(f.exp) ? f.exp : [f.exp];
+    return exps.some(function (e) {
+      var tol = f.tol != null ? f.tol : Math.max(0.5, Math.abs(e) * 0.005);
+      return Math.abs(n - e) <= tol;
+    });
   }
 
   function displayExp(f) {
@@ -1150,13 +1555,13 @@
       var found = (f.optPairs || []).find(function (p) { return p[0] === f.exp; });
       return found ? found[1] : f.exp;
     }
-    return fmt(f.exp);
+    return fmt(Array.isArray(f.exp) ? f.exp[0] : f.exp);
   }
 
   function rawExp(f) {
     if (f.type === 'psn' || f.type === 'select') return f.exp;
     if (f.type === 'acct') return Array.isArray(f.exp) ? f.exp[0] : f.exp;
-    return String(f.exp);
+    return String(Array.isArray(f.exp) ? f.exp[0] : f.exp);
   }
 
   /* ===================== КОНТРОЛЛЕР ===================== */
@@ -1164,7 +1569,12 @@
     var root = document.getElementById('exam-sheets-root');
     if (!root) return;
 
-    var allConfigs = CLEAN_CONFIGS.slice();
+    var DEMO_CONFIG = {
+      id: 'demo', num: 'Д',
+      label: 'Демо-вариант из Smart LMS (Дурасова А.А. · 10 задач, 80 б.)',
+      customBuilder: buildOfficialDemoSheets
+    };
+    var allConfigs = [DEMO_CONFIG].concat(CLEAN_CONFIGS);
     if (Array.isArray(window.FINUCH_EXTRA_EXAM_VARIANTS)) {
       allConfigs = window.FINUCH_EXTRA_EXAM_VARIANTS.concat(allConfigs);
     }
@@ -1241,7 +1651,7 @@
         earned += scoreSheet(sh).earned;
       });
       earned = r2(earned);
-      return { earned: earned, maxPts: maxPts, pct: maxPts ? Math.round((earned / maxPts) * 100) : 0, grade: scoreToGrade(earned) };
+      return { earned: earned, maxPts: maxPts, pct: maxPts ? Math.round((earned / maxPts) * 100) : 0, grade: scoreToGrade(earned, maxPts) };
     }
 
     function makeCellRenderer(sheet, ans, showVerdict) {
@@ -1282,7 +1692,7 @@
 
     function render() {
       var cfg = getActiveConfig();
-      var sheets = buildSheetsFromConfig(cfg);
+      var sheets = typeof cfg.customBuilder === 'function' ? cfg.customBuilder() : buildSheetsFromConfig(cfg);
       var sheet = sheets[activeSheetIdx] || sheets[0];
       var ans = getAnsBucket(sheet.id);
       var tot = scoreAll(sheets);
@@ -1653,6 +2063,7 @@
   window.FinuchExamSheets = {
     CLEAN_CONFIGS: CLEAN_CONFIGS,
     buildSheetsFromConfig: buildSheetsFromConfig,
+    buildOfficialDemoSheets: buildOfficialDemoSheets,
     fmt: fmt,
     r2: r2,
     init: initExamSheets
