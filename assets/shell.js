@@ -1,4 +1,4 @@
-/* FinUU · НИУ ВШЭ — Unified 2-Zone LMS Shell, FinuchLMS State API, Glossary & FX */
+/* FinUU, НИУ ВШЭ — Unified 2-Zone LMS Shell, FinuchLMS State API, Glossary & FX */
 (function () {
   'use strict';
 
@@ -9,11 +9,11 @@
   var TOOL_PAGES = {
     'exam.html': {
       title: 'Экзамен на бланке',
-      ctx: '10 печатных листов · 100 б. · с нуля и 120 мин'
+      ctx: '10 печатных листов, по шагам и 120 мин'
     },
     'simulator.html': {
       title: 'Симулятор учета',
-      ctx: 'Модули М1–М5 · Дт/Кт, ОСВ, CVP и БДДС'
+      ctx: 'Модули М1–М5, Дт/Кт, ОСВ, CVP и БДДС'
     },
     'trainer.html': {
       title: 'Тренажер',
@@ -21,11 +21,11 @@
     },
     'prokachka.html': {
       title: 'Прокачка по темам',
-      ctx: 'Квизы по темам 1–7 · до 3 звезд'
+      ctx: 'Квизы по темам 1–7, до 3 звезд'
     },
     'cvm.html': {
       title: 'Деловая игра ЦВМ',
-      ctx: '10 шагов · до 4 баллов в оценку ВШЭ'
+      ctx: '10 шагов, до 4 баллов в оценку ВШЭ'
     }
   };
 
@@ -532,9 +532,9 @@
     var page = currentPage();
     var prog = getProgress();
     if (page === 'exam.html') {
-      metaEl.textContent = '10 листов · 100 б.';
+      metaEl.textContent = '10 листов, 100 б.';
     } else if (page === 'trainer.html') {
-      metaEl.textContent = prog.solver.done + '/' + prog.solver.total + ' задач · ' + prog.grade.examPts + '/80 б.';
+      metaEl.textContent = prog.solver.done + '/' + prog.solver.total + ' задач, ' + prog.grade.examPts + '/80 б.';
     } else if (page === 'prokachka.html') {
       metaEl.textContent = prog.prokachka.stars + '/' + prog.prokachka.maxStars + ' зв.';
     } else if (page === 'cvm.html') {
@@ -550,7 +550,7 @@
     var prog = getProgress();
     var btns = document.querySelectorAll('.fsh-top-summary');
     for (var i = 0; i < btns.length; i++) {
-      btns[i].innerHTML = '<span class="fsh-sum-lbl">Сводка · </span>' + prog.overall + '%';
+      btns[i].innerHTML = '<span class="fsh-sum-lbl">Сводка: </span>' + prog.overall + '%';
     }
   }
 
@@ -562,7 +562,7 @@
     return (
       '<div class="lms-topbar-r">' +
         (extraHtml || '') +
-        '<button type="button" class="fsh-top-btn fsh-top-summary" data-fsh-open-summary="1" title="Открыть общую сводку прогресса ФиУУ"><span class="fsh-sum-lbl">Сводка · </span>' + prog.overall + '%</button>' +
+        '<button type="button" class="fsh-top-btn fsh-top-summary" data-fsh-open-summary="1" title="Открыть общую сводку прогресса ФиУУ"><span class="fsh-sum-lbl">Сводка: </span>' + prog.overall + '%</button>' +
         '<button type="button" class="fsh-top-icon" data-finuch-theme-toggle="icon" aria-label="' + title + '" title="' + title + '">' + icon + '</button>' +
       '</div>'
     );
@@ -591,8 +591,8 @@
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
           '<a class="lms-topbar-back" data-nav-key="course" href="' + courseHref + '">← Мой курс</a>' +
-          '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
-          '<span class="lms-topbar-title">' + meta.num + ' · ' + meta.short + '</span>' +
+          '<span class="lms-topbar-sep" aria-hidden="true">/</span>' +
+          '<span class="lms-topbar-title">' + meta.num + ', ' + meta.short + '</span>' +
         '</div>' +
         renderTopbarRight('');
       var backCourse = bar.querySelector('.lms-topbar-back[data-nav-key="course"]');
@@ -603,7 +603,7 @@
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
           '<a class="lms-topbar-back" data-nav-key="home" href="' + homeHref + '">← Главная</a>' +
-          '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
+          '<span class="lms-topbar-sep" aria-hidden="true">/</span>' +
           '<span class="lms-topbar-title">' + VIEW_TITLES[viewParam] + '</span>' +
         '</div>' +
         renderTopbarRight('');
@@ -614,17 +614,17 @@
       bar.classList.remove('lms-topbar-tool');
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
-          '<span class="lms-topbar-ctx">ФиУУ · ВШБ НИУ ВШЭ</span>' +
+          '<span class="lms-topbar-ctx">ФиУУ, ВШБ НИУ ВШЭ</span>' +
         '</div>' +
         renderTopbarRight('');
       bindTopbarActions(bar);
     } else {
-      var info = TOOL_PAGES[page] || { title: 'ФиУУ · ВШЭ', ctx: '' };
+      var info = TOOL_PAGES[page] || { title: 'ФиУУ ВШЭ', ctx: '' };
       bar.classList.add('lms-topbar-tool');
       bar.innerHTML =
         '<div class="lms-topbar-l">' +
           '<a class="lms-topbar-back" href="' + homeHref + '">← Главная</a>' +
-          '<span class="lms-topbar-sep" aria-hidden="true">·</span>' +
+          '<span class="lms-topbar-sep" aria-hidden="true">/</span>' +
           '<span class="lms-topbar-title">' + info.title + '</span>' +
         '</div>' +
         renderTopbarRight('<span class="lms-topbar-meta lms-mono" id="fsh-tool-meta"></span>');
@@ -701,12 +701,12 @@
         '<div class="fsh-sum-kpi"><b class="lms-mono">' + p.prokachka.xp + '</b><span>Опыт XP</span></div>' +
       '</div>' +
       '<div class="fsh-sum-rows">' +
-        barRow('Курс · Темы 1–7', p.doneTopics + '/' + p.totalTopics + ' тем (' + p.topicsPct + '%)', p.topicsPct, 'index.html?view=course') +
+        barRow('Курс, Темы 1–7', p.doneTopics + '/' + p.totalTopics + ' тем (' + p.topicsPct + '%)', p.topicsPct, 'index.html?view=course') +
         barRow('План подготовки (чеклист)', p.plan.done + '/' + p.plan.total + ' шагов', p.plan.pct, 'index.html?view=plan') +
-        barRow('Прокачка по темам', p.prokachka.pct + '% · ' + p.prokachka.stars + ' зв.', p.prokachka.pct, 'prokachka.html') +
+        barRow('Прокачка по темам', p.prokachka.pct + '%, ' + p.prokachka.stars + ' зв.', p.prokachka.pct, 'prokachka.html') +
         barRow('Симулятор учета (М1–М5)', p.simulator.pct + '%', p.simulator.pct, 'simulator.html') +
         barRow('16 задач КР1 и экзамена', p.solver.done + '/' + p.solver.total + ' задач', solvePct, 'trainer.html#solve') +
-        barRow('Экзамен на бланке (10 листов)', 'Точные таблицы ВШЭ · 100 б.', examPct, 'exam.html') +
+        barRow('Экзамен на бланке (10 листов)', 'Точные таблицы ВШЭ, 100 б.', examPct, 'exam.html') +
         barRow('Итоговый экзамен (80 б.)', p.grade.examPts + '/80 б.', examPct, 'trainer.html#exam') +
         barRow('Деловая игра ЦВМ', p.cvm.done + '/10 шагов', cvmPct, 'cvm.html') +
       '</div>' +
@@ -888,14 +888,14 @@
       rail.id = 'fsh-rail';
       rail.setAttribute('aria-label', 'Навигация по курсу');
       rail.innerHTML =
-        '<a class="fsh-brand" href="' + withEmbed('index.html') + '" title="ФиУУ · ВШЭ — Главная">' +
+        '<a class="fsh-brand" href="' + withEmbed('index.html') + '" title="ФиУУ ВШЭ — Главная">' +
           '<img class="fsh-brand-mark" src="assets/hse-logo.svg" alt="" width="40" height="40">' +
-          '<span class="fsh-brand-word">ФиУУ · ВШЭ</span>' +
+          '<span class="fsh-brand-word">ФиУУ ВШЭ</span>' +
         '</a>' +
         '<nav class="fsh-rail-nav" aria-label="Разделы курса">' + railLinks + '</nav>' +
         '<div class="fsh-rail-foot">' +
           '<div class="fsh-rail-status">' +
-            '<div class="fsh-status-me"><i class="fsh-status-dot" aria-hidden="true"></i><b>ВШБ НИУ ВШЭ · ФиУУ 2026</b></div>' +
+            '<div class="fsh-status-me"><i class="fsh-status-dot" aria-hidden="true"></i><b>ВШБ НИУ ВШЭ, ФиУУ 2026</b></div>' +
             '<a class="fsh-status-prog" id="fsh-rail-pocket" href="' + withEmbed('index.html?topic=1&step=1') + '">' +
               '<span class="fsh-status-meta">' +
                 '<span class="fsh-pocket-topic">0 из 9 тем</span>' +

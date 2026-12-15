@@ -1,4 +1,4 @@
-/* FinUU · НИУ ВШЭ — LMS App Router & Views (Главная / Мой курс · 3D-тропа / Конспект темы) */
+/* FinUU — НИУ ВШЭ — LMS App Router & Views (Главная / Мой курс — 3D-тропа / Конспект темы) */
 (function () {
   'use strict';
 
@@ -23,10 +23,10 @@
       desc: 'Баланс, ОФР, ОДДС, метод начисления и кассовый метод, принципы финансового учета.',
       crowTip: 'Сверь равенство Активы = Обязательства + Капитал перед переходом к задачам.',
       simHref: 'simulator.html#m1',
-      simTitle: 'Симулятор · Модуль М1',
+      simTitle: 'Симулятор — Модуль М1',
       simDesc: 'Проводки, двойная запись и сборка баланса на сквозном кейсе.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Тема 1',
+      pkTitle: 'Прокачка — Тема 1',
       pkDesc: 'Короткий квиз по базовым принципам учета на 3 звезды.',
       trainerTaskHint: 'Задачи на баланс, ОФР и метод начисления'
     },
@@ -43,10 +43,10 @@
       desc: 'Основные средства (ФСБУ 6/2020), НМА (ФСБУ 14/2022), первоначальная стоимость и амортизация.',
       crowTip: 'Вычитай ликвидационную стоимость перед расчетом амортизации по ФСБУ 6/2020.',
       simHref: 'simulator.html#m3',
-      simTitle: 'Симулятор · Модуль М3',
+      simTitle: 'Симулятор — Модуль М3',
       simDesc: 'Амортизация, остаточная стоимость ОС и ее влияние на ОФР и баланс.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Внеоборотные активы',
+      pkTitle: 'Прокачка — Внеоборотные активы',
       pkDesc: 'Проверь расчет первоначальной стоимости и 3 способа амортизации.',
       trainerTaskHint: 'Задачи по ФСБУ 6/2020, ФСБУ 14/2022 и НДС 22%'
     },
@@ -63,10 +63,10 @@
       desc: 'Запасы по ФСБУ 5/2019, оценка ФИФО и по средней, чистая цена продажи, дебиторка и НДС 22%.',
       crowTip: 'Сравнивай себестоимость запасов с ЧЦП и бери меньшую величину на отчетную дату.',
       simHref: 'simulator.html#m2',
-      simTitle: 'Симулятор · Модуль М2',
+      simTitle: 'Симулятор — Модуль М2',
       simDesc: 'Матрица влияния ошибок П/С/Н на прибыль, запасы и активы баланса.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Оборотные активы',
+      pkTitle: 'Прокачка — Оборотные активы',
       pkDesc: 'Быстрый тест по ФИФО, средней стоимости, резерву и НДС 22%.',
       trainerTaskHint: 'Задачи по запасам ФИФО/средней и матрице П/С/Н'
     },
@@ -83,10 +83,10 @@
       desc: 'Кредиты, резервы, выручка, налог на прибыль 25%, нераспределенная прибыль и структура капитала.',
       crowTip: 'Проверь остаток нераспределенной прибыли на начало периода — частая точка расхождения баланса.',
       simHref: 'simulator.html#m2',
-      simTitle: 'Симулятор · Модуль М2',
+      simTitle: 'Симулятор — Модуль М2',
       simDesc: 'Проверка балансового уравнения и матрицы П/С/Н при ошибках в обязательствах.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Обязательства и капитал',
+      pkTitle: 'Прокачка — Обязательства и капитал',
       pkDesc: 'Закрепи счета капитала, резервы и расчет налога на прибыль 25%.',
       trainerTaskHint: 'Задачи на обязательства, капитал и тренировочный вариант Модуля 1'
     },
@@ -104,10 +104,10 @@
       desc: 'Коэффициенты ликвидности и рентабельности, косвенный ОДДС, ESG и кейс «Академия Керамики».',
       crowTip: 'В косвенном ОДДС рост оборотного актива вычитается, а рост обязательства прибавляется.',
       simHref: 'simulator.html#m5',
-      simTitle: 'Симулятор · Модуль М5',
+      simTitle: 'Симулятор — Модуль М5',
       simDesc: 'Построение косвенного ОДДС и анализ денежного потока компании.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Тема 3',
+      pkTitle: 'Прокачка — Тема 3',
       pkDesc: 'Тест по коэффициентам анализа БФО, ROE, ROIC и ОДДС.',
       cvmNote: true,
       trainerTaskHint: 'Анализ БФО, ОДДС и разбор кейса «Академия Керамики»'
@@ -126,10 +126,10 @@
       desc: 'Двойная запись, активные и пассивные Т-счета, корреспонденция счетов и оборотно-сальдовая ведомость.',
       crowTip: 'Дебет слева, кредит справа: в каждой проводке сумма Дт равна сумме Кт.',
       simHref: 'simulator.html#m1',
-      simTitle: 'Симулятор · Модуль М1',
+      simTitle: 'Симулятор — Модуль М1',
       simDesc: 'Песочница Плана счетов № 94н, Т-счета и автоматическая ОСВ.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · План счетов и проводки',
+      pkTitle: 'Прокачка — План счетов и проводки',
       pkDesc: 'Тренировка счетов 01–99 и типовых бухгалтерских проводок.',
       trainerTaskHint: 'Проводки по Плану счетов № 94н и сборка ОСВ'
     },
@@ -147,10 +147,10 @@
       desc: 'Прямые и косвенные затраты, распределение ОПР, центры ответственности и калькулирование.',
       crowTip: 'Определяй базу распределения ОПР до деления на объем: машино-часы, зарплата или часы труда.',
       simHref: 'simulator.html#m4',
-      simTitle: 'Симулятор · Модуль М4',
+      simTitle: 'Симулятор — Модуль М4',
       simDesc: 'Интерактивный разбор переменных и постоянных затрат производства.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Затраты и себестоимость',
+      pkTitle: 'Прокачка — Затраты и себестоимость',
       pkDesc: 'Квиз по классификации затрат, ОПР, ОХР и центрам ответственности.',
       trainerTaskHint: 'Задачи на распределение ОПР и себестоимость'
     },
@@ -168,10 +168,10 @@
       desc: 'Маржинальный доход, точка безубыточности, операционный рычаг, Директ vs Абсорпшен и ABC-метод.',
       crowTip: 'Разница прибыли между Абсорпшен и Директ равна ставке постоянных ОПР × изменение запасов.',
       simHref: 'simulator.html#m4',
-      simTitle: 'Симулятор · Модуль М4 (CVP)',
+      simTitle: 'Симулятор — Модуль М4 (CVP)',
       simDesc: 'Калькулятор точки безубыточности, запаса прочности и операционного рычага.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · CVP, Директ и ABC',
+      pkTitle: 'Прокачка — CVP, Директ и ABC',
       pkDesc: 'Проверь формулы ТБУ, маржинальности и распределения затрат по ABC.',
       cvmNote: true,
       trainerTaskHint: 'Задачи на CVP, Директ/Абсорпшен и ABC-калькулирование'
@@ -190,10 +190,10 @@
       desc: 'Мастер-бюджет, БДДС с графиком инкассации, гибкий бюджет и цепные подстановки (Факт − План).',
       crowTip: 'В факторном анализе всегда вычитай План из Факта — знак отклонения покажет экономию или перерасход.',
       simHref: 'simulator.html#m5',
-      simTitle: 'Симулятор · Модуль М5 (БДДС)',
+      simTitle: 'Симулятор — Модуль М5 (БДДС)',
       simDesc: 'Интерактивный мастер-бюджет, БДДС и расчет факторных отклонений.',
       pkHref: 'prokachka.html',
-      pkTitle: 'Прокачка · Бюджеты и отклонения',
+      pkTitle: 'Прокачка — Бюджеты и отклонения',
       pkDesc: 'Финальный тест по мастер-бюджету и цепным подстановкам.',
       cvmNote: true,
       trainerTaskHint: 'БДДС, гибкий бюджет и тренировочный экзамен 80 баллов'
@@ -203,13 +203,13 @@
   var PATH_MODULES = [
     {
       num: 1,
-      title: 'Финансовый учет · КР1 (30%)',
+      title: 'Финансовый учет — КР1 (30%)',
       ids: ['1', '2.1', '2.2', '2.3', '3'],
       offsets: [0, 0.72, 1, 0.45, -0.45]
     },
     {
       num: 2,
-      title: 'Управленческий учет · Экзамен (40%)',
+      title: 'Управленческий учет — Экзамен (40%)',
       ids: ['4', '5', '6', '7'],
       offsets: [-0.85, -0.35, 0.55, 0]
     }
@@ -256,7 +256,7 @@
     {
       href: 'exam.html',
       title: 'Экзамен на бланке',
-      meta: '10 печатных листов · с нуля и 120 мин',
+      meta: '10 печатных листов — с нуля и 120 мин',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>'
     },
     {
@@ -525,7 +525,7 @@
     wrap.innerHTML =
       '<div class="lms-modal lms-modal-wide" role="dialog" aria-modal="true" aria-labelledby="lms-video-title">' +
         '<div class="lms-modal-head">' +
-          '<h2 id="lms-video-title">Видео-гид по порталу · 30 секунд</h2>' +
+          '<h2 id="lms-video-title">Видео-гид по порталу — 30 секунд</h2>' +
           '<button type="button" class="lms-modal-close" aria-label="Закрыть видео-гид">' +
             '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
           '</button>' +
@@ -629,10 +629,10 @@
         '</button>' +
         '<div class="lms-dlabel">' +
           esc(topic.num + '. ' + topic.title) +
-          '<small>4 шага · ' + esc(topic.estMin) + '</small>' +
+          '<small>4 шага — ' + esc(topic.estMin) + '</small>' +
         '</div>' +
         '<div class="lms-dpeek' + (isDone ? ' is-done' : '') + '" id="lms-peek-' + safeId + '" hidden>' +
-          '<div class="lms-dpeek-k">Модуль ' + modNum + ' · ' + doneCount + ' из 4 шагов</div>' +
+          '<div class="lms-dpeek-k">Модуль ' + modNum + ' — ' + doneCount + ' из 4 шагов</div>' +
           '<div class="lms-dpeek-t">' + esc(topic.num + '. ' + topic.title) + '</div>' +
           '<p class="lms-dpeek-m">' + esc(topic.desc) + '</p>' +
           '<div class="lms-dpeek-steps">' + stepLinksHtml + '</div>' +
@@ -709,7 +709,7 @@
 
     var heroDesc = path.allDone
       ? 'Все 9 тем курса пройдены. Можно повторить любую тему или закрепить решение задач на экзамене 80 б.'
-      : ('Следующий шаг по программе: 4 шага · ' + curTopic.estMin + '. ' + curTopic.desc);
+      : ('Следующий шаг по программе: 4 шага — ' + curTopic.estMin + '. ' + curTopic.desc);
 
     var m1Done = PATH_MODULES[0].ids.filter(function (id) { return path.states[id] === 'done'; }).length;
     var m2Done = PATH_MODULES[1].ids.filter(function (id) { return path.states[id] === 'done'; }).length;
@@ -736,9 +736,9 @@
     }).join('');
 
     var liveToolBadges = {
-      'exam.html': '10 листов · 100 б.',
-      'simulator.html': (prog.simulator ? prog.simulator.pct : 0) + '% · М1–М5',
-      'trainer.html': (prog.solver ? prog.solver.done : 0) + '/' + (prog.solver ? prog.solver.total : 16) + ' · ' + (prog.grade ? prog.grade.examPts : 0) + '/80 б.',
+      'exam.html': '10 листов, 100 б.',
+      'simulator.html': (prog.simulator ? prog.simulator.pct : 0) + '% — М1–М5',
+      'trainer.html': (prog.solver ? prog.solver.done : 0) + '/' + (prog.solver ? prog.solver.total : 16) + ' — ' + (prog.grade ? prog.grade.examPts : 0) + '/80 б.',
       'prokachka.html': (prog.prokachka ? prog.prokachka.stars : 0) + '/' + (prog.prokachka ? prog.prokachka.maxStars : 138) + ' зв.',
       'cvm.html': (prog.cvm ? prog.cvm.done : 0) + '/10 шагов'
     };
@@ -764,7 +764,7 @@
     var qaTotal = qaTotalEl ? (qaTotalEl.textContent || '302') : '302';
 
     var refRowsHtml = [
-      { view: 'plan',      title: 'План подготовки по курсу',           meta: '6 этапов М1 + Модуль 2 · чеклист с сохранением',        badge: planDone + '/' + planTotal },
+      { view: 'plan',      title: 'План подготовки по курсу',           meta: '6 этапов М1 + Модуль 2 — чеклист с сохранением',        badge: planDone + '/' + planTotal },
       { view: 'questions', title: 'Банк контрольных вопросов',          meta: 'Темы 1–7 с живым поиском и самопроверкой',              badge: qaTotal + ' вопр.' },
       { view: 'judge',     title: 'Управленческое суждение и кейс 15 б.', meta: 'Метод 5 шагов, комплексный кейс и типовые ошибки',    badge: 'Кейс + М1' },
       { view: 'cheat',     title: 'Памятка ФСБУ 4/2023 и экзамен 80 б.',  meta: 'Формы БФО, План счетов № 94н и разбор 10 задач',      badge: 'ФСБУ + 80 б.' }
@@ -824,7 +824,7 @@
               '<section class="lms-card lms-plan-card" aria-label="План текущей темы">' +
                 '<div class="lms-card-head">' +
                   '<h2>План текущей темы</h2>' +
-                  '<span class="lms-card-frac lms-mono">' + esc(curTopic.num) + ' · ' + curDoneSteps.length + '/4</span>' +
+                  '<span class="lms-card-frac lms-mono">' + esc(curTopic.num) + ' — ' + curDoneSteps.length + '/4</span>' +
                 '</div>' +
                 '<div class="lms-plan-list">' + planRowsHtml + '</div>' +
               '</section>' +
@@ -844,7 +844,7 @@
                   renderCrowImg(56, 'lms-crow-badge') +
                   '<div class="lms-where-title">' +
                     '<h2>Сводка ФиУУ</h2>' +
-                    '<span class="lms-where-count lms-mono">' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем · ' + (prog.overall || 0) + '%</span>' +
+                    '<span class="lms-where-count lms-mono">' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем — ' + (prog.overall || 0) + '%</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="lms-where-body">' +
@@ -856,11 +856,11 @@
                   renderMeterHtml(TOPIC_ORDER, path.states, 'Прогресс: ' + path.doneCount + ' из ' + TOPIC_ORDER.length + ' тем') +
                   '<div class="lms-where-mods">' +
                     '<div class="lms-where-mod">' +
-                      '<span>Модуль 1 · Финансовый учет (КР1 30%)</span>' +
+                      '<span>Модуль 1 — Финансовый учет (КР1 30%)</span>' +
                       '<b class="lms-mono">' + m1Done + '/5</b>' +
                     '</div>' +
                     '<div class="lms-where-mod">' +
-                      '<span>Модуль 2 · Управленческий учет (Экзамен 40%)</span>' +
+                      '<span>Модуль 2 — Управленческий учет (Экзамен 40%)</span>' +
                       '<b class="lms-mono">' + m2Done + '/4</b>' +
                     '</div>' +
                     '<div class="lms-where-mod">' +
@@ -920,7 +920,7 @@
         '<section class="lms-dtsec" aria-label="Модуль ' + mod.num + '">' +
           '<div class="lms-dtopic ' + modCls + '">' +
             '<div class="lms-dtopic-t">' +
-              '<small>Модуль ' + mod.num + ' · ' + modDone + ' из ' + modTotal + ' тем</small>' +
+              '<small>Модуль ' + mod.num + ' — ' + modDone + ' из ' + modTotal + ' тем</small>' +
               '<b>' + esc(mod.title) + '</b>' +
             '</div>' +
             '<div class="lms-dtopic-m">' +
@@ -946,7 +946,7 @@
             '<div class="lms-course-ava">' + renderCrowImg(56) + '</div>' +
             '<div class="lms-course-main">' +
               '<h1>Финансовый и управленческий учет</h1>' +
-              '<p class="lms-course-meta">9 тем · 4 шага в каждой · 10 задач экзамена · Симулятор · Игра ЦВМ</p>' +
+              '<p class="lms-course-meta">9 тем — 4 шага в каждой — 10 задач экзамена — Симулятор — Игра ЦВМ</p>' +
             '</div>' +
             '<div class="lms-course-right">' +
               '<div class="lms-course-stat"><b>' + path.doneCount + '</b> из ' + TOPIC_ORDER.length + ' тем</div>' +
@@ -959,8 +959,8 @@
 
           '<nav class="lms-subbar" aria-label="Материалы курса">' +
             '<a class="lms-subbar-btn is-active" href="' + buildRouteUrl({ view: 'course' }) + '" data-lms-go-view="course">3D-карта (9 тем)</a>' +
-            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'plan' }) + '" data-lms-go-view="plan">План · ' + (prog.plan ? prog.plan.done : 0) + '/' + (prog.plan ? prog.plan.total : 24) + '</a>' +
-            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'questions' }) + '" data-lms-go-view="questions">Вопросы · 302</a>' +
+            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'plan' }) + '" data-lms-go-view="plan">План ' + (prog.plan ? prog.plan.done : 0) + '/' + (prog.plan ? prog.plan.total : 24) + '</a>' +
+            '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'questions' }) + '" data-lms-go-view="questions">Вопросы (302)</a>' +
             '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'judge' }) + '" data-lms-go-view="judge">Суждение и кейс 15 б.</a>' +
             '<a class="lms-subbar-btn" href="' + buildRouteUrl({ view: 'cheat' }) + '" data-lms-go-view="cheat">Памятка ФСБУ и экзамен</a>' +
           '</nav>' +
@@ -971,7 +971,7 @@
 
           '<div class="lms-dock" role="region" aria-label="Текущая тема курса">' +
             '<div class="lms-dock-info">' +
-              '<div class="lms-dock-k">Модуль ' + curModNum + ' · ' + esc(curTopic.num) + '</div>' +
+              '<div class="lms-dock-k">Модуль ' + curModNum + ' — ' + esc(curTopic.num) + '</div>' +
               '<div class="lms-dock-t">' + esc(curTopic.title) + '</div>' +
               '<div class="lms-dock-bar" aria-hidden="true"><i style="width:' + dockPct + '%"></i></div>' +
             '</div>' +
@@ -1003,7 +1003,7 @@
     }
     if (topic.id === '4' && Array.isArray(M2.accounts)) {
       M2.accounts.slice(0, 6).forEach(function (ac) {
-        if (ac.trap) items.push({ title: 'Счет ' + ac.code + ' · ' + ac.name, text: ac.trap });
+        if (ac.trap) items.push({ title: 'Счет ' + ac.code + ' — ' + ac.name, text: ac.trap });
       });
     }
     if (!items.length) {
@@ -1116,7 +1116,7 @@
             '<div class="lms-mat-row">' +
               '<a class="lms-back-link" href="' + courseHref + '" data-lms-go-view="course">← Мой курс</a>' +
               '<h1 class="lms-mat-title">' + esc(topic.num + '. ' + topic.title) + '</h1>' +
-              '<span class="lms-mat-meta lms-mono">' + esc(topic.weight + ' · ' + topic.estMin) + '</span>' +
+              '<span class="lms-mat-meta lms-mono">' + esc(topic.weight + ' — ' + topic.estMin) + '</span>' +
             '</div>' +
             '<nav class="lms-track" aria-label="Шаги темы">' + trackHtml + '</nav>' +
           '</div>' +
@@ -1364,8 +1364,8 @@
     var planTotal = prog.plan ? prog.plan.total : 24;
     var items = [
       { view: 'course',    label: '3D-карта (9 тем)' },
-      { view: 'plan',      label: 'План · ' + planDone + '/' + planTotal },
-      { view: 'questions', label: 'Вопросы · 302' },
+      { view: 'plan',      label: 'План ' + planDone + '/' + planTotal },
+      { view: 'questions', label: 'Вопросы (302)' },
       { view: 'judge',     label: 'Суждение и кейс 15 б.' },
       { view: 'cheat',     label: 'Памятка ФСБУ и экзамен' }
     ];
@@ -1405,7 +1405,7 @@
           for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) done++;
           if (progEl) progEl.textContent = 'Отмечено этапов: ' + done + ' из ' + boxes.length + ' (' + Math.round((done / Math.max(1, boxes.length)) * 100) + '%)';
           var subPlan = mount.querySelector('.lms-subbar-btn[data-lms-go-view="plan"]');
-          if (subPlan) subPlan.textContent = 'План · ' + done + '/' + boxes.length;
+          if (subPlan) subPlan.textContent = 'План ' + done + '/' + boxes.length;
         }
         for (var i = 0; i < boxes.length; i++) {
           var b = boxes[i];
@@ -1465,7 +1465,7 @@
       tabBar.className = 'lms-ref-tabs';
       tabBar.innerHTML =
         '<button type="button" class="lms-ref-tab" data-ref-tab="cheat" aria-pressed="' + (curTab === 'cheat' ? 'true' : 'false') + '">Памятка ФСБУ 4/2023 и План счетов</button>' +
-        '<button type="button" class="lms-ref-tab" data-ref-tab="exam" aria-pressed="' + (curTab === 'exam' ? 'true' : 'false') + '">Тренировочный экзамен (80 б. · 10 задач)</button>';
+        '<button type="button" class="lms-ref-tab" data-ref-tab="exam" aria-pressed="' + (curTab === 'exam' ? 'true' : 'false') + '">Тренировочный экзамен (80 б. — 10 задач)</button>';
       stage.appendChild(tabBar);
 
       var pCheat = document.createElement('div');
