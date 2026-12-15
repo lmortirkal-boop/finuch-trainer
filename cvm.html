@@ -1284,7 +1284,7 @@
   </div>
 </div>
 
-<script src="assets/shell.js?v=exam6" defer></script>
+<script src="assets/shell.js?v=exam7" defer></script>
 <script src="assets/crow-mascot.js?v=3b0dd91d"></script>
 <script src="assets/cvm-guide.js?v=528b30b1"></script>
 <script>
@@ -1462,8 +1462,8 @@
     return [
       { id: 0, code: 'Старт', title: 'Начальный баланс и правила' },
       {
-        id: 1, code: '1.1', block: 'Блок 1 · ВНА',
-        title: 'Задание 1.1 · Проводки по покупке VR-оборудования',
+        id: 1, code: '1.1', block: 'Блок 1, ВНА',
+        title: 'Задание 1.1, Проводки по покупке VR-оборудования',
         reward: 10, penalty: 4,
         luppi: 'Сначала отражаем покупку и ввод нового оборудования по Плану счетов № 94н. Внимательно отдели затраты на ОС от текущих расходов.',
         condHtml: `
@@ -1514,8 +1514,8 @@
         ]
       },
       {
-        id: 2, code: '1.2', block: 'Блок 1 · ВНА',
-        title: 'Задание 1.2 · Первоначальная стоимость и амортизация ОС',
+        id: 2, code: '1.2', block: 'Блок 1, ВНА',
+        title: 'Задание 1.2, Первоначальная стоимость и амортизация ОС',
         reward: 12, penalty: 5,
         luppi: 'Точно как на реальном экране «Задание 1.2»: посчитай 4 показателя по новому VR-тренажеру в тыс. руб.',
         condHtml: `
@@ -1565,8 +1565,8 @@
         ]
       },
       {
-        id: 3, code: '1.3', block: 'Блок 1 · ВНА',
-        title: 'Задание 1.3 · Перенос ВНА в ОФР и Баланс',
+        id: 3, code: '1.3', block: 'Блок 1, ВНА',
+        title: 'Задание 1.3, Перенос ВНА в ОФР и Баланс',
         reward: 12, penalty: 5,
         luppi: 'Точно как экран «Задание 1.3» в классе: переносим итог операций Блока 1 в строки ОФР и Баланса. Используй кнопки «Начальный баланс» и «Мои расчеты».',
         condHtml: `
@@ -1617,8 +1617,8 @@
         ]
       },
       {
-        id: 4, code: '2.1', block: 'Блок 2 · Запасы',
-        title: `Задание 2.1 · Движение запасов (${mName})`,
+        id: 4, code: '2.1', block: 'Блок 2, Запасы',
+        title: `Задание 2.1, Движение запасов (${mName})`,
         reward: 14, penalty: 5,
         luppi: 'Экран «Задание 2.1» (движение запасов): сначала сними НДС с поступлений, потом считай списание и остаток!',
         condHtml: `
@@ -1628,8 +1628,8 @@
               <thead><tr><th>Операция</th><th class="num">Кол-во, л</th><th class="num">Цена, тыс./л</th></tr></thead>
               <tbody>
                 <tr><td>Остаток на 01.11.2026 (без НДС)</td><td class="num">${m.invOpenQty}</td><td class="num">${fmt(m.invOpenPrice)}</td></tr>
-                <tr><td>05.11 · Поступило (оплачено с р/с, <strong>в т.ч. НДС ${m.vatPct}%</strong>)</td><td class="num">${m.p1Qty}</td><td class="num">${fmt(m.p1GrossPrice)}</td></tr>
-                <tr><td>18.11 · Поступило (не оплачено, <strong>в т.ч. НДС ${m.vatPct}%</strong>)</td><td class="num">${m.p2Qty}</td><td class="num">${fmt(m.p2GrossPrice)}</td></tr>
+                <tr><td>05.11, Поступило (оплачено с р/с, <strong>в т.ч. НДС ${m.vatPct}%</strong>)</td><td class="num">${m.p1Qty}</td><td class="num">${fmt(m.p1GrossPrice)}</td></tr>
+                <tr><td>18.11, Поступило (не оплачено, <strong>в т.ч. НДС ${m.vatPct}%</strong>)</td><td class="num">${m.p2Qty}</td><td class="num">${fmt(m.p2GrossPrice)}</td></tr>
                 <tr class="sub"><td>Израсходовано за ноябрь 2026</td><td class="num">60</td><td class="num">—</td></tr>
               </tbody>
             </table>
@@ -1674,8 +1674,8 @@
         ]
       },
       {
-        id: 5, code: '2.2', block: 'Блок 2 · Запасы',
-        title: 'Задание 2.2 · Проводки по движению запасов',
+        id: 5, code: '2.2', block: 'Блок 2, Запасы',
+        title: 'Задание 2.2, Проводки по движению запасов',
         reward: 8, penalty: 4,
         luppi: 'Закрепим учет запасов в проводках по Плану счетов № 94н — часто попадается в тесте и блице.',
         condHtml: `<p>Выбери правильные бухгалтерские проводки для операций с дезинфицирующими средствами в ноябре.</p>`,
@@ -1711,8 +1711,8 @@
         ]
       },
       {
-        id: 6, code: '3.1', block: 'Блок 3 · ЗП и обязательства',
-        title: 'Задание 3.1 · Зарплата, НДФЛ и страховые взносы',
+        id: 6, code: '3.1', block: 'Блок 3, ЗП и обязательства',
+        title: 'Задание 3.1, Зарплата, НДФЛ и страховые взносы',
         reward: 14, penalty: 5,
         luppi: 'Главная ловушка Темы 2.3: не перепутай НДФЛ (удерживается ИЗ зарплаты) и страховые взносы (начисляются СВЕРХУ на расходы компании)!',
         condHtml: `
@@ -1766,8 +1766,8 @@
         ]
       },
       {
-        id: 7, code: '3.2', block: 'Блок 3 · РБП и кредит',
-        title: 'Задание 3.2 · Предоплата аренды и проценты по кредиту',
+        id: 7, code: '3.2', block: 'Блок 3, РБП и кредит',
+        title: 'Задание 3.2, Предоплата аренды и проценты по кредиту',
         reward: 12, penalty: 5,
         luppi: 'Классика метода начисления: деньги ушли сейчас за 3 месяца вперед, а проценты наоборот — начислены, но еще не оплачены.',
         condHtml: `
@@ -1804,8 +1804,8 @@
         ]
       },
       {
-        id: 8, code: '4.1', block: 'Блок 4 · Выручка и НДС',
-        title: 'Задание 4.1 · Выручка, аванс клиента и НДС к уплате',
+        id: 8, code: '4.1', block: 'Блок 4, Выручка и НДС',
+        title: 'Задание 4.1, Выручка, аванс клиента и НДС к уплате',
         reward: 14, penalty: 5,
         luppi: 'Последний расчетный блок перед итоговой отчетностью! Отдели выручку ноября от аванса за декабрь и сверь итоговый НДС к уплате.',
         condHtml: `
@@ -1851,8 +1851,8 @@
         ]
       },
       {
-        id: 9, code: '5.1', block: 'Блок 5 · Отчетность',
-        title: 'Задание 5.1 · Отчет о финансовых результатах (ОФР)',
+        id: 9, code: '5.1', block: 'Блок 5, Отчетность',
+        title: 'Задание 5.1, Отчет о финансовых результатах (ОФР)',
         reward: 16, penalty: 5,
         luppi: 'Финишная прямая! Собери ОФР за ноябрь по своим расчетам. Ставка налога на прибыль — 25% (норма НК РФ 2026). Жми «Мои расчеты» сверху, если нужно подсмотреть цифры.',
         condHtml: `
@@ -1888,8 +1888,8 @@
         ]
       },
       {
-        id: 10, code: '5.2', block: 'Блок 5 · Отчетность',
-        title: 'Задание 5.2 · Итоговый Бухгалтерский баланс на 30.11.2026',
+        id: 10, code: '5.2', block: 'Блок 5, Отчетность',
+        title: 'Задание 5.2, Итоговый Бухгалтерский баланс на 30.11.2026',
         reward: 20, penalty: 5,
         isBalanceStep: true,
         luppi: 'Последний шаг до «Главного бухгалтера»! Собери Баланс на 30.11.2026 и добейся сходимости: Актив обязан равняться Пассиву.',
@@ -1913,14 +1913,14 @@
           why: 'Главная причина расхождения баланса в задачах ВШЭ — забытый перенос Чистой прибыли в Капитал либо забытая сумма налога на прибыль / процентов в обязательствах.'
         },
         items: [
-          { key: 's10_nma', side: 'A', section: 'АКТИВ · Внеоборотные и оборотные активы', type: 'num', label: 'Нематериальные активы', unit: 'тыс. руб.', ans: m.closeNMA, why: '120 − 5 = 115.' },
+          { key: 's10_nma', side: 'A', section: 'АКТИВ, Внеоборотные и оборотные активы', type: 'num', label: 'Нематериальные активы', unit: 'тыс. руб.', ans: m.closeNMA, why: '120 − 5 = 115.' },
           { key: 's10_os', side: 'A', type: 'num', label: 'Основные средства', unit: 'тыс. руб.', ans: m.closeOS, why: '400 + 200 − 15 = 585.' },
           { key: 's10_inv', side: 'A', type: 'num', label: 'Запасы', unit: 'тыс. руб.', ans: m.invClose, why: `Остаток запасов из Задания 2.1 = ${fmt(m.invClose)}.` },
           { key: 's10_ar', side: 'A', type: 'num', label: 'Дебиторская задолженность покупателей (с НДС)', unit: 'тыс. руб.', ans: m.closeAR, why: `Старая 90 погашена; новая отсрочка по выручке с НДС = ${fmt(m.closeAR)}.` },
           { key: 's10_advout', side: 'A', type: 'num', label: 'Авансы выданные / РБП (аренда на дек–янв)', unit: 'тыс. руб.', ans: m.closeAdvOut, why: '90 оплачено − 30 расход ноября = 60.' },
           { key: 's10_cash', side: 'A', type: 'num', label: 'Денежные средства (р/с)', unit: 'тыс. руб.', ans: m.closeCash, why: `400 − 50 − 15 − ${fmt(m.p1Gross)} − 70 − 90 + 90 − 80 + ${fmt(m.cashRevGross)} + ${fmt(m.advGross)} = ${fmt(m.closeCash)}.` },
 
-          { key: 's10_cap', side: 'P', section: 'ПАССИВ · Капитал и обязательства', type: 'num', label: 'Уставный капитал', unit: 'тыс. руб.', ans: m.closeCap, why: 'Без изменений = 500.' },
+          { key: 's10_cap', side: 'P', section: 'ПАССИВ, Капитал и обязательства', type: 'num', label: 'Уставный капитал', unit: 'тыс. руб.', ans: m.closeCap, why: 'Без изменений = 500.' },
           { key: 's10_re', side: 'P', type: 'num', label: 'Нераспределенная прибыль', unit: 'тыс. руб.', ans: m.closeRE, why: `150 (нач.) + ${fmt(m.ni)} (Чистая прибыль из ОФР) = ${fmt(m.closeRE)}.` },
           { key: 's10_lt', side: 'P', type: 'num', label: 'Долгосрочные заемные средства (кредит)', unit: 'тыс. руб.', ans: m.closeLTDebt, why: 'Тело кредита не погашалось = 240.' },
           { key: 's10_ap', side: 'P', type: 'num', label: 'КЗ поставщикам (с НДС)', unit: 'тыс. руб.', ans: m.closeAP, why: `80 − 80 + ${fmt(m.osGross)} (новое ОС) + ${fmt(m.p2Gross)} (запасы 18.11) = ${fmt(m.closeAP)}.` },
@@ -2040,8 +2040,8 @@
           <div class="setup-group">
             <h3 class="setup-title">2. Вариант оценки запасов</h3>
             <div class="seg">
-              <button type="button" class="seg-btn ${state.method === 'FIFO' ? 'active' : ''}" data-method="FIFO">Вариант 1 · ФИФО <small>Первым пришел — первым ушел</small></button>
-              <button type="button" class="seg-btn ${state.method === 'AVG' ? 'active' : ''}" data-method="AVG">Вариант 2 · Средняя <small>Другие числа ОФР и Баланса</small></button>
+              <button type="button" class="seg-btn ${state.method === 'FIFO' ? 'active' : ''}" data-method="FIFO">Вариант 1, ФИФО <small>Первым пришел — первым ушел</small></button>
+              <button type="button" class="seg-btn ${state.method === 'AVG' ? 'active' : ''}" data-method="AVG">Вариант 2, Средняя <small>Другие числа ОФР и Баланса</small></button>
             </div>
           </div>
 
@@ -2248,7 +2248,7 @@
     ];
     const medalsHtml = blocks.map(b => {
       const errs = b.ids.reduce((acc, id) => acc + (state.stepErrors[id] || 0), 0);
-      return `<span class="medal ${errs === 0 ? '' : 'off'}">${errs === 0 ? '★ ' : ''}${b.name}${errs === 0 ? ' · без ошибок' : ` · ошибок: ${errs}`}</span>`;
+      return `<span class="medal ${errs === 0 ? '' : 'off'}">${errs === 0 ? '★ ' : ''}${b.name}${errs === 0 ? ', без ошибок' : `, ошибок: ${errs}`}</span>`;
     }).join('');
 
     const mistakesHtml = state.mistakes.length === 0
@@ -2263,7 +2263,7 @@
     return `
       <div class="task-head">
         <h2>Итоги симуляции</h2>
-        <span class="task-meta">${state.method === 'FIFO' ? 'ФИФО' : 'Средняя'} · НДС ${state.vatPct}%</span>
+        <span class="task-meta">${state.method === 'FIFO' ? 'ФИФО' : 'Средняя'}, НДС ${state.vatPct}%</span>
       </div>
       <div class="card with-head">
         <div class="card-body">
@@ -2271,7 +2271,7 @@
             <div class="level-score">${lvl} / 4 балла</div>
             <div class="level-name">Уровень ${lvl}: ${lvlName}</div>
             <div style="font-size:14px;color:var(--ink-2);margin-top:6px;">
-              Итог с учетом Йети: <strong>${netCoins}</strong> из ${maxCoins} (${pct}%) · Набрано: ${state.coins} · Йети: −${state.yetiCoins}
+              Итог с учетом Йети: <strong>${netCoins}</strong> из ${maxCoins} (${pct}%), Набрано: ${state.coins}, Йети: −${state.yetiCoins}
             </div>
           </div>
 
@@ -2580,22 +2580,22 @@
   function renderPastSummaryHtml(m) {
     const rows = [];
     if (state.stepDone[2] || state.stepDone[3]) {
-      rows.push(['Блок 1 · ВНА', `Новое ОС = ${fmt(m.osInit)} (покуп. ${fmt(m.osGross)} с НДС, в т.ч. НДС ${fmt(m.osVat)} — в КЗ; дост. 50 — с р/с). Аморт. всего = ${fmt(m.totDep)} (новое ОС 4 + старое ОС 11 + НМА 5). Подбор персонала = 15 (упр. расход, с р/с). ОС на 30.11 = ${fmt(m.closeOS)}, НМА = ${fmt(m.closeNMA)}.`]);
+      rows.push(['Блок 1, ВНА', `Новое ОС = ${fmt(m.osInit)} (покуп. ${fmt(m.osGross)} с НДС, в т.ч. НДС ${fmt(m.osVat)} — в КЗ; дост. 50 — с р/с). Аморт. всего = ${fmt(m.totDep)} (новое ОС 4 + старое ОС 11 + НМА 5). Подбор персонала = 15 (упр. расход, с р/с). ОС на 30.11 = ${fmt(m.closeOS)}, НМА = ${fmt(m.closeNMA)}.`]);
     }
     if (state.stepDone[4]) {
-      rows.push([`Блок 2 · Запасы (${m.isFifo ? 'ФИФО' : 'Средняя'})`, `Приход 05.11: ${fmt(m.p1Gross)} с р/с (без НДС 50, НДС ${fmt(m.p1Vat)}). Приход 18.11: ${fmt(m.p2Gross)} на КЗ (без НДС 100, НДС ${fmt(m.p2Vat)}). Списано в себестоимость = ${fmt(m.invUsed)}, Остаток = ${fmt(m.invClose)}. Входной НДС запасов = ${fmt(m.invVatTot)}.`]);
+      rows.push([`Блок 2, Запасы (${m.isFifo ? 'ФИФО' : 'Средняя'})`, `Приход 05.11: ${fmt(m.p1Gross)} с р/с (без НДС 50, НДС ${fmt(m.p1Vat)}). Приход 18.11: ${fmt(m.p2Gross)} на КЗ (без НДС 100, НДС ${fmt(m.p2Vat)}). Списано в себестоимость = ${fmt(m.invUsed)}, Остаток = ${fmt(m.invClose)}. Входной НДС запасов = ${fmt(m.invVatTot)}.`]);
     }
     if (state.stepDone[6]) {
-      rows.push(['Блок 3.1 · ЗП', `Погашены долги окт. с р/с: 40 ЗП + 30 налоги = 70. Начислено за ноябрь: 100 опер. (+30 взн. = 130 в себест.) и 50 админ (+15 взн. = 65 в упр.). НДФЛ = 19,5, К выдаче = 130,5, Взносы = 45.`]);
+      rows.push(['Блок 3.1, ЗП', `Погашены долги окт. с р/с: 40 ЗП + 30 налоги = 70. Начислено за ноябрь: 100 опер. (+30 взн. = 130 в себест.) и 50 админ (+15 взн. = 65 в упр.). НДФЛ = 19,5, К выдаче = 130,5, Взносы = 45.`]);
     }
     if (state.stepDone[7]) {
-      rows.push(['Блок 3.2 · РБП и кредит', `Аренда 90 оплачена с р/с (30 в себестоимость, 60 в авансы выданные / РБП). Проценты по кредиту = 4 (в ОФР и в краткосрочн. обязательства).`]);
+      rows.push(['Блок 3.2, РБП и кредит', `Аренда 90 оплачена с р/с (30 в себестоимость, 60 в авансы выданные / РБП). Проценты по кредиту = 4 (в ОФР и в краткосрочн. обязательства).`]);
     }
     if (state.stepDone[8]) {
-      rows.push(['Блок 4 · Выручка и НДС', `Погашена старая ДЗ (+90 на р/с) и старая КЗ (−80 с р/с). Выручка = 500 (на р/с поступило ${fmt(m.cashRevGross)}, в ДЗ ${fmt(m.arRevGross)}). Аванс клиента: +${fmt(m.advGross)} на р/с (в баланс без НДС = 50). НДС к уплате = ${fmt(m.vatPayable)}.`]);
+      rows.push(['Блок 4, Выручка и НДС', `Погашена старая ДЗ (+90 на р/с) и старая КЗ (−80 с р/с). Выручка = 500 (на р/с поступило ${fmt(m.cashRevGross)}, в ДЗ ${fmt(m.arRevGross)}). Аванс клиента: +${fmt(m.advGross)} на р/с (в баланс без НДС = 50). НДС к уплате = ${fmt(m.vatPayable)}.`]);
     }
     if (state.stepDone[9]) {
-      rows.push(['Блок 5.1 · ОФР', `Выручка 500, Себест. ${fmt(m.cogs)}, Упр. 80, Проц. 4, Приб. до нал. ${fmt(m.ebt)}, Налог на приб. (25%) = ${fmt(m.ptax)}, Чистая прибыль = ${fmt(m.ni)}.`]);
+      rows.push(['Блок 5.1, ОФР', `Выручка 500, Себест. ${fmt(m.cogs)}, Упр. 80, Проц. 4, Приб. до нал. ${fmt(m.ebt)}, Налог на приб. (25%) = ${fmt(m.ptax)}, Чистая прибыль = ${fmt(m.ni)}.`]);
     }
 
     if (rows.length === 0) {
@@ -2732,7 +2732,7 @@
     ` : '';
 
     openModal(
-      activeTab === 'step' ? `Гайд · Шаг ${st.code}` : 'Гайд: вся логика игры за 2 минуты',
+      activeTab === 'step' ? `Гайд, Шаг ${st.code}` : 'Гайд: вся логика игры за 2 минуты',
       tabsHtml + `<div class="guide-body" style="padding:0;">${activeTab === 'step' ? stepHtml : introHtml}</div>`
     );
 

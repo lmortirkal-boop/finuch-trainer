@@ -1,4 +1,4 @@
-/* FinUU · Интерактивный решатель тренировочных задач Модуля 1 (1–6) и тренировочного варианта экзамена (1–10)
+/* FinUU — Интерактивный решатель тренировочных задач Модуля 1 (1–6) и тренировочного варианта экзамена (1–10)
  * Поддерживает поштучное решение без таймера, встроенную проверку внутри тренажера,
  * ввод чисел (с пробелами/запятой), проводки Дт/Кт, матрицу П/С/Н и переключение ставок 2026 vs 2024.
  */
@@ -814,13 +814,13 @@
       h +=
         '<div class="intro solver-intro-row" style="margin-bottom:0">' +
           '<div class="solver-intro-copy">' +
-            '<h2>16 задач по одной · ' + doneCount + '/' + SPECS.length + ' выполнено</h2>' +
+            '<h2>16 задач по одной, ' + doneCount + '/' + SPECS.length + ' выполнено</h2>' +
             '<p>Без 2-часового таймера: каждая задача проверяет расчеты, проводки Дт/Кт и П/С/Н (' + totalEarned + ' из ' + totalMax + ' б.).</p>' +
           '</div>' +
           pairHtml +
         '</div>';
 
-      h += '<p class="part">Модуль 1 · Темы 1–2 (6 тренировочных задач с суждениями)</p><div class="solver-grid">';
+      h += '<p class="part">Модуль 1, Темы 1–2 (6 тренировочных задач с суждениями)</p><div class="solver-grid">';
       SPECS.filter(function (s) { return s.group === 'kr1'; }).forEach(function (sp) {
         var s = Number(st.scores[sp.id] || 0);
         var isDone = s >= sp.maxPts;
@@ -833,7 +833,7 @@
       });
       h += '</div>';
 
-      h += '<p class="part">Итоговый экзамен · тренировочный вариант (80 баллов · 10 задач)</p><div class="solver-grid">';
+      h += '<p class="part">Итоговый экзамен, тренировочный вариант (80 баллов, 10 задач)</p><div class="solver-grid">';
       SPECS.filter(function (s) { return s.group === 'exam'; }).forEach(function (sp) {
         var s = Number(st.scores[sp.id] || 0);
         var isDone = s >= sp.maxPts;
@@ -873,7 +873,7 @@
         var chipMood = earned >= sp.maxPts ? 'happy' : 'thinking';
         var chipText = earned >= sp.maxPts
           ? 'Закрыто: ' + earned + '/' + sp.maxPts + ' б.'
-          : 'Решаем ' + sp.code + ' · макс. ' + sp.maxPts + ' б.';
+          : 'Решаем ' + sp.code + ', макс. ' + sp.maxPts + ' б.';
         crowChipHtml =
           '<div class="ts-crow-chip' + (earned >= sp.maxPts ? ' is-ok' : '') + '">' +
             window.FinuchCrow.svg(chipMood, 28, { facing: 'right' }) +
@@ -895,7 +895,7 @@
       h +=
         '<div class="solver-work">' +
           '<div class="solver-work-head">' +
-            '<div><span class="solver-tag">' + esc(sp.code) + ' · макс. ' + sp.maxPts + ' б.</span><h3 style="margin-top:6px">' + esc(sp.title) + '</h3></div>' +
+            '<div><span class="solver-tag">' + esc(sp.code) + ', макс. ' + sp.maxPts + ' б.</span><h3 style="margin-top:6px">' + esc(sp.title) + '</h3></div>' +
             '<span class="solver-pts" style="font-size:0.9rem">Лучший балл: ' + earned + ' / ' + sp.maxPts + '</span>' +
           '</div>' +
           '<div class="solver-cond">' + sp.condHtml + '</div>' +

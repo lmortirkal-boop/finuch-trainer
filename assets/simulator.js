@@ -114,11 +114,11 @@
   };
 
   var BADGE_DEFS = [
-    { id: 'cycle-master', label: 'М1 · Цикл 11 оп.', full: 'Цикл 11 оп. закрыт', mod: 'm1' },
-    { id: 'error-hunter', label: 'М2 · П/С/Н', full: 'Детектор П/С/Н', mod: 'm2' },
-    { id: 'cvp-strategist', label: 'М3 · CVP', full: 'CVP и костинг', mod: 'm3' },
-    { id: 'budget-architect', label: 'М4 · Бюджет', full: 'Бюджет и отклонения', mod: 'm4' },
-    { id: 'case-expert', label: 'М5 · Счета 94н', full: 'Знаток № 94н', mod: 'm5' },
+    { id: 'cycle-master', label: 'М1, Цикл 11 оп.', full: 'Цикл 11 оп. закрыт', mod: 'm1' },
+    { id: 'error-hunter', label: 'М2, П/С/Н', full: 'Детектор П/С/Н', mod: 'm2' },
+    { id: 'cvp-strategist', label: 'М3, CVP', full: 'CVP и костинг', mod: 'm3' },
+    { id: 'budget-architect', label: 'М4, Бюджет', full: 'Бюджет и отклонения', mod: 'm4' },
+    { id: 'case-expert', label: 'М5, Счета 94н', full: 'Знаток № 94н', mod: 'm5' },
     { id: 'vat-pro', label: 'НДС 22/20', full: 'НДС 22% / 20%', mod: null }
   ];
 
@@ -814,7 +814,7 @@
     }
 
     var optionsHtml = '<option value="">— Выберите счет —</option>' + doubleEntryAccounts.map(function (a) {
-      return '<option value="' + esc(a.code) + '">' + esc(a.code) + ' · ' + esc(a.name) + ' (' + esc(a.type) + ')</option>';
+      return '<option value="' + esc(a.code) + '">' + esc(a.code) + ', ' + esc(a.name) + ' (' + esc(a.type) + ')</option>';
     }).join('');
 
     var ws = document.getElementById('m1-op-workspace');
@@ -1045,7 +1045,7 @@
         r.ktItems.map(function (it) { return '<div class="t-line"><span>#' + it.idx + ' (Дт ' + esc(it.counter) + ')</span><span>' + fmt(it.amt) + '</span></div>'; }).join('');
 
       return '<div class="t-acc" data-trace-acct="' + esc(baseCode(r.code)) + '">' +
-        '<div class="t-acc-head"><span>Сч. ' + esc(r.code) + ' · ' + esc(r.name.slice(0, 18)) + (r.name.length > 18 ? '…' : '') + '</span><span class="acct-badge ' + badgeCls + '">' + esc(r.type) + '</span></div>' +
+        '<div class="t-acc-head"><span>Сч. ' + esc(r.code) + ', ' + esc(r.name.slice(0, 18)) + (r.name.length > 18 ? '…' : '') + '</span><span class="acct-badge ' + badgeCls + '">' + esc(r.type) + '</span></div>' +
         '<div class="t-acc-cols">' +
           '<div class="t-col"><div class="t-col-lbl">Дт</div>' + (dtHtml || '<span style="color:var(--muted)">—</span>') + '</div>' +
           '<div class="t-col"><div class="t-col-lbl">Кт</div>' + (ktHtml || '<span style="color:var(--muted)">—</span>') + '</div>' +
@@ -1253,7 +1253,7 @@
                 '<li><strong>Почему Дт ' + esc(dtL) + ':</strong> ' + esc(why.dtWhy) + '</li>' +
                 '<li><strong>Почему Кт ' + esc(ktL) + ':</strong> ' + esc(why.ktWhy) + '</li>' +
               '</ul>' +
-              '<div><strong>Куда попало в отчетности:</strong> ' + esc(stmtLabels.slice(0, 4).join(' · ') || 'см. подсвеченные строки ОСВ и Баланса') + '</div>' +
+              '<div><strong>Куда попало в отчетности:</strong> ' + esc(stmtLabels.slice(0, 4).join(', ') || 'см. подсвеченные строки ОСВ и Баланса') + '</div>' +
             '</div>';
         }
         if (oHost && osvHtml) {
@@ -1276,9 +1276,9 @@
         if (oHost) {
           oHost.innerHTML =
             '<div class="xray-card">' +
-              '<div class="xray-head"><strong>Рентген счета ' + esc(accRow.code) + ' · ' + esc(accRow.name) + '</strong>' + clearBtn + '</div>' +
+              '<div class="xray-head"><strong>Рентген счета ' + esc(accRow.code) + ', ' + esc(accRow.name) + '</strong>' + clearBtn + '</div>' +
               '<ul class="xray-formulas"><li>' + formatOsvFormula(accRow) + '</li></ul>' +
-              '<div><strong>Связанные строки отчетности:</strong> ' + esc(stmtsForAcc.map(function (sid) { return stmtById[sid] ? stmtById[sid].label : sid; }).join(' · ') || '—') + '</div>' +
+              '<div><strong>Связанные строки отчетности:</strong> ' + esc(stmtsForAcc.map(function (sid) { return stmtById[sid] ? stmtById[sid].label : sid; }).join(', ') || '—') + '</div>' +
             '</div>';
         }
       }
@@ -1978,9 +1978,9 @@
           '<tr><td>Статический бюджет (Qп × umп × cmп)</td><td class="num">' + fmt(mcPlan, 0) + '</td><td>План</td></tr>' +
           '<tr><td>Гибкий бюджет (Qф × umп × cmп)</td><td class="num">' + fmt(mcFlex, 0) + '</td><td>Норма на Qф</td></tr>' +
           '<tr><td>Фактические затраты (Qф × umф × cmф)</td><td class="num">' + fmt(mcFact, 0) + '</td><td>Факт</td></tr>' +
-          '<tr><td>ΔQ = (Qф − Qп)·umп·cmп' + barHtml(dQ) + '</td><td class="num" style="color:' + varColor(dQ) + '">' + fmtSigned(dQ, 0) + '</td><td>' + (dQ > 0 ? 'Рост базы выпуска' : (dQ < 0 ? 'Снижение выпуска' : 'Без сдвига Q')) + '</td></tr>' +
-          '<tr><td>Δum = Qф·(umф − umп)·cmп' + barHtml(dUm) + '</td><td class="num" style="color:' + varColor(dUm) + '">' + fmtSigned(dUm, 0) + '</td><td>' + (dUm > 0 ? 'Перерасход норм' : (dUm < 0 ? 'Экономия норм' : 'По норме')) + '</td></tr>' +
-          '<tr><td>Δcm = Qф·umф·(cmф − cmп)' + barHtml(dCm) + '</td><td class="num" style="color:' + varColor(dCm) + '">' + fmtSigned(dCm, 0) + '</td><td>' + (dCm > 0 ? 'Удорожание цены' : (dCm < 0 ? 'Экономия цены' : 'По плановой цене')) + '</td></tr>' +
+          '<tr><td>ΔQ = (Qф − Qп),umп,cmп' + barHtml(dQ) + '</td><td class="num" style="color:' + varColor(dQ) + '">' + fmtSigned(dQ, 0) + '</td><td>' + (dQ > 0 ? 'Рост базы выпуска' : (dQ < 0 ? 'Снижение выпуска' : 'Без сдвига Q')) + '</td></tr>' +
+          '<tr><td>Δum = Qф,(umф − umп),cmп' + barHtml(dUm) + '</td><td class="num" style="color:' + varColor(dUm) + '">' + fmtSigned(dUm, 0) + '</td><td>' + (dUm > 0 ? 'Перерасход норм' : (dUm < 0 ? 'Экономия норм' : 'По норме')) + '</td></tr>' +
+          '<tr><td>Δcm = Qф,umф,(cmф − cmп)' + barHtml(dCm) + '</td><td class="num" style="color:' + varColor(dCm) + '">' + fmtSigned(dCm, 0) + '</td><td>' + (dCm > 0 ? 'Удорожание цены' : (dCm < 0 ? 'Экономия цены' : 'По плановой цене')) + '</td></tr>' +
           '<tr class="sum-row"><td>По гибкому бюджету (Δum + Δcm)</td><td class="num" style="color:' + varColor(dFlex) + '">' + fmtSigned(dFlex, 0) + '</td><td>' + (dFlex > 0 ? 'Перерасход цеха' : (dFlex < 0 ? 'Экономия цеха' : 'В ноль')) + '</td></tr>' +
           '<tr><td>Совокупное (ΔQ + Δum + Δcm)</td><td class="num" style="color:' + varColor(dTotal) + '"><strong>' + fmtSigned(dTotal, 0) + '</strong></td><td>Факт − Стат. план</td></tr>' +
           '</tbody></table>';
