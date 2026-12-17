@@ -4008,10 +4008,11 @@ details.qa-ans[open] > summary::before {
 .solver-field.is-bad .solver-hint { color: var(--bad); }
 
 .psn-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; min-width: 0; }
-.psn-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 480px; table-layout: fixed; }
-.psn-table th, .psn-table td { padding: 6px 3px; border-bottom: 1px solid var(--line); text-align: center; }
-.psn-table th:first-child, .psn-table td:first-child { text-align: left; font-weight: 700; width: 155px; padding-right: 6px; }
-.psn-cell { display: inline-flex; gap: 3px; }
+.psn-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 780px; table-layout: auto; }
+.psn-table th, .psn-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.psn-table th:first-child, .psn-table td:first-child { text-align: left; font-weight: 700; min-width: 160px; padding-right: 8px; }
+.psn-table th:not(:first-child), .psn-table td:not(:first-child) { white-space: nowrap; }
+.psn-cell { display: inline-flex; flex-wrap: nowrap; gap: 3px; }
 .psn-btn {
   min-width: 30px;
   min-height: 34px;

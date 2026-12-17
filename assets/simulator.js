@@ -76,8 +76,8 @@
       fixedOpr: 500000
     },
     cvpPresets: {
-      base: { label: 'ПромПрибор (база, CVP)', price: 2200, vcUnit: 1340, fc: 75000, volume: 150, targetProfit: 100000 },
-      exam9: { label: 'ПромПрибор (сдвиг: −20% сырья, +15% труда)', price: 2200, vcUnit: 1108.87, fc: 75000, volume: 161, targetProfit: 100000 },
+      base: { label: 'ООО «ПромСталь» (база, CVP)', price: 2200, vcUnit: 1340, fc: 75000, volume: 150, targetProfit: 100000 },
+      exam9: { label: 'ООО «ПромСталь» (сдвиг: −20% стали, +15% труда)', price: 2200, vcUnit: 1108.87, fc: 75000, volume: 161, targetProfit: 100000 },
       leverage: { label: 'Высокий операционный рычаг', price: 2200, vcUnit: 700, fc: 180000, volume: 180, targetProfit: 100000 }
     },
     budgetDefaults: {
@@ -306,7 +306,7 @@
       if (!raw) return def;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return def;
-      // Migrate older schema v2 cleanly so stale 8-op postings or 1200/720 CVP values do not conflict with v3 11-op + ПромПрибор + Факт−План
+      // Migrate older schema v2 cleanly so stale 8-op postings or 1200/720 CVP values do not conflict with v3 11-op + ПромСталь + Факт−План
       if (parsed.version !== 3) {
         def.vatRate = parsed.vatRate === 20 ? 20 : 22;
         def.activeModule = ['m1', 'm2', 'm3', 'm4', 'm5'].indexOf(parsed.activeModule) >= 0 ? parsed.activeModule : 'm1';
@@ -1374,7 +1374,7 @@
       }).join('');
 
       return '<tr>' +
-        '<td class="m2-case-desc" style="min-width:220px"><strong>' + esc(c.title) + '</strong><div style="font-size:13px;color:var(--muted);margin-top:3px">' + esc(c.desc) + '</div></td>' +
+        '<td class="m2-case-desc"><strong>' + esc(c.title) + '</strong><div style="font-size:13px;color:var(--muted);margin-top:3px">' + esc(c.desc) + '</div></td>' +
         cells +
         '<td class="m2-case-act" style="white-space:nowrap"><button type="button" class="btn btn-sm" data-check-case="' + esc(c.id) + '">' + (allRight ? 'Верно' : 'Проверить') + '</button></td>' +
         '</tr>';
@@ -1853,8 +1853,8 @@
         '<div class="field"><label for="cb-begcash">Остаток ДС на нач., тыс. ₽</label><input type="text" inputmode="decimal" class="num-inp" id="cb-begcash" value="' + cb.begCash + '"></div>' +
         '<div class="field"><label for="cb-pcurr">Инкассация в мес. продажи, %</label><input type="text" inputmode="decimal" class="num-inp" id="cb-pcurr" value="' + cb.pctCurr + '"></div>' +
         '<div class="field"><label for="cb-pnext">Инкассация в след. мес., % (непоступ.: ' + fmt(badPct, 1) + '%)</label><input type="text" inputmode="decimal" class="num-inp" id="cb-pnext" value="' + cb.pctNext + '"></div>' +
-        '<div class="field"><label for="cb-s1">Выручка Мес. 1 / 2 / 3 (через пробел)</label><input type="text" class="num-inp" id="cb-sales" value="' + cb.sales.join(' ') + '"></div>' +
-        '<div class="field"><label for="cb-out">Платежи Мес. 1 / 2 / 3 (через пробел)</label><input type="text" class="num-inp" id="cb-outs" value="' + cb.outflows.join(' ') + '"></div>';
+        '<div class="field"><label for="cb-sales">Выручка Мес. 1 / 2 / 3 (через пробел)</label><input type="text" class="num-inp" id="cb-sales" value="' + cb.sales.join(' ') + '"></div>' +
+        '<div class="field"><label for="cb-outs">Платежи Мес. 1 / 2 / 3 (через пробел)</label><input type="text" class="num-inp" id="cb-outs" value="' + cb.outflows.join(' ') + '"></div>';
 
       function calcCash() {
         var p1 = Math.max(0, Math.min(100, Number(cb.pctCurr) || 0)) / 100;
@@ -1978,9 +1978,9 @@
           '<tr><td>Статический бюджет (Qп × umп × cmп)</td><td class="num">' + fmt(mcPlan, 0) + '</td><td>План</td></tr>' +
           '<tr><td>Гибкий бюджет (Qф × umп × cmп)</td><td class="num">' + fmt(mcFlex, 0) + '</td><td>Норма на Qф</td></tr>' +
           '<tr><td>Фактические затраты (Qф × umф × cmф)</td><td class="num">' + fmt(mcFact, 0) + '</td><td>Факт</td></tr>' +
-          '<tr><td>ΔQ = (Qф − Qп),umп,cmп' + barHtml(dQ) + '</td><td class="num" style="color:' + varColor(dQ) + '">' + fmtSigned(dQ, 0) + '</td><td>' + (dQ > 0 ? 'Рост базы выпуска' : (dQ < 0 ? 'Снижение выпуска' : 'Без сдвига Q')) + '</td></tr>' +
-          '<tr><td>Δum = Qф,(umф − umп),cmп' + barHtml(dUm) + '</td><td class="num" style="color:' + varColor(dUm) + '">' + fmtSigned(dUm, 0) + '</td><td>' + (dUm > 0 ? 'Перерасход норм' : (dUm < 0 ? 'Экономия норм' : 'По норме')) + '</td></tr>' +
-          '<tr><td>Δcm = Qф,umф,(cmф − cmп)' + barHtml(dCm) + '</td><td class="num" style="color:' + varColor(dCm) + '">' + fmtSigned(dCm, 0) + '</td><td>' + (dCm > 0 ? 'Удорожание цены' : (dCm < 0 ? 'Экономия цены' : 'По плановой цене')) + '</td></tr>' +
+          '<tr><td>ΔQ = (Qф − Qп) × umп × cmп' + barHtml(dQ) + '</td><td class="num" style="color:' + varColor(dQ) + '">' + fmtSigned(dQ, 0) + '</td><td>' + (dQ > 0 ? 'Рост базы выпуска' : (dQ < 0 ? 'Снижение выпуска' : 'Без сдвига Q')) + '</td></tr>' +
+          '<tr><td>Δum = Qф × (umф − umп) × cmп' + barHtml(dUm) + '</td><td class="num" style="color:' + varColor(dUm) + '">' + fmtSigned(dUm, 0) + '</td><td>' + (dUm > 0 ? 'Перерасход норм' : (dUm < 0 ? 'Экономия норм' : 'По норме')) + '</td></tr>' +
+          '<tr><td>Δcm = Qф × umф × (cmф − cmп)' + barHtml(dCm) + '</td><td class="num" style="color:' + varColor(dCm) + '">' + fmtSigned(dCm, 0) + '</td><td>' + (dCm > 0 ? 'Удорожание цены' : (dCm < 0 ? 'Экономия цены' : 'По плановой цене')) + '</td></tr>' +
           '<tr class="sum-row"><td>По гибкому бюджету (Δum + Δcm)</td><td class="num" style="color:' + varColor(dFlex) + '">' + fmtSigned(dFlex, 0) + '</td><td>' + (dFlex > 0 ? 'Перерасход цеха' : (dFlex < 0 ? 'Экономия цеха' : 'В ноль')) + '</td></tr>' +
           '<tr><td>Совокупное (ΔQ + Δum + Δcm)</td><td class="num" style="color:' + varColor(dTotal) + '"><strong>' + fmtSigned(dTotal, 0) + '</strong></td><td>Факт − Стат. план</td></tr>' +
           '</tbody></table>';
