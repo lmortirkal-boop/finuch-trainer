@@ -525,35 +525,159 @@
   color: #1e293b;
 }
 
-/* Скрываемая формула с числами */
+/* Скрываемый подробный расчет с расшифровкой */
 .exm-hint-drawer {
   background: #fefce8;
-  border-radius: 8px;
+  border: 1px solid #fde68a;
+  border-radius: 9px;
   overflow: hidden;
 }
 
 .exm-hint-drawer summary {
   list-style: none;
   cursor: pointer;
-  padding: 8px 12px;
-  font-size: 0.82rem;
+  padding: 9px 13px;
+  font-size: 0.83rem;
   font-weight: 700;
   color: #854d0e;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   user-select: none;
 }
 
 .exm-hint-drawer summary::-webkit-details-marker { display: none; }
 
+.exm-hint-chev {
+  transition: transform 150ms ease;
+  flex: none;
+}
+
+.exm-hint-drawer[open] .exm-hint-chev {
+  transform: rotate(180deg);
+}
+
 .exm-hint-body {
-  padding: 0 12px 10px;
+  padding: 2px 12px 12px;
+  font-family: var(--s-ui);
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exm-hint-plain {
   font-family: var(--s-num);
   font-size: 0.81rem;
-  line-height: 1.55;
-  color: #0f172a;
   white-space: pre-line;
+}
+
+.exm-hb {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exm-hb-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f2d69;
+  line-height: 1.35;
+}
+
+.exm-hb-formula {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.exm-hb-flbl {
+  font-weight: 700;
+  color: #334155;
+}
+
+.exm-hb-rows {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exm-hb-row {
+  display: grid;
+  grid-template-columns: minmax(92px, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 3px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.exm-hb-row:last-child {
+  border-bottom: 0;
+}
+
+.exm-hb-val {
+  font-family: var(--s-num);
+  font-size: 0.81rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.exm-hb-desc {
+  font-size: 0.82rem;
+  color: #1e293b;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.exm-hb-src {
+  color: #64748b;
+  font-size: 0.77rem;
+}
+
+.exm-hb-text {
+  font-size: 0.82rem;
+  color: #1e293b;
+}
+
+.exm-hb-res {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px dashed #cbd5e1;
+  font-family: var(--s-num);
+  font-size: 0.84rem;
+  color: #0f2d69;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.exm-hb-res-eq {
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.exm-hb-note {
+  margin-top: 2px;
+  padding: 6px 9px;
+  background: #f8fafc;
+  border-left: 3px solid #93c5fd;
+  border-radius: 4px;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #334155;
 }
 
 /* Кнопки прямо под активным шагом */
@@ -665,12 +789,14 @@ table.exm-tbl td.ta-r {
 }
 table.exm-tbl td.ta-c { text-align: center; }
 
-table.exm-tbl tr.is-total td {
+table.exm-tbl tr.is-total td,
+table.exm-tbl td.is-total-cell {
   font-weight: 800;
   background: #f8fafc;
 }
 
-table.exm-tbl tr.is-sec td {
+table.exm-tbl tr.is-sec td,
+table.exm-tbl td.is-sec-cell {
   font-weight: 800;
   background: #e2e8f0;
   text-align: left;
@@ -973,5 +1099,15 @@ table.exm-tbl td.num-col {
   table.exm-tbl td {
     padding: 6px 7px;
     font-size: 0.8rem;
+  }
+  .exm-hb {
+    padding: 9px 10px;
+  }
+  .exm-hb-row {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  .exm-hb-val {
+    white-space: normal;
   }
 }
